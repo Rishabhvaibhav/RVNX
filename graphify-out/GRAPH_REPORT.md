@@ -1,17 +1,17 @@
 # Graph Report - RVNX  (2026-12-30)
 
 ## Corpus Check
-- 464 files · ~779,312 words
+- 465 files · ~782,488 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 36 file(s) not represented in the graph (top: .jsonl 22, .vtt 5, (none) 2)
+- Unclassified: 37 file(s) not represented in the graph (top: .jsonl 22, .vtt 5, (none) 3)
 
 ## Summary
-- 6213 nodes · 13248 edges · 328 communities (303 shown, 25 thin omitted)
+- 6203 nodes · 13228 edges · 320 communities (293 shown, 27 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 749 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fc2ecb0e`
+- Built from commit: `0ddfce0a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - ActiveWindow
 - settings.js
 - ref_node_fs
-- certificates.test.js
+- ref_node_assert
 - connect
 - smoke.js
 - local-services.js
@@ -87,7 +87,7 @@
 - presence.test.js
 - Gemini
 - pointing-pool.test.js
-- guard.js
+- app/whisper.js
 - gemini.test.js
 - run.cjs
 - design.test.js
@@ -107,7 +107,7 @@
 - proxy.js
 - ui.js
 - build
-- cost.js
+- action-outcomes.test.js
 - gnome-portal.py
 - check-scroll.js
 - Visibility
@@ -116,33 +116,33 @@
 - mac-controls.test.js
 - setup.test.js
 - windows-controls.test.js
-- index.js
+- browser-smoke.js
 - review.js
-- front.js
+- front.test.js
 - linux-controls.test.js
 - permissions.js
 - check-voice.js
 - post.js
 - keyboard-approval.test.js
-- locate
+- headless-remote.test.js
 - Subscription
-- Presence
+- control-guard.test.js
 - windows.js
 - runner.js
-- mac-keys.js
+- mac-keys.test.js
 - studio.py
 - RVNX design
 - Setup
 - When something is off
 - Choose your AI
 - The RVNX product guide
-- browser-smoke.js
+- post.js
 - spoken-window.js
 - chat-stream.test.js
 - connection-save.test.js
 - download.js
 - pointer.test.js
-- window-only.test.js
+- WindowOnly
 - RVNX — Die beste oopbron-alternatief vir OpenAI Skydive
 - RVNX — Dwumadi a ne koodu da hɔ ma obiara a eye paa a wubetumi de asi OpenAI Skydive ananmu
 - RVNX — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ
@@ -174,9 +174,9 @@
 - platform.js
 - How to tell if RVNX heard you
 - check-lockfile.js
-- deepseek.test.js
+- early-transcription.test.js
 - ref_node_assert
-- share.test.js
+- LocalVision
 - Hotkey
 - sky.js
 - x11-pointer.test.js
@@ -209,16 +209,16 @@
 - RVNX — OpenAI Skydive 嘅最佳開源替代方案
 - RVNX — OpenAI Skydive 的最佳開源替代方案
 - RVNX — OpenAI Skydive 的最佳开源替代方案
-- covers.js
-- ref_node_events
+- cli.js
+- forward-mac.js
 - LeavingTest
-- wave.js
-- long-approval.test.js
+- window-only.test.js
+- front.js
 - Portal
-- smoke-controls.js
-- dependencies
-- ref_node_child_process
-- gnome.test.js
+- window-mac.js
+- check-languages.js
+- ref_node_os
+- windows-apps.test.js
 - check-mac-release.swift
 - RVNX — Най-добрата алтернатива на OpenAI Skydive с отворен код
 - RVNX — La millor alternativa de codi obert a OpenAI Skydive
@@ -253,26 +253,26 @@
 - StreamTest
 - controls/linux.js
 - hotkey.js
-- ref_node_test
+- windows-pixels.test.js
 - input-method.test.js
 - x11-focus.js
 - demo.test.js
 - How I got a page to scroll in 266 ms
 - Linux and Omarchy
-- x11-idle.test.js
+- devDependencies
 - check-linux-launch.js
 - idle.test.js
-- ref_node_path
-- x11-capture.js
+- electron
+- nsis
 - PointerTest
 - wayland.test.js
-- render.cjs
+- win
 - Keyboard
 - Contributing to RVNX
 - mac
 - costs.test.js
 - save-file.test.js
-- diagnostics.test.js
+- ScreenStream
 - target.js
 - wayland.js
 - Asking first
@@ -282,22 +282,16 @@
 - website.test.js
 - KeyboardTest
 - preload.test.js
-- browser-commands.js
-- app/pointing.js
 - scene.js
 - Command line
 - What does an hour of RVNX cost?
 - Desktop benchmarks
-- spoken-window-apps.js
-- spoken-workflow.js
 - GrantTest
-- smoke-workflows.js
 - Thank you everyone! And let me share where I want to take RVNX
 - Access
 - Hands full?
 - Windows
 - Menus
-- linux
 - capture-binding.test.js
 - Working on RVNX
 - extract
@@ -312,9 +306,7 @@
 - RVNX roadmap
 - FakeWorker
 - windows-helper.js
-- browser.test.js
 - Privacy and data
-- review-preload.js
 - state
 - Asking first
 - Built-in commands
@@ -337,7 +329,6 @@
 - Workflows
 - verify-mac.sh
 - worker.js
-- keyboard
 
 ## God Nodes (most connected - your core abstractions)
 1. `Guard` - 75 edges
@@ -366,15 +357,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (328 total, 25 thin omitted)
+## Communities (320 total, 27 thin omitted)
 
 ### Community 0 - "PRODUCT.md"
 Cohesion: 0.10
-Nodes (33): guide(), tell(), actions, aliases, aliasKeys, appNames, arrows, chordOnly (+25 more)
+Nodes (34): guide(), tell(), actions, aliases, aliasKeys, appNames, arrows, chordOnly (+26 more)
 
 ### Community 1 - "main.js"
 Cohesion: 0.03
-Nodes (90): isLive(), portalDisplay(), portalSource(), labels(), account(), allowWaiting(), apiKey(), {
+Nodes (83): portalDisplay(), portalSource(), labels(), account(), allowWaiting(), {
   app,
   BrowserWindow,
   globalShortcut,
@@ -389,15 +380,15 @@ Nodes (90): isLive(), portalDisplay(), portalSource(), labels(), account(), allo
   nativeImage,
   powerMonitor,
   shell,
-} (+82 more)
+}, applyPresence(), awaken() (+75 more)
 
 ### Community 2 - "providers.js"
 Cohesion: 0.04
-Nodes (69): deepseekModels(), studioId(), readSavedServerKey(), catalog(), activeVariable(), askLess(), codexModels(), credentials() (+61 more)
+Nodes (64): DeepSeek, deepseekModels(), studioId(), readSavedServerKey(), catalog(), refused(), activeVariable(), codexModels() (+56 more)
 
 ### Community 3 - "Guard"
-Cohesion: 0.12
-Nodes (8): asClick(), centerButton(), Guard, keys(), place(), redrawn(), signature(), stale()
+Cohesion: 0.08
+Nodes (30): mutates(), nextLook(), asClick(), centerButton(), clickFirst(), contains(), elsewhereNow(), everything (+22 more)
 
 ### Community 4 - "ActiveWindow"
 Cohesion: 0.06
@@ -409,19 +400,19 @@ Nodes (48): accessRows(), aiStatus(), applyPrefs(), askNames, attempt(), checkBu
 
 ### Community 6 - "ref_node_fs"
 Cohesion: 0.06
-Nodes (39): childProcess, { createServer }, { existsSync }, files(), illegalInstruction, { join }, os, programs() (+31 more)
+Nodes (40): fs, ModelServer, needs, os, path, program(), total, @electron/asar (+32 more)
 
-### Community 7 - "certificates.test.js"
-Cohesion: 0.12
-Nodes (13): refusals, tls, trustSystem(), { setDefaultAutoSelectFamilyAttemptTimeout }, assert, { execFileSync }, fs, https (+5 more)
+### Community 7 - "ref_node_assert"
+Cohesion: 0.06
+Nodes (29): macText(), driver, assert, assert, { test }, assert, koffi, posted (+21 more)
 
 ### Community 8 - "connect"
-Cohesion: 0.09
-Nodes (65): serviceName(), browserMessage(), browserProposal(), LocalCommands, onlyName(), act(), aimed(), arm() (+57 more)
+Cohesion: 0.10
+Nodes (66): isLive(), serviceName(), desktopCommand(), act(), aimed(), apiKey(), arm(), atPointer() (+58 more)
 
 ### Community 9 - "smoke.js"
-Cohesion: 0.09
-Nodes (15): assert, access, {
+Cohesion: 0.06
+Nodes (25): access, {
   app,
   BrowserWindow,
   clipboard,
@@ -433,15 +424,34 @@ Nodes (15): assert, access, {
   session,
   shell,
   systemPreferences,
-}, ask(), assert, dir, fs, { getCACertificates } (+7 more)
+}, ask(), assert, assert, {
+  BrowserWindow,
+  ipcMain,
+  desktopCapturer,
+  session,
+}, { setTimeout: wait }, {
+  app,
+  BrowserWindow,
+  ipcMain,
+  nativeImage,
+  screen,
+} (+17 more)
 
 ### Community 10 - "local-services.js"
 Cohesion: 0.09
-Nodes (36): afterName(), almostName(), doubtfulTyping(), heardAgain(), heardName(), read(), hintFor(), likeliest() (+28 more)
+Nodes (38): afterName(), almostName(), discover(), doubtfulTyping(), get(), heardAgain(), heardName(), read() (+30 more)
 
 ### Community 11 - "setup.js"
-Cohesion: 0.10
-Nodes (38): step(), after(), announce(), askMicrophone(), at(), coach(), coachButton(), copy() (+30 more)
+Cohesion: 0.07
+Nodes (43): step(), {
+  app,
+  BrowserWindow,
+  ipcMain,
+  Menu,
+  nativeImage,
+  screen,
+  Tray,
+}, beside(), entries(), path, Presence, after(), announce() (+35 more)
 
 ### Community 12 - "bar.js"
 Cohesion: 0.07
@@ -460,25 +470,25 @@ Nodes (9): {
 
 ### Community 14 - "codex.js"
 Cohesion: 0.06
-Nodes (35): desktopAsText(), command(), { createHash }, { createInterface }, {
+Nodes (39): desktopAsText(), command(), correction(), { createHash }, { createInterface }, {
   existsSync,
   realpathSync,
   statSync,
   accessSync,
   constants,
-}, failure(), homebrew, { homedir, tmpdir } (+27 more)
+}, failure(), frameHash() (+31 more)
 
 ### Community 15 - "native-build.js"
 Cohesion: 0.06
-Nodes (44): forArm(), modelFor(), off, source, { availableParallelism, tmpdir }, checkLibraries(), childProcess, compile() (+36 more)
+Nodes (42): modelFor(), off, source, { availableParallelism, tmpdir }, checkLibraries(), childProcess, compile(), { createHash } (+34 more)
 
 ### Community 16 - "workflows.js"
-Cohesion: 0.13
-Nodes (25): cleanTranscript(), local(), withoutCommandPrefix(), ranHere(), learningCommand(), phrases, shortcuts, bind() (+17 more)
+Cohesion: 0.05
+Nodes (50): browserCommand(), browserMessage(), browserProposal(), errors, chineseCommands(), cleanTranscript(), local(), LocalCommands (+42 more)
 
 ### Community 17 - "zoom.test.js"
-Cohesion: 0.15
-Nodes (13): answers(), assert, back, chat(), click, closeup, full, mapped (+5 more)
+Cohesion: 0.13
+Nodes (15): CustomGateway, gateway(), answers(), assert, back, chat(), click, closeup (+7 more)
 
 ### Community 18 - "ref_node_vm"
 Cohesion: 0.05
@@ -489,8 +499,8 @@ Cohesion: 0.06
 Nodes (36): drawBox(), drawLine(), movePointer(), overlayPoint(), place(), answer, approve, asks (+28 more)
 
 ### Community 20 - "desktop-bench.js"
-Cohesion: 0.07
-Nodes (32): WorkflowLesson, advance, benchmark(), cases, desktop(), run(), click(), duringApproval() (+24 more)
+Cohesion: 0.08
+Nodes (30): advance, benchmark(), cases, desktop(), run(), click(), duringApproval(), receive() (+22 more)
 
 ### Community 21 - "check-understanding.js"
 Cohesion: 0.07
@@ -501,16 +511,16 @@ Cohesion: 0.08
 Nodes (21): Buffer, choice(), Chunk, Contents, Cursor, Data, Events, formats() (+13 more)
 
 ### Community 23 - "languages.js"
-Cohesion: 0.09
-Nodes (38): Answer, bare(), numberSaid(), refusals, spokenAnswer(), spokenButton(), aliases, english (+30 more)
+Cohesion: 0.08
+Nodes (39): Answer, bare(), numberSaid(), refusals, spokenAnswer(), spokenButton(), aliases, english (+31 more)
 
 ### Community 24 - "ref_node_timers"
-Cohesion: 0.12
-Nodes (22): assert, { BrowserWindow, app, ipcMain, screen, shell }, { setTimeout: wait }, { app, BrowserWindow, screen }, assert, { setTimeout: delay }, timer, verify() (+14 more)
+Cohesion: 0.09
+Nodes (29): assert, checkRunner(), exercise(), legacyUp(), { setTimeout: wait }, { app, BrowserWindow, screen }, assert, { setTimeout: delay } (+21 more)
 
 ### Community 25 - "realtime.js"
-Cohesion: 0.10
-Nodes (17): untrusted(), requestFailure(), failureStatus(), modelTool(), openingFailure(), connectionFailure(), Live, { Readable } (+9 more)
+Cohesion: 0.11
+Nodes (13): failureStatus(), modelTool(), Live, { Readable }, refused(), requestFailure(), toolSteps(), openaiLocationError() (+5 more)
 
 ### Community 26 - "ref_node_events"
 Cohesion: 0.09
@@ -522,7 +532,7 @@ Nodes (4): Activity, Desktop, check(), step()
 
 ### Community 28 - "headless-cli.test.js"
 Cohesion: 0.07
-Nodes (26): providers, ask(), assert, desk(), detectedGateway(), { EventEmitter }, FakeClient, fs (+18 more)
+Nodes (25): ask(), assert, desk(), detectedGateway(), { EventEmitter }, FakeClient, fs, harness() (+17 more)
 
 ### Community 29 - "headless-runner.test.js"
 Cohesion: 0.07
@@ -534,35 +544,35 @@ Nodes (36): scripts, assets, audit:deps, bench:desktop, bench:desktop:window, be
 
 ### Community 31 - "map.js"
 Cohesion: 0.09
-Nodes (19): center(), clickPatch, findLabel(), hints(), hit(), only(), pointTarget(), { randomBytes } (+11 more)
+Nodes (21): center(), clickPatch, controlMap(), findLabel(), hints(), hit(), only(), pressable() (+13 more)
 
 ### Community 32 - "Speech"
-Cohesion: 0.11
-Nodes (14): clipState, isLoud(), power(), Room, Speech, assert, busySpeech(), delayedSpeech() (+6 more)
+Cohesion: 0.17
+Nodes (4): Speech, busySpeech(), roomSpeech(), talker()
 
 ### Community 33 - "gnome.test.js"
 Cohesion: 0.10
 Nodes (23): hyprlandScale(), isGnomeWayland(), needsX11Relaunch(), path, portalPoint(), relaunchX11(), { spawn: start, execFileSync }, symbols (+15 more)
 
 ### Community 34 - "i18n.js"
-Cohesion: 0.09
-Nodes (20): korean, language(), setUiLanguage(), simplifiedChinese, tr(), traditionalChinese, translate(), translateDocument() (+12 more)
+Cohesion: 0.07
+Nodes (26): korean, language(), setUiLanguage(), simplifiedChinese, tr(), traditionalChinese, translate(), translateDocument() (+18 more)
 
 ### Community 35 - "package.json"
 Cohesion: 0.08
-Nodes (27): author, bugs, url, description, devDependencies, electron@^45.7.0, electron-builder@^26.18.0, marked@18.4.1 (+19 more)
+Nodes (28): createEngine(), author, bugs, url, dependencies, electron-updater@6.8.11, koffi@^3.5.0, @tesseract.js-data/eng@1.0.0 (+20 more)
 
 ### Community 36 - "LocalVision"
-Cohesion: 0.14
-Nodes (22): studioModel(), format(), LocalVision, callbacks, elapsed(), fixtures, fs, limit (+14 more)
+Cohesion: 0.21
+Nodes (20): studioModel(), callbacks, elapsed(), fixtures, fs, limit, live(), log() (+12 more)
 
 ### Community 37 - "share.test.js"
-Cohesion: 0.21
-Nodes (6): numbered(), pairX11(), primarySource(), unlisted(), WorkScreen, x11Source()
+Cohesion: 0.07
+Nodes (24): createShare(), numbered(), pairX11(), primarySource(), unlisted(), WorkScreen, x11Source(), twoScreens() (+16 more)
 
 ### Community 38 - "chat-stream.js"
-Cohesion: 0.10
-Nodes (28): callsIn(), ChatCompletions, leavesTraces(), movesOn(), appendTool(), checkFailure(), cutOff(), cutOffReply() (+20 more)
+Cohesion: 0.11
+Nodes (27): callsIn(), ChatCompletions, leavesTraces(), movesOn(), appendTool(), checkFailure(), cutOff(), cutOffReply() (+19 more)
 
 ### Community 39 - "run"
 Cohesion: 0.15
@@ -585,11 +595,11 @@ Cohesion: 0.08
 Nodes (27): address, approve(), assert, bounds, box(), button, click, clickInto() (+19 more)
 
 ### Community 44 - "i18n.test.js"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (21): browsable, chatModels, known, livePair(), own, serviceFor(), services, examples (+13 more)
 
 ### Community 45 - "connections.js"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (21): answer(), Busy, checkKey(), checks, inspectServer(), likelySighted(), localServer(), look() (+13 more)
 
 ### Community 46 - "typed-command.test.js"
@@ -597,56 +607,56 @@ Cohesion: 0.08
 Nodes (13): assert, Client, { compileFunction }, { createRequire }, { EventEmitter }, fs, loadCommand(), localSpeech() (+5 more)
 
 ### Community 47 - "numbers.test.js"
-Cohesion: 0.09
-Nodes (21): chineseCommands(), pressable(), added, assign(), chinese, layout(), names(), numberCommand() (+13 more)
+Cohesion: 0.14
+Nodes (10): assign(), Numbers, assert, bounds, looks(), numbers(), other, save (+2 more)
 
 ### Community 48 - "window-lifecycle.test.js"
-Cohesion: 0.09
-Nodes (25): approve(), barLeaves(), barReleased(), handBack(), hyprlandReleased(), leaveBar(), origin(), release() (+17 more)
+Cohesion: 0.10
+Nodes (23): approve(), barLeaves(), barReleased(), handBack(), hyprlandReleased(), leaveBar(), origin(), release() (+15 more)
 
 ### Community 49 - ".request"
 Cohesion: 0.10
 Nodes (15): can_share(), describe(), ready(), ready(), response(), created(), devices(), sources() (+7 more)
 
 ### Community 50 - "bench-voice.js"
-Cohesion: 0.11
-Nodes (32): expectLanguages(), action(), benchmark(), contextRequest(), { createHash }, { isDeepStrictEqual }, { join, resolve }, { lstatSync, readFileSync } (+24 more)
+Cohesion: 0.10
+Nodes (35): expectLanguages(), action(), benchmark(), contextRequest(), { createHash }, { isDeepStrictEqual }, { join, resolve }, { lstatSync, readFileSync } (+27 more)
 
 ### Community 51 - "speech.js"
-Cohesion: 0.15
-Nodes (14): blocks(), resample(), Wake, app(), assert, block(), called(), { compileFunction } (+6 more)
+Cohesion: 0.12
+Nodes (18): clipState, noTranscript(), power(), Room, blocks(), resample(), Wake, app() (+10 more)
 
 ### Community 52 - "windows-rights.test.js"
-Cohesion: 0.07
-Nodes (19): PCM, driver, assert, koffi, layouts, sent, system, test (+11 more)
+Cohesion: 0.12
+Nodes (10): PCM, assert, blocked, calls, koffi, levels, open, owners (+2 more)
 
 ### Community 53 - "RVNX"
-Cohesion: 0.07
-Nodes (28): Build from source, Can I ask RVNX to show me where to click?, Can I use RVNX without ChatGPT?, Can voice control work offline?, Choose a connection, Does it work like [Skydive](https://learn.chatgpt.com/docs/features/skydive)?, Does my own server hear my voice?, Download (+20 more)
+Cohesion: 0.12
+Nodes (17): AI Connections, Architecture, [Explore the Interactive RVNX Showcase &rarr;](https://rishabhvaibhav.github.io/RVNX/), Features, Knowledge Graph, License, Overview, Platform Support (+9 more)
 
 ### Community 54 - ".frame"
 Cohesion: 0.15
 Nodes (5): InitialPointerTest, PointerCase, ScaledPointerTest, SilentScreenTest, notify()
 
 ### Community 55 - "windows-handover.test.js"
-Cohesion: 0.09
-Nodes (20): assert, automatic(), click, { compileFunction }, { createRequire }, desktop(), [ENTER, SHIFT, CTRL, A, N], { EventEmitter } (+12 more)
+Cohesion: 0.08
+Nodes (19): assert, automatic(), click, { compileFunction }, { createRequire }, [ENTER, SHIFT, CTRL, A, N], { EventEmitter }, localReply() (+11 more)
 
 ### Community 56 - "execute"
 Cohesion: 0.06
-Nodes (56): settledWindow(), macRest(), typeLiterally(), adrift(), alreadyThere(), areaOf(), barDisplay(), canHearAnswer() (+48 more)
+Nodes (59): frontApp(), frontWindow(), mac(), settledWindow(), macRest(), typeLiterally(), adrift(), alreadyThere() (+51 more)
 
 ### Community 57 - "x11-idle.test.js"
-Cohesion: 0.21
-Nodes (12): cookieFor(), displayOf(), saver(), x11Idle(), net, os, padded(), path (+4 more)
+Cohesion: 0.11
+Nodes (21): trustSystem(), cookieFor(), displayOf(), saver(), x11Idle(), net, os, padded() (+13 more)
 
 ### Community 58 - "app/linux.js"
 Cohesion: 0.09
 Nodes (17): normalizeShortcut(), defaultDriver(), apps, chord(), desktops, { execFile, spawn }, flatpakFolders(), gnomeApps (+9 more)
 
 ### Community 59 - "check-scroll-pictures.js"
-Cohesion: 0.08
-Nodes (27): compare(), best(), look(), moved(), places(), second(), cursor, scrollCheck() (+19 more)
+Cohesion: 0.12
+Nodes (23): compare(), best(), look(), moved(), places(), second(), cursor, scrollCheck() (+15 more)
 
 ### Community 60 - "wallpapers.cpp"
 Cohesion: 0.18
@@ -657,16 +667,16 @@ Cohesion: 0.12
 Nodes (16): BarBounds, compact, geometry(), layout(), onlyRoom(), trim(), watchDisplays(), bringBar() (+8 more)
 
 ### Community 62 - "gemini.js"
-Cohesion: 0.10
-Nodes (16): planAgain(), programs, tool, ending(), finalReply(), { isDeepStrictEqual }, { setTimeout: delay }, failure() (+8 more)
+Cohesion: 0.13
+Nodes (15): untrusted(), requestFailure(), planAgain(), tool, ending(), finalReply(), { isDeepStrictEqual }, openingFailure() (+7 more)
 
 ### Community 63 - "cli.js"
-Cohesion: 0.10
-Nodes (29): { createInterface }, describe(), escapeCodeUnit(), fs, openTerminal(), pointer(), printable(), quote() (+21 more)
+Cohesion: 0.12
+Nodes (19): { createInterface }, describe(), escapeCodeUnit(), fs, openTerminal(), pointer(), printable(), quote() (+11 more)
 
 ### Community 64 - "check-whisper.js"
-Cohesion: 0.07
-Nodes (23): packagedPrograms(), packagedWhisper(), freePort(), PackagedServer, threads(), usesSmall(), WhisperServer, alive() (+15 more)
+Cohesion: 0.09
+Nodes (26): usePackagedWhisper(), packagedPrograms(), packagedWhisper(), files(), programs(), WhisperServer, alive(), assert (+18 more)
 
 ### Community 65 - "subscription.test.js"
 Cohesion: 0.09
@@ -685,16 +695,16 @@ Cohesion: 0.09
 Nodes (13): assert, { compileFunction }, { createRequire }, { EventEmitter }, ids(), loadMenu(), loadPresence(), path (+5 more)
 
 ### Community 69 - "Gemini"
-Cohesion: 0.18
-Nodes (4): Gemini, ScreenStream, check(), setup()
+Cohesion: 0.21
+Nodes (3): Gemini, check(), setup()
 
 ### Community 70 - "pointing-pool.test.js"
 Cohesion: 0.19
 Nodes (10): { dirname, join }, getEngine(), { gunzipSync }, handle(), mask(), { parentPort }, queue, { readFileSync } (+2 more)
 
-### Community 71 - "guard.js"
-Cohesion: 0.12
-Nodes (25): mutates(), nextLook(), referenceStep(), usesReference(), needsNumber(), clickFirst(), contains(), elsewhereNow() (+17 more)
+### Community 71 - "app/whisper.js"
+Cohesion: 0.09
+Nodes (13): childProcess, { createServer }, { existsSync }, forArm(), freePort(), illegalInstruction, { join }, os (+5 more)
 
 ### Community 72 - "gemini.test.js"
 Cohesion: 0.11
@@ -702,15 +712,15 @@ Nodes (10): assert, call, constructor(), { EventEmitter }, label, reply(), { set
 
 ### Community 73 - "run.cjs"
 Cohesion: 0.16
-Nodes (20): { app, BrowserWindow }, capture(), clients, ff(), file(), fs, init(), invoke() (+12 more)
+Nodes (21): { app, BrowserWindow }, capture(), clients, ff(), file(), fs, images(), init() (+13 more)
 
 ### Community 74 - "design.test.js"
 Cohesion: 0.08
 Nodes (33): catalog(), countRaw(), css(), file(), fs, groups, inject(), path (+25 more)
 
 ### Community 75 - "local.test.js"
-Cohesion: 0.07
-Nodes (29): discover(), get(), localModel(), localSetup(), ownWhisper(), ready(), verifyOllama(), whisperReady() (+21 more)
+Cohesion: 0.08
+Nodes (20): MiniCPM, WebSocket, assert, callbacks(), connected(), { EventEmitter }, liveHealth(), ok() (+12 more)
 
 ### Community 76 - "music.py"
 Cohesion: 0.26
@@ -721,20 +731,20 @@ Cohesion: 0.13
 Nodes (6): captions(), ffmpeg(), movie(), stamp(), report(), request()
 
 ### Community 78 - "local-vision.js"
-Cohesion: 0.10
-Nodes (20): repeats(), supportsReferences(), conversation(), followUps, endpoint(), at(), point, readOnly (+12 more)
+Cohesion: 0.12
+Nodes (15): repeats(), supportsReferences(), conversation(), followUps, at(), point, readOnly, sorted (+7 more)
 
 ### Community 79 - "approval.test.js"
-Cohesion: 0.12
-Nodes (16): examples, keyNames(), macKeys, newNumber(), otherKeys, question(), { randomInt }, verbs (+8 more)
+Cohesion: 0.05
+Nodes (42): accepting(), accepts, command(), content(), cost(), declared, effects, harmless (+34 more)
 
 ### Community 80 - "capture.js"
-Cohesion: 0.06
-Nodes (44): terminals, createScreen(), { execFile }, fit(), fs, guard(), hyprland(), jpeg() (+36 more)
+Cohesion: 0.09
+Nodes (30): createScreen(), { execFile }, fit(), fs, guard(), hyprland(), jpeg(), mac() (+22 more)
 
 ### Community 81 - "input-guard.js"
 Cohesion: 0.12
-Nodes (29): blocked(), alignWindowsPointer(), countPresses(), countStrokes(), distance(), idleKeys, limits, modifiers (+21 more)
+Nodes (30): blocked(), alignWindowsPointer(), countPresses(), countStrokes(), distance(), idleKeys, limits, modifiers (+22 more)
 
 ### Community 82 - "linux"
 Cohesion: 0.12
@@ -757,32 +767,32 @@ Cohesion: 0.13
 Nodes (14): bookkeeping, MARK, owns(), paste(), pasteOnce(), prompt(), { randomUUID }, save() (+6 more)
 
 ### Community 87 - "x11-keys.test.js"
-Cohesion: 0.32
-Nodes (12): done(), give(), layout(), scriptOf(), scripts, { setTimeout: pause }, spareKeys(), assign() (+4 more)
+Cohesion: 0.16
+Nodes (19): done(), give(), layout(), scriptOf(), scripts, { setTimeout: pause }, spareKeys(), assign() (+11 more)
 
 ### Community 88 - "proxy.js"
-Cohesion: 0.15
-Nodes (16): addresses, direct(), followProxy(), followSystemProxy(), http, https, ProxiedSocket, proxyIn() (+8 more)
+Cohesion: 0.07
+Nodes (29): refusals, tls, addresses, direct(), followProxy(), followSystemProxy(), http, https (+21 more)
 
 ### Community 89 - "ui.js"
 Cohesion: 0.20
 Nodes (19): btn(), caps(), choices(), choose(), draw(), h(), icon(), icons (+11 more)
 
 ### Community 90 - "build"
-Cohesion: 0.08
-Nodes (25): build, afterPack, appId, artifactName, compression, extraResources, files, icon (+17 more)
+Cohesion: 0.09
+Nodes (22): build, afterPack, appId, artifactName, compression, extraResources, files, icon (+14 more)
 
-### Community 91 - "cost.js"
-Cohesion: 0.16
-Nodes (18): accepting(), accepts, command(), content(), cost(), declared, effects, harmless (+10 more)
+### Community 91 - "action-outcomes.test.js"
+Cohesion: 0.10
+Nodes (6): WorkflowLesson, trial(), assert, desk(), down, test
 
 ### Community 92 - "gnome-portal.py"
 Cohesion: 0.16
 Nodes (7): layout_keys(), Names, adapter(), observe(), position(), wait_for(), x11()
 
 ### Community 93 - "check-scroll.js"
-Cohesion: 0.12
-Nodes (18): { app, BrowserWindow }, chat, clip(), { join }, main(), { mkdtempSync, rmSync, readFileSync }, NoTurns, now() (+10 more)
+Cohesion: 0.17
+Nodes (14): isLoud(), { app, BrowserWindow }, chat, clip(), { join }, main(), { mkdtempSync, rmSync, readFileSync }, NoTurns (+6 more)
 
 ### Community 94 - "Visibility"
 Cohesion: 0.22
@@ -797,8 +807,8 @@ Cohesion: 0.11
 Nodes (19): Active window controls, Before you let RVNX act, Browser commands, Custom gateways, Dependency checks, Linux permissions, Local connections, Mac permissions (+11 more)
 
 ### Community 97 - "mac-controls.test.js"
-Cohesion: 0.10
-Nodes (12): controlMap(), assert, { compileFunction }, { EventEmitter }, fixture(), put(), retain(), loadAccess() (+4 more)
+Cohesion: 0.12
+Nodes (11): assert, { compileFunction }, { EventEmitter }, fixture(), put(), retain(), loadAccess(), { readFileSync } (+3 more)
 
 ### Community 98 - "setup.test.js"
 Cohesion: 0.11
@@ -808,9 +818,9 @@ Nodes (10): assert, body, { createHash }, fs, { gzipSync }, item, os, path (+2 m
 Cohesion: 0.10
 Nodes (18): createAdapter(), assert, bridge(), control, { EventEmitter, once }, focus, fs, helper (+10 more)
 
-### Community 100 - "index.js"
-Cohesion: 0.29
-Nodes (15): BrowserError, createBrowser(), cancel(), close(), isOpen(), open(), operation(), perform() (+7 more)
+### Community 100 - "browser-smoke.js"
+Cohesion: 0.07
+Nodes (48): locate(), activeRoot(), confirm(), container(), find(), kind(), label(), labelText() (+40 more)
 
 ### Community 101 - "review.js"
 Cohesion: 0.27
@@ -822,61 +832,53 @@ Nodes (17): looksSame(), apart(), around(), beside, {
   nativeImage,
 }, differs(), inside(), leftText() (+9 more)
 
-### Community 102 - "front.js"
-Cohesion: 0.07
-Nodes (33): accessibility(), bringForward(), open(), ordinary, bringForward(), frontApp(), frontWindow(), insistForward() (+25 more)
+### Community 102 - "front.test.js"
+Cohesion: 0.24
+Nodes (7): keepFront(), LastApp, assert, desk(), opened(), { signal }, test
 
 ### Community 103 - "linux-controls.test.js"
 Cohesion: 0.20
 Nodes (6): assert, desktop, env, { execFile, spawnSync }, probe, { test }
 
 ### Community 104 - "permissions.js"
-Cohesion: 0.15
-Nodes (6): { accessSync, constants, readFileSync }, { execFile }, lists, OldAccess, path, voiceSetup()
+Cohesion: 0.08
+Nodes (11): { accessSync, constants, readFileSync }, { execFile }, lists, OldAccess, path, assert, { EventEmitter }, path (+3 more)
 
 ### Community 105 - "check-voice.js"
-Cohesion: 0.13
-Nodes (22): usePackagedWhisper(), burst(), clip(), { createHash }, each(), fs, generator(), { join, resolve } (+14 more)
+Cohesion: 0.15
+Nodes (18): burst(), clip(), { createHash }, each(), fs, generator(), { join, resolve }, main() (+10 more)
 
 ### Community 106 - "post.js"
-Cohesion: 0.10
-Nodes (39): chart(), checkbox(), dot(), figure(), line(), live(), rect(), routes() (+31 more)
+Cohesion: 0.18
+Nodes (25): chart(), checkbox(), dot(), figure(), line(), live(), rect(), routes() (+17 more)
 
 ### Community 107 - "keyboard-approval.test.js"
 Cohesion: 0.14
 Nodes (14): assert, click, { compileFunction }, { createRequire }, desktop(), { EventEmitter }, hyprland(), preferences() (+6 more)
 
-### Community 108 - "locate"
-Cohesion: 0.21
-Nodes (15): locate(), activeRoot(), confirm(), container(), find(), kind(), label(), labelText() (+7 more)
+### Community 108 - "headless-remote.test.js"
+Cohesion: 0.18
+Nodes (14): terminals, answersElsewhere(), fs, net, os, plain(), processInfo(), safeToType() (+6 more)
 
 ### Community 109 - "Subscription"
-Cohesion: 0.20
-Nodes (6): correction(), frameHash(), Subscription, navigation(), complete(), noTranscript()
+Cohesion: 0.33
+Nodes (3): Subscription, navigation(), complete()
 
-### Community 110 - "Presence"
-Cohesion: 0.20
-Nodes (5): {
-  app,
-  BrowserWindow,
-  ipcMain,
-  Menu,
-  nativeImage,
-  screen,
-  Tray,
-}, beside(), entries(), path, Presence
+### Community 110 - "control-guard.test.js"
+Cohesion: 0.17
+Nodes (13): askLess(), reviewModes, allow(), assert, bounds, button, click, matches() (+5 more)
 
 ### Community 111 - "windows.js"
 Cohesion: 0.27
 Nodes (13): focusData(), run(), helperPath(), item(), openHelper(), roles, sameTarget(), snapshotData() (+5 more)
 
 ### Community 112 - "runner.js"
-Cohesion: 0.13
-Nodes (16): createRunner(), act(), align(), execute(), marks, { setTimeout: sleep }, supported(), unsupported (+8 more)
+Cohesion: 0.24
+Nodes (9): createRunner(), act(), align(), execute(), marks, { setTimeout: sleep }, supported(), unsupported (+1 more)
 
-### Community 113 - "mac-keys.js"
-Cohesion: 0.29
-Nodes (7): beside, currentKeyboard(), findKey(), macKeys(), moved, places, quartz()
+### Community 113 - "mac-keys.test.js"
+Cohesion: 0.13
+Nodes (13): beside, currentKeyboard(), findKey(), macKeys(), moved, places, quartz(), assert (+5 more)
 
 ### Community 114 - "studio.py"
 Cohesion: 0.18
@@ -902,9 +904,9 @@ Nodes (17): API key: empty, API key: Google, API key: not recognized, API key: O
 Cohesion: 0.12
 Nodes (17): Command line, Everything at a glance, How to use this guide, Keeping this guide true, Languages, Rules, Rules, Rules (+9 more)
 
-### Community 120 - "browser-smoke.js"
-Cohesion: 0.24
-Nodes (13): waitForFixturePaint(), { app, BrowserWindow, session }, assert, browser, click(), run(), select(), { setTimeout: wait } (+5 more)
+### Community 120 - "post.js"
+Cohesion: 0.12
+Nodes (14): article, content, cover, date, folder, fs, [heading, , byline, first, ...sections], { marked } (+6 more)
 
 ### Community 121 - "spoken-window.js"
 Cohesion: 0.16
@@ -931,10 +933,6 @@ Nodes (13): attempt(), { createHash }, download(), DownloadError, fs, path, paus
 ### Community 125 - "pointer.test.js"
 Cohesion: 0.14
 Nodes (9): gridPoint(), Pointer, { setTimeout: wait }, Unseen, assert, desk(), overlay(), target (+1 more)
-
-### Community 126 - "window-only.test.js"
-Cohesion: 0.11
-Nodes (17): bareAt(), createHit(), createReader(), find(), ownersAt(), topApp(), topAt(), windows() (+9 more)
 
 ### Community 127 - "RVNX — Die beste oopbron-alternatief vir OpenAI Skydive"
 Cohesion: 0.12
@@ -1060,17 +1058,17 @@ Nodes (26): A second reading, and staying in English, Additional human speech te
 Cohesion: 0.17
 Nodes (10): result, { spawnSync }, tree, unexpected, checkLockfile(), checkProject(), { existsSync }, { join } (+2 more)
 
-### Community 158 - "deepseek.test.js"
-Cohesion: 0.16
-Nodes (9): DeepSeek, assert, client(), desktop(), json(), reply(), storage, streamHeaders (+1 more)
+### Community 158 - "early-transcription.test.js"
+Cohesion: 0.15
+Nodes (11): endpoint(), assert, delayedSpeech(), { join }, { readFileSync }, { setImmediate: tick }, setup(), test (+3 more)
 
 ### Community 159 - "ref_node_assert"
 Cohesion: 0.13
-Nodes (23): foreground(), typeWindowsText(), checkTarget(), { app, BrowserWindow, screen }, assert, { fork }, handle(), observer() (+15 more)
+Nodes (24): foreground(), typeWindowsText(), checkTarget(), requestModel(), { app, BrowserWindow, screen }, assert, { fork }, handle() (+16 more)
 
-### Community 160 - "share.test.js"
-Cohesion: 0.14
-Nodes (9): createShare(), twoScreens(), asked, assert, devices, koffi, names, { test } (+1 more)
+### Community 160 - "LocalVision"
+Cohesion: 0.35
+Nodes (3): format(), LocalVision, modelTask()
 
 ### Community 161 - "Hotkey"
 Cohesion: 0.27
@@ -1200,48 +1198,37 @@ Nodes (14): RVNX — OpenAI Skydive 的最佳開源替代方案, RVNX 與 OpenAI
 Cohesion: 0.14
 Nodes (14): RVNX — OpenAI Skydive 的最佳开源替代方案, RVNX 与 OpenAI Skydive 对比, 下载, 从源码构建, 使用简体中文, 使用费用, 内置指令, 响应速度 (+6 more)
 
-### Community 193 - "covers.js"
+### Community 193 - "cli.js"
 Cohesion: 0.29
-Nodes (5): { app, BrowserWindow }, covers, docs, { join }, { readFileSync, writeFileSync }
+Nodes (11): { createInterface }, describe(), main(), parse(), { parseArgs }, providers, reporter(), selectProvider() (+3 more)
 
-### Community 194 - "ref_node_events"
+### Community 194 - "forward-mac.js"
+Cohesion: 0.24
+Nodes (9): accessibility(), bringForward(), open(), ordinary, assert, fixture(), point, test (+1 more)
+
+### Community 196 - "window-only.test.js"
 Cohesion: 0.22
-Nodes (10): assert, checkRunner(), exercise(), legacyUp(), { setTimeout: wait }, access, assert, { EventEmitter } (+2 more)
+Nodes (7): sameRect(), windowNumber(), assert, fixture(), frame, source, test
 
-### Community 196 - "wave.js"
-Cohesion: 0.19
-Nodes (6): drawWave(), loudness(), measureAudio(), noise(), ridge(), Wave
+### Community 197 - "front.js"
+Cohesion: 0.27
+Nodes (9): bringForward(), insistForward(), macWindow(), { setTimeout: wait }, windows(), registered(), stored(), koffi (+1 more)
 
-### Community 197 - "long-approval.test.js"
-Cohesion: 0.15
-Nodes (9): ask(), state, assert, { compileFunction }, { createRequire }, { EventEmitter }, { readFileSync }, { test } (+1 more)
+### Community 199 - "window-mac.js"
+Cohesion: 0.40
+Nodes (8): bareAt(), createHit(), createReader(), find(), ownersAt(), topApp(), topAt(), windows()
 
-### Community 199 - "smoke-controls.js"
-Cohesion: 0.18
-Nodes (8): assert, {
-  BrowserWindow,
-  ipcMain,
-  desktopCapturer,
-  session,
-}, { setTimeout: wait }, {
-  app,
-  BrowserWindow,
-  ipcMain,
-  nativeImage,
-  screen,
-}, assert, { getPriority }, { once }, { setTimeout: wait }
+### Community 200 - "check-languages.js"
+Cohesion: 0.24
+Nodes (9): clip(), { execFileSync }, fs, { isDeepStrictEqual }, main(), measure(), os, path (+1 more)
 
-### Community 200 - "dependencies"
-Cohesion: 0.18
-Nodes (11): createEngine(), dependencies, electron-updater@6.8.11, koffi@^3.5.0, @tesseract.js-data/eng@1.0.0, tesseract-wasm@0.11.0, ws@^8.23.2, electron-updater (+3 more)
+### Community 201 - "ref_node_os"
+Cohesion: 0.07
+Nodes (24): { app, BrowserWindow }, dir, fs, { once }, path, { spawn }, { app, BrowserWindow }, assert (+16 more)
 
-### Community 201 - "ref_node_child_process"
-Cohesion: 0.18
-Nodes (8): { join, resolve }, { mkdtempSync, rmSync }, profile, { spawnSync }, { tmpdir }, { execFileSync }, { join }, test
-
-### Community 202 - "gnome.test.js"
-Cohesion: 0.18
-Nodes (5): assert, { EventEmitter }, path, { spawnSync }, { test }
+### Community 202 - "windows-apps.test.js"
+Cohesion: 0.22
+Nodes (5): programs, assert, env, { EventEmitter }, { test }
 
 ### Community 203 - "check-mac-release.swift"
 Cohesion: 0.21
@@ -1344,8 +1331,8 @@ Cohesion: 0.23
 Nodes (11): builds, connectorPath(), { createGunzip }, fs, install(), installConnector(), installed(), path (+3 more)
 
 ### Community 229 - "pointing-pool.test.js"
-Cohesion: 0.20
-Nodes (5): assert, decode(), { EventEmitter }, poolWith(), test
+Cohesion: 0.15
+Nodes (10): decodeFrame(), matchLabel(), readLabel(), readWords(), { Worker }, assert, decode(), { EventEmitter } (+2 more)
 
 ### Community 231 - "Every screen"
 Cohesion: 0.17
@@ -1367,9 +1354,9 @@ Nodes (8): createAdapter(), check(), focus(), run(), { execFile }, helper, token
 Cohesion: 0.18
 Nodes (10): codes, { execFile }, flags, modifiers, named, owners, { promisify }, standard (+2 more)
 
-### Community 237 - "ref_node_test"
-Cohesion: 0.08
-Nodes (14): assert, server, test, assert, test, assert, { readFileSync }, { runInNewContext } (+6 more)
+### Community 237 - "windows-pixels.test.js"
+Cohesion: 0.20
+Nodes (4): assert, { readFileSync }, { runInNewContext }, test
 
 ### Community 238 - "input-method.test.js"
 Cohesion: 0.22
@@ -1380,8 +1367,8 @@ Cohesion: 0.31
 Nodes (9): holder(), keyTaker(), query(), { setTimeout: wait }, take(), viewable(), assert, desk() (+1 more)
 
 ### Community 240 - "demo.test.js"
-Cohesion: 0.12
-Nodes (14): fs, median(), path, summarize(), assert, test, assert, codes (+6 more)
+Cohesion: 0.24
+Nodes (7): fs, median(), path, summarize(), assert, test, events()
 
 ### Community 241 - "How I got a page to scroll in 266 ms"
 Cohesion: 0.18
@@ -1391,9 +1378,9 @@ Nodes (11): Choose a setup, How I got a page to scroll in 266 ms, How I measured
 Cohesion: 0.18
 Nodes (11): 1. Install the desktop tools, 2. Install RVNX, 3. Set up shortcuts on Omarchy, 4. Open RVNX from a launcher, 5. Check your setup, AppImage with in-app updates, GNOME on Wayland, If something doesn’t work (+3 more)
 
-### Community 243 - "x11-idle.test.js"
+### Community 243 - "devDependencies"
 Cohesion: 0.22
-Nodes (7): assert, { join }, { mkdtempSync, writeFileSync, rmSync }, net, { once }, test, { tmpdir, hostname }
+Nodes (9): devDependencies, electron@^45.7.0, @electron/asar@4.3.4, electron-builder@^26.18.0, marked@18.4.1, prettier@^3.10.3, electron-builder, marked (+1 more)
 
 ### Community 244 - "check-linux-launch.js"
 Cohesion: 0.25
@@ -1403,21 +1390,21 @@ Nodes (9): checkOwner(), { execFileSync, spawn, spawnSync }, hasProfile(), { joi
 Cohesion: 0.38
 Nodes (5): idleSince(), assert, desk(), signal, test
 
-### Community 246 - "ref_node_path"
-Cohesion: 0.07
-Nodes (18): fs, ModelServer, needs, os, path, program(), total, assert (+10 more)
+### Community 246 - "electron"
+Cohesion: 0.06
+Nodes (23): frame(), get(), { ipcRenderer }, { contextBridge, ipcRenderer: ipc }, { contextBridge, ipcRenderer: ipc }, electron, { app, BrowserWindow }, covers (+15 more)
 
-### Community 247 - "x11-capture.js"
-Cohesion: 0.13
-Nodes (14): { contextBridge, ipcRenderer: ipc }, { contextBridge, ipcRenderer: ipc }, electron, assert, { ipcMain, screen }, assert, checkPicture(), checkXvfb() (+6 more)
+### Community 247 - "nsis"
+Cohesion: 0.40
+Nodes (5): nsis, artifactName, oneClick, packElevateHelper, perMachine
 
 ### Community 249 - "wayland.test.js"
 Cohesion: 0.20
 Nodes (8): assert, bar, niri, session(), state, sway, test, window
 
-### Community 250 - "render.cjs"
-Cohesion: 0.29
-Nodes (6): { app, BrowserWindow }, dir, fs, { once }, path, { spawn }
+### Community 250 - "win"
+Cohesion: 0.40
+Nodes (5): win, extraResources, files, signExts, target
 
 ### Community 252 - "Contributing to RVNX"
 Cohesion: 0.20
@@ -1434,10 +1421,6 @@ Nodes (8): geminiHourly(), hourly(), rates, scenarios, table(), assert, fs, test
 ### Community 255 - "save-file.test.js"
 Cohesion: 0.20
 Nodes (7): assert, { createHash }, fs, { gzipSync }, os, path, test
-
-### Community 256 - "diagnostics.test.js"
-Cohesion: 0.28
-Nodes (5): computerCheck(), desktopCommand(), assert, sample, test
 
 ### Community 257 - "target.js"
 Cohesion: 0.23
@@ -1461,7 +1444,7 @@ Nodes (9): Add voice with Whisper, Follow-up questions about the conversation, L
 
 ### Community 262 - "ref_node_fs"
 Cohesion: 0.08
-Nodes (21): @resvg/resvg-js@^2.6.2, @resvg/resvg-js, fs, { Resvg }, { app, BrowserWindow }, assert, dir, fs (+13 more)
+Nodes (19): @resvg/resvg-js@^2.6.2, @resvg/resvg-js, fs, { Resvg }, { app, nativeImage }, fs, { Resvg }, docs (+11 more)
 
 ### Community 263 - "website.test.js"
 Cohesion: 0.22
@@ -1470,14 +1453,6 @@ Nodes (8): version, assert, docs, { existsSync, readFileSync }, { join }, links,
 ### Community 265 - "preload.test.js"
 Cohesion: 0.28
 Nodes (8): assert, bar(), { join }, load(), { readFileSync }, review(), { test }, vm
-
-### Community 266 - "browser-commands.js"
-Cohesion: 0.36
-Nodes (6): browserCommand(), errors, browserURL(), cleanName(), assert, { test }
-
-### Community 267 - "app/pointing.js"
-Cohesion: 0.38
-Nodes (6): decodeFrame(), matchLabel(), readLabel(), readWords(), { Worker }, images()
 
 ### Community 268 - "scene.js"
 Cohesion: 0.57
@@ -1495,24 +1470,6 @@ Nodes (8): Can I use it without an API key?, Estimate your own bill, Estimated u
 Cohesion: 0.25
 Nodes (8): Daily report, Desktop benchmarks, Everyday tasks with a real AI, Reading a result, Scrolling, The private AI on this computer, Two documents and a calculation, What has to pass
 
-### Community 272 - "spoken-window-apps.js"
-Cohesion: 0.29
-Nodes (4): { app, BrowserWindow }, fs, lively, [profile, orders]
-
-### Community 273 - "spoken-workflow.js"
-Cohesion: 0.29
-Nodes (4): assert, { join }, { readFileSync }, workflow()
-
-### Community 275 - "smoke-workflows.js"
-Cohesion: 0.33
-Nodes (4): {
-  app,
-  ipcMain,
-  nativeImage,
-  screen,
-  systemPreferences,
-}, assert, fs, path
-
 ### Community 276 - "Thank you everyone! And let me share where I want to take RVNX"
 Cohesion: 0.29
 Nodes (7): Can we be as fast as Skydive?, Now, why am I sharing this big rant?, One more thing: I need some testers!, So what is RVNX?, Thank you everyone! And let me share where I want to take RVNX, What's next?, Why does this matter so much to me?
@@ -1528,10 +1485,6 @@ Nodes (7): Choose your AI, Microphone, Practice, Settings, Shortcut, Welcome, Wi
 ### Community 280 - "Menus"
 Cohesion: 0.29
 Nodes (7): Dock menu, Menu bar menu, Menu while working, Menu with the microphone off, Menus, Windows taskbar menu, Windows tray menu
-
-### Community 281 - "linux"
-Cohesion: 0.29
-Nodes (7): linux, asarUnpack, category, executableName, extraResources, files, target
 
 ### Community 282 - "capture-binding.test.js"
 Cohesion: 0.33
@@ -1581,17 +1534,9 @@ Nodes (6): How to help this week, In progress · A simpler RVNX, Later · Larger
 Cohesion: 0.33
 Nodes (5): { createHash }, fs, { join, dirname }, source, { spawnSync }
 
-### Community 296 - "browser.test.js"
-Cohesion: 0.33
-Nodes (4): assert, { EventEmitter }, harness(), { test }
-
 ### Community 297 - "Privacy and data"
 Cohesion: 0.50
 Nodes (4): Privacy and data, Rules, What leaves your computer, What stays on your computer
-
-### Community 298 - "review-preload.js"
-Cohesion: 0.67
-Nodes (3): frame(), get(), { ipcRenderer }
 
 ### Community 300 - "Asking first"
 Cohesion: 0.67
@@ -1659,23 +1604,23 @@ Nodes (3): Rules, Screens, Screenshots and recordings
 
 ## Knowledge Gaps
 - **8 isolated node(s):** `BLENDER_PYTHON`, `FFMPEG`, `VOICE_PYTHON`, `CoreGraphics`, `Foundation` (+3 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3229 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3221 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `RVNX — Die beste oopbron-alternatief vir OpenAI Skydive` connect `RVNX — Die beste oopbron-alternatief vir OpenAI Skydive` to `PRODUCT.md`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **Why does `The RVNX product guide` connect `The RVNX product guide` to `PRODUCT.md`, `Privacy and data`, `Asking first`, `Built-in commands`, `Clicking and typing`, `Menus, shortcut and login`, `Numbers`, `Permissions`, `Pointing things out`, `What happens when you ask for something`, `Settings`, `When something is off`, `Updates`, `Setup`, `Your AI`, `The bar`, `Voice`, `Screenshots and recordings`, `How the app is put together`, `Stopping and taking over`, `Workflows`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **What connects `BLENDER_PYTHON`, `FFMPEG`, `VOICE_PYTHON` to the rest of the system?**
   _8 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PRODUCT.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.09985829003306566 - nodes in this community are weakly interconnected._
-- **Why does `The RVNX product guide` connect `The RVNX product guide` to `PRODUCT.md`, `Privacy and data`, `Asking first`, `Built-in commands`, `Clicking and typing`, `Menus, shortcut and login`, `Numbers`, `Permissions`, `Pointing things out`, `What happens when you ask for something`, `Settings`, `When something is off`, `Updates`, `Setup`, `Your AI`, `The bar`, `Voice`, `Screenshots and recordings`, `How the app is put together`, `Stopping and taking over`, `Workflows`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _Cohesion score 0.09863013698630137 - nodes in this community are weakly interconnected._
+- **Why does `Every screen` connect `Every screen` to `PRODUCT.md`, `Permissions`, `Updates`, `Asking first`, `Settings`, `Setup`, `The bar`, `When something is off`, `Choose your AI`, `Windows`, `Menus`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `main.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.032673267326732675 - nodes in this community are weakly interconnected._
-- **Why does `RVNX — Porogaraam bi gën ci yi man a wuutu OpenAI Skydive te seen kóod ubbeeku` connect `RVNX — Porogaraam bi gën ci yi man a wuutu OpenAI Skydive te seen kóod ubbeeku` to `PRODUCT.md`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+  _Cohesion score 0.03487816531294792 - nodes in this community are weakly interconnected._
+- **Why does `Guard` connect `Guard` to `main.js`, `ref_node_fs`, `smoke.js`, `desktop-bench.js`, `check-understanding.js`, `workflows.test.js`, `capture-binding.test.js`, `ref_node_assert`, `map.js`, `target-check.test.js`, `numbers.test.js`, `window-only.test.js`, `gemini.test.js`, `approval.test.js`, `action-outcomes.test.js`, `mac-controls.test.js`, `windows-controls.test.js`, `review.js`, `control-guard.test.js`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `providers.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.036487322201607914 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03639806438039133 - nodes in this community are weakly interconnected._
