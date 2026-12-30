@@ -1,7 +1,7 @@
 # Graph Report - RVNX  (2026-12-30)
 
 ## Corpus Check
-- 465 files · ~782,488 words
+- 465 files · ~787,094 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 37 file(s) not represented in the graph (top: .jsonl 22, .vtt 5, (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0ddfce0a`
+- Built from commit: `78a62ac3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -632,7 +632,7 @@ Nodes (10): PCM, assert, blocked, calls, koffi, levels, open, owners (+2 more)
 
 ### Community 53 - "RVNX"
 Cohesion: 0.12
-Nodes (17): AI Connections, Architecture, [Explore the Interactive RVNX Showcase &rarr;](https://rishabhvaibhav.github.io/RVNX/), Features, Knowledge Graph, License, Overview, Platform Support (+9 more)
+Nodes (17): AI Connections, Architecture, [Explore the Interactive RVNX Showcase &rarr;](https://rishabhvaibhav.github.io/RVNX/docs), Features, Knowledge Graph, License, Overview, Platform Support (+9 more)
 
 ### Community 54 - ".frame"
 Cohesion: 0.15
@@ -1610,17 +1610,17 @@ Nodes (3): Rules, Screens, Screenshots and recordings
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `The RVNX product guide` connect `The RVNX product guide` to `PRODUCT.md`, `Privacy and data`, `Asking first`, `Built-in commands`, `Clicking and typing`, `Menus, shortcut and login`, `Numbers`, `Permissions`, `Pointing things out`, `What happens when you ask for something`, `Settings`, `When something is off`, `Updates`, `Setup`, `Your AI`, `The bar`, `Voice`, `Screenshots and recordings`, `How the app is put together`, `Stopping and taking over`, `Workflows`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `RVNX — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ` connect `RVNX — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ` to `PRODUCT.md`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **What connects `BLENDER_PYTHON`, `FFMPEG`, `VOICE_PYTHON` to the rest of the system?**
   _8 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PRODUCT.md` be split into smaller, more focused modules?**
   _Cohesion score 0.09863013698630137 - nodes in this community are weakly interconnected._
-- **Why does `Every screen` connect `Every screen` to `PRODUCT.md`, `Permissions`, `Updates`, `Asking first`, `Settings`, `Setup`, `The bar`, `When something is off`, `Choose your AI`, `Windows`, `Menus`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `The RVNX product guide` connect `The RVNX product guide` to `PRODUCT.md`, `Privacy and data`, `Asking first`, `Built-in commands`, `Clicking and typing`, `Menus, shortcut and login`, `Numbers`, `Permissions`, `Pointing things out`, `What happens when you ask for something`, `Settings`, `When something is off`, `Updates`, `Setup`, `Your AI`, `The bar`, `Voice`, `Screenshots and recordings`, `How the app is put together`, `Stopping and taking over`, `Workflows`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Should `main.js` be split into smaller, more focused modules?**
   _Cohesion score 0.03487816531294792 - nodes in this community are weakly interconnected._
-- **Why does `Guard` connect `Guard` to `main.js`, `ref_node_fs`, `smoke.js`, `desktop-bench.js`, `check-understanding.js`, `workflows.test.js`, `capture-binding.test.js`, `ref_node_assert`, `map.js`, `target-check.test.js`, `numbers.test.js`, `window-only.test.js`, `gemini.test.js`, `approval.test.js`, `action-outcomes.test.js`, `mac-controls.test.js`, `windows-controls.test.js`, `review.js`, `control-guard.test.js`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Why does `Every screen` connect `Every screen` to `PRODUCT.md`, `Permissions`, `Updates`, `Asking first`, `Settings`, `Setup`, `The bar`, `When something is off`, `Choose your AI`, `Windows`, `Menus`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Should `providers.js` be split into smaller, more focused modules?**
   _Cohesion score 0.03639806438039133 - nodes in this community are weakly interconnected._

@@ -2208,9 +2208,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798616123.1489286,
-    "seen": 1798616708.167798,
-    "ast_hash": "8a68a6a908b27aa682c6bb5048e9e06d",
+    "mtime": 1798616816.223557,
+    "seen": 1798620653.140036,
+    "ast_hash": "8446af8c75e833b450bf3d9978a04f6f",
     "semantic_hash": ""
   },
   "ROADMAP.md": {
@@ -4581,6 +4581,12 @@
     "mtime": 1798616344.6916258,
     "seen": 1798616708.167982,
     "ast_hash": "337496c0783dbda7983e6c9f863b2ea3",
+    "semantic_hash": ""
+  },
+  "docs/architecture.html": {
+    "mtime": 1798620419.0118864,
+    "seen": 1798620653.1400461,
+    "ast_hash": "bedcc0fbfc98b83092bd7fed1d7605c1",
     "semantic_hash": ""
   },
   "package-lock.json": {
