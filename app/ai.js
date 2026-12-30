@@ -257,7 +257,7 @@ function recognize(value) {
   const found = services.find((s) => s.key?.test(key));
   if (found) return { service: found.name };
   if (key.startsWith("sk-") && key.length > 8)
-    return { ask: ["OpenAI", "DeepSeek"] };
+    return { ask: ["OpenAI", "DeepSeek", "Agnes AI"] };
   return { unknown: key.length > 8 };
 }
 const serviceFor = (connection) =>

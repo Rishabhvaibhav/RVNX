@@ -89,12 +89,15 @@ const { OpenAI, Google } = require("./openai");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
 const {
   freeProviderClients,
+  freePriority,
   agnesModels,
   nvidiaModels,
   chutesModels,
   atlasCloudModels,
   huggingFaceModels,
   loadDotEnv,
+  nextFallback,
+  shouldFallback,
 } = require("./free-providers");
 const {
   takeProviderEnvironment,
@@ -3495,7 +3498,7 @@ function configured() {
 // Whether the private AI needs long for a picture on this computer. It stays
 // true when the connection closes and opens again.
 const privatePace = { slow: false };
-function connect() {
+function connect(overrideMode) {
   if (waylandOnly) throw Error(tr(localOnlyMessage));
   if (!configured())
     throw Error(
@@ -3504,9 +3507,11 @@ function connect() {
       ),
     );
   clearTimeout(idleTimer);
-  if (live) return live;
-  const mode = provider();
-  const key = apiKey();
+  if (!overrideMode && live) return live;
+  const mode = overrideMode || provider();
+  const key = overrideMode
+    ? readKey(mode, config, safeStorage, providerEnv)
+    : apiKey();
   if (slots[mode] && mode !== "custom" && !key)
     throw Error("Check your " + serviceName(mode) + " API key.");
   const Client = {
@@ -4551,14 +4556,43 @@ async function run(input, command, scroll) {
         finish(tr("Couldn’t find that on your screen."), "reply");
         return;
       }
-      const client = connect();
+      let currentMode = provider();
+      const canFallback = freePriority.includes(currentMode);
+      const tried = new Set([currentMode]);
+      let client = connect();
       waiting = true;
-      const request = client.ask(input);
       // Realtime starts its own epoch synchronously inside ask().
       const requestEpoch = epoch;
-      await request.catch((e) => {
-        if (requestEpoch === epoch) client.fail(e.message);
-      });
+      while (true) {
+        try {
+          await client.ask(input);
+          break;
+        } catch (e) {
+          if (requestEpoch !== epoch) return;
+          if (canFallback && shouldFallback(e)) {
+            let next = nextFallback(currentMode, config, providerEnv);
+            while (next && tried.has(next))
+              next = nextFallback(next, config, providerEnv);
+            if (next && freePriority.includes(next)) {
+              tried.add(next);
+              currentMode = next;
+              try {
+                client.close?.();
+              } catch {}
+              if (live === client) live = null;
+              status(
+                tr("Switching to {service}…", {
+                  service: serviceName(currentMode),
+                }),
+              );
+              client = connect(currentMode);
+              continue;
+            }
+          }
+          client.fail(e.message);
+          break;
+        }
+      }
     }
   } catch (e) {
     if (token === epoch) stop(e.message, { listen: true });
