@@ -88,6 +88,15 @@ const { OpenRouter, OpenRouterText, catalog } = require("./openrouter");
 const { OpenAI, Google } = require("./openai");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
 const {
+  freeProviderClients,
+  agnesModels,
+  nvidiaModels,
+  chutesModels,
+  atlasCloudModels,
+  huggingFaceModels,
+  loadDotEnv,
+} = require("./free-providers");
+const {
   takeProviderEnvironment,
   availableKey,
   modelSettings,
@@ -267,6 +276,7 @@ const shortcuts = new LocalCommands();
 // actual input and capture, including native Wayland clients.
 // GNOME does the same through its desktop portal.
 const compositor = Boolean(driver.hypr || driver.gnome);
+loadDotEnv(process.env);
 const providerEnv = takeProviderEnvironment(process.env);
 const drawnAt =
   linux &&
@@ -1416,6 +1426,18 @@ let routerList;
 handle("models", async () => {
   const id = provider();
   const list = {
+    agnes: async () =>
+      agnesModels(readKey("agnes", config, safeStorage, providerEnv)),
+    nvidia: async () =>
+      nvidiaModels(readKey("nvidia", config, safeStorage, providerEnv)),
+    chutes: async () =>
+      chutesModels(readKey("chutes", config, safeStorage, providerEnv)),
+    atlascloud: async () =>
+      atlasCloudModels(readKey("atlascloud", config, safeStorage, providerEnv)),
+    huggingface: async () =>
+      huggingFaceModels(
+        readKey("huggingface", config, safeStorage, providerEnv),
+      ),
     openrouter: async () => (routerList = await catalog()),
     trustedrouter: trustedRouterModels,
     vercel: gatewayModels,
@@ -3488,6 +3510,7 @@ function connect() {
   if (slots[mode] && mode !== "custom" && !key)
     throw Error("Check your " + serviceName(mode) + " API key.");
   const Client = {
+    ...freeProviderClients,
     chatgpt: Subscription,
     openai: OpenAI,
     google: Google,
@@ -3813,6 +3836,11 @@ ipcMain.handle("settings", (event) => {
   if (ours(event)) return settings();
 });
 const links = {
+  agnes: "https://agnes-ai.com",
+  nvidia: "https://build.nvidia.com",
+  chutes: "https://chutes.ai",
+  atlascloud: "https://atlascloud.ai",
+  huggingface: "https://huggingface.co/settings/tokens",
   openai: "https://platform.openai.com/api-keys",
   google: "https://aistudio.google.com/apikey",
   openrouter: "https://openrouter.ai/settings/keys",

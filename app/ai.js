@@ -126,6 +126,88 @@ const services = [
     ],
   },
   {
+    name: "Agnes AI",
+    keyPage: "agnes",
+    models: [
+      {
+        connection: "agnes",
+        id: "agnes-3.0-flash",
+        name: "Agnes 3.0 Flash",
+        detail: "Free-tier fast vision model with tool calling.",
+      },
+      {
+        connection: "agnes",
+        id: "agnes-2.5-flash",
+        name: "Agnes 2.5 Flash",
+        detail: "Free-tier backup vision model.",
+      },
+    ],
+  },
+  {
+    name: "NVIDIA NIM",
+    key: /^nvapi-/,
+    keyPage: "nvidia",
+    models: [
+      {
+        connection: "nvidia",
+        id: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        name: "Nemotron 3.5 Super VL 120B",
+        detail: "Free-tier NVIDIA vision model.",
+      },
+      {
+        connection: "nvidia",
+        id: "google/gemma-3-12b-it",
+        name: "Gemma 3 12B",
+        detail: "Free-tier Gemma vision model on NVIDIA NIM.",
+      },
+    ],
+  },
+  {
+    name: "Chutes AI",
+    key: /^cpk_/,
+    keyPage: "chutes",
+    models: [
+      {
+        connection: "chutes",
+        id: "google/gemma-4-26B-A4B-it-TEE",
+        name: "Gemma 4 26B",
+        detail: "Chutes OpenAI-compatible vision model.",
+      },
+      {
+        connection: "chutes",
+        id: "Qwen/Qwen3-VL-30B-A3B-Instruct-TEE",
+        name: "Qwen3-VL 30B",
+        detail: "Chutes vision-language model.",
+      },
+    ],
+  },
+  {
+    name: "AtlasCloud",
+    key: /^apikey-/,
+    keyPage: "atlascloud",
+    models: [
+      {
+        connection: "atlascloud",
+        id: "google/gemini-2.5-flash",
+        name: "Gemini 2.5 Flash",
+        detail: "Fast vision model via AtlasCloud.",
+      },
+    ],
+  },
+  {
+    name: "HuggingFace",
+    key: /^hf_/,
+    keyPage: "huggingface",
+    models: [
+      {
+        connection: "huggingface",
+        id: "Qwen/Qwen3-VL-8B-Instruct",
+        name: "Qwen3-VL 8B",
+        detail: "Vision model via HuggingFace Inference Router.",
+      },
+    ],
+  },
+  {
     name: "TrustedRouter",
     key: /^sk-tr-v1-/,
     keyPage: "trustedrouter",
@@ -140,7 +222,17 @@ const services = [
   },
 ];
 // Services whose whole catalogue can be browsed one level down.
-const browsable = ["openrouter", "vercel", "deepseek", "trustedrouter"];
+const browsable = [
+  "agnes",
+  "nvidia",
+  "chutes",
+  "atlascloud",
+  "huggingface",
+  "openrouter",
+  "vercel",
+  "deepseek",
+  "trustedrouter",
+];
 const chatModels = [
   {
     id: "gpt-6.1-terra",

@@ -24,6 +24,11 @@ const setUpBefore = (config, platform = process.platform) =>
 const listensOnOpen = (config, { voiceHere, direct }) =>
   config.voice !== false && (config.autoListen ?? (voiceHere && !direct));
 const names = {
+  agnes: "Agnes AI",
+  nvidia: "NVIDIA NIM",
+  chutes: "Chutes AI",
+  atlascloud: "AtlasCloud",
+  huggingface: "HuggingFace",
   openai: "OpenAI",
   google: "Google",
   api: "OpenAI",
@@ -37,6 +42,11 @@ const names = {
 };
 // Two ways to use one service share its key.
 const slots = {
+  agnes: "agnesSecret",
+  nvidia: "nvidiaSecret",
+  chutes: "chutesSecret",
+  atlascloud: "atlasCloudSecret",
+  huggingface: "huggingFaceSecret",
   openai: "secret",
   google: "geminiSecret",
   api: "secret",
@@ -49,6 +59,11 @@ const slots = {
   gemini: "geminiSecret",
 };
 const variables = {
+  agnes: "AGNES_API_KEY",
+  nvidia: "NVIDIA_NIM_API_KEY",
+  chutes: "CHUTES_API_KEY",
+  atlascloud: "ATLASCLOUD_API_KEY",
+  huggingface: "HUGGINGFACE_API_KEY",
   openai: "OPENAI_API_KEY",
   google: "GEMINI_API_KEY",
   api: "OPENAI_API_KEY",
@@ -83,6 +98,11 @@ const liveModels = {
 // name, it often picks the wrong one. MiniCPM can't click at all.
 const sharesNames = (id) => id !== "gemini" && id !== "minicpm";
 const defaults = {
+  agnes: "agnes-3.0-flash",
+  nvidia: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  chutes: "google/gemma-4-26B-A4B-it-TEE",
+  atlascloud: "google/gemini-2.5-flash",
+  huggingface: "Qwen/Qwen3-VL-8B-Instruct",
   openai: "gpt-6.1-terra",
   google: "gemini-4-neon",
   api: "gpt-realtime-2.1",
@@ -100,9 +120,14 @@ const defaults = {
   chatgpt: "",
 };
 
-// Keep existing fallback priority so adding another key does not reroute requests.
+// Free-tier providers take top priority; existing fallback order is preserved.
 function availableKey(config, env = process.env) {
   return [
+    "agnes",
+    "nvidia",
+    "chutes",
+    "atlascloud",
+    "huggingface",
     "gemini",
     "api",
     "openrouter",

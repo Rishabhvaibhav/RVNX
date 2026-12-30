@@ -12,6 +12,11 @@ const {
 // Prove that a key works before replacing the connection someone already has.
 // These reads cost nothing and carry no voice, screen or request.
 const checks = {
+  agnes: () => ["https://apihub.agnes-ai.com/v1/models"],
+  nvidia: () => ["https://integrate.api.nvidia.com/v1/models"],
+  chutes: () => ["https://llm.chutes.ai/v1/models"],
+  atlascloud: () => ["https://api.atlascloud.ai/v1/models"],
+  huggingface: () => ["https://router.huggingface.co/v1/models"],
   openai: (model) => ["https://api.openai.com/v1/models/" + model],
   gemini: (model) => [
     "https://generativelanguage.googleapis.com/v1beta/models/" + model,
