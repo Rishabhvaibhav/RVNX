@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0816" />
+    <title>RVNX — Interactive High-Level Architecture</title>
+    <meta
+      name="description"
+      content="Explore RVNX's high-level architecture derived from graphify-out/graph.json — 6,203 nodes, 13,228 edges, animated data flows, safety boundaries, and real module hubs."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080612;
+        --glass-a: rgba(25, 22, 50, 0.74);
+        --glass-b: rgba(11, 10, 26, 0.88);
+        --well: rgba(5, 4, 15, 0.74);
+        --line: rgba(255, 255, 255, 0.11);
+        --line-hi: rgba(255, 255, 255, 0.24);
+        --text: #ffffff;
+        --text-2: rgba(226, 222, 250, 0.82);
+        --text-3: rgba(196, 190, 242, 0.58);
+        --violet: #7c3aed;
+        --violet-hi: #8b5cf6;
+        --cyan: #22d3ee;
+        --indigo: #4f46e5;
+        --peach: #f89880;
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --stop: #fb7185;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+      }
+
+      html.warm {
+        --bg: #170a1c;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(1000px 560px at 14% -6%, rgba(124, 58, 237, 0.24), transparent 62%),
+          radial-gradient(860px 520px at 88% 4%, rgba(34, 211, 238, 0.16), transparent 60%),
+          var(--bg);
+        transition: background 0.55s var(--ease);
+      }
+
+      html.warm body {
+        background:
+          radial-gradient(1020px 640px at 16% -6%, rgba(248, 152, 128, 0.34), transparent 60%),
+          radial-gradient(820px 560px at 86% 6%, rgba(212, 93, 121, 0.28), transparent 62%),
+          #160a1c;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+      .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+
+      .glass {
+        background: linear-gradient(180deg, var(--glass-a), var(--glass-b));
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1px solid var(--line);
+        box-shadow:
+          0 24px 70px -28px rgba(0, 0, 0, 0.82),
+          inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      }
+
+      /* Sticky Top Glass Nav */
+      .topbar {
+        position: fixed;
+        top: 14px;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: flex;
+        justify-content: center;
+        padding: 0 16px;
+        pointer-events: none;
+      }
+
+      .nav {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 50px;
+        padding: 5px 7px 5px 10px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(22, 19, 44, 0.84), rgba(10, 9, 24, 0.92));
+        backdrop-filter: blur(22px) saturate(170%);
+        -webkit-backdrop-filter: blur(22px) saturate(170%);
+        border: 1px solid var(--line);
+        box-shadow:
+          0 18px 46px -18px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 0 12px 0 2px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand img { width: 26px; height: 26px; border-radius: 7px; }
+
+      .nav-links { display: flex; align-items: center; gap: 2px; }
+      .nav-links a {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--text-2);
+        transition: background 0.18s var(--ease), color 0.18s var(--ease);
+      }
+      .nav-links a:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+
+      .nav-right { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
+
+      .btn {
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition: transform 0.18s var(--ease), background 0.18s var(--ease);
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        color: var(--text-2);
+      }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+      .btn-pri {
+        background: #fff;
+        color: #0c0a1d;
+        box-shadow: 0 10px 26px -12px rgba(34, 211, 238, 0.7);
+      }
+      .btn-pri:hover { background: #ece8ff; }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: 112px 0 36px;
+        overflow: hidden;
+      }
+
+      #neural-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.75;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        font-size: 12px;
+        font-weight: 550;
+        color: var(--text-2);
+        margin-bottom: 16px;
+      }
+      .eyebrow i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 12px var(--cyan);
+      }
+
+      h1 {
+        font-size: clamp(34px, 4.6vw, 56px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+      }
+      h1 span {
+        background: linear-gradient(135deg, #67e8f9 0%, #c4b5fd 55%, #f89880 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-sub {
+        margin-top: 14px;
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--text-2);
+        max-width: 60ch;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .hstat {
+        padding: 12px 18px;
+        border-radius: 16px;
+        min-width: 118px;
+      }
+      .hstat b {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+      }
+      .hstat span { font-size: 11.5px; color: var(--text-3); }
+
+      /* Interactive Architecture Stage */
+      .arch-section { padding: 20px 0 72px; position: relative; z-index: 2; }
+
+      .controls-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .flow-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 999px;
+      }
+
+      .flow-pills button {
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 550;
+        color: var(--text-2);
+        transition: all 0.2s var(--ease);
+      }
+      .flow-pills button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+      .flow-pills button.active {
+        background: linear-gradient(135deg, var(--violet), var(--indigo));
+        color: #fff;
+        box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.9);
+      }
+
+      .stage-layout {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .diagram-shell {
+        position: relative;
+        border-radius: 24px;
+        padding: 20px;
+        overflow: hidden;
+        background:
+          radial-gradient(640px 360px at 50% 45%, rgba(124, 58, 237, 0.14), transparent 70%),
+          linear-gradient(180deg, rgba(16, 13, 34, 0.88), rgba(8, 7, 19, 0.94));
+      }
+
+      .diagram-shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+        pointer-events: none;
+      }
+
+      .col-labels {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin-bottom: 18px;
+        padding: 0 4px;
+      }
+      .col-labels span {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-3);
+      }
+
+      .canvas-wrap {
+        position: relative;
+        width: 100%;
+        min-height: 580px;
+      }
+
+      #link-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        overflow: visible;
+      }
+
+      .edge-base {
+        fill: none;
+        stroke: rgba(167, 139, 250, 0.18);
+        stroke-width: 1.6;
+        transition: stroke 0.25s var(--ease), opacity 0.25s var(--ease), stroke-width 0.25s var(--ease);
+      }
+
+      .edge-glow {
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-dasharray: 8 10;
+        animation: dashFlow 1.6s linear infinite;
+        transition: opacity 0.25s var(--ease);
+      }
+
+      .edge-dim { opacity: 0.09 !important; }
+      .edge-hot {
+        stroke-width: 2.6;
+        opacity: 1 !important;
+        filter: drop-shadow(0 0 6px currentColor);
+      }
+
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 36; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      .paused .edge-glow { animation-play-state: paused; }
+
+      .nodes-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        min-height: 580px;
+        padding: 8px 0;
+        align-items: stretch;
+      }
+
+      .col {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        height: 100%;
+      }
+
+      .arch-node {
+        position: relative;
+        text-align: left;
+        padding: 14px 15px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(28, 24, 56, 0.88), rgba(14, 12, 32, 0.94));
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow:
+          0 14px 32px -18px rgba(0, 0, 0, 0.9),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), opacity 0.22s var(--ease), box-shadow 0.22s var(--ease);
+      }
+
+      .arch-node:hover {
+        transform: translateY(-2px);
+        border-color: rgba(34, 211, 238, 0.55);
+      }
+
+      .arch-node.selected {
+        border-color: var(--cyan);
+        box-shadow:
+          0 0 0 1px rgba(34, 211, 238, 0.55),
+          0 0 28px -6px rgba(34, 211, 238, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+
+      .arch-node.dim { opacity: 0.28; }
+
+      .node-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .node-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex: none;
+      }
+
+      .node-badge {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text-3);
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .arch-node b {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+      }
+
+      .arch-node small {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--text-3);
+      }
+
+      .arch-node p {
+        margin-top: 6px;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: var(--text-2);
+      }
+
+      .node-hub {
+        border-color: rgba(139, 92, 246, 0.45);
+        background: linear-gradient(165deg, rgba(64, 34, 128, 0.72), rgba(16, 13, 38, 0.94));
+      }
+
+      /* Inspector Panel */
+      .inspector {
+        border-radius: 24px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .insp-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .insp-chip {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(34, 211, 238, 0.14);
+        color: var(--cyan);
+        border: 1px solid rgba(34, 211, 238, 0.3);
+      }
+
+      .inspector h3 {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+
+      .inspector p {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--text-2);
+      }
+
+      .insp-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .metric {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--well);
+        border: 1px solid var(--line);
+      }
+      .metric b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .metric span { font-size: 11px; color: var(--text-3); }
+
+      .insp-files {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .insp-files a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--text-2);
+        transition: border-color 0.18s, background 0.18s;
+      }
+      .insp-files a:hover {
+        border-color: rgba(34, 211, 238, 0.45);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+
+      .insp-note {
+        margin-top: auto;
+        font-size: 11.5px;
+        color: var(--text-3);
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+
+      /* Sections */
+      section.block { padding: 68px 0; }
+      .sec-label {
+        font-size: 11.5px;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--cyan);
+        margin-bottom: 10px;
+      }
+      .sec-title {
+        font-size: clamp(26px, 3.6vw, 40px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+        margin-bottom: 10px;
+      }
+      .sec-desc {
+        font-size: 15px;
+        color: var(--text-2);
+        line-height: 1.6;
+        max-width: 64ch;
+        margin-bottom: 28px;
+      }
+
+      /* Cross-layer Edge Matrix */
+      .matrix-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .edge-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        text-align: left;
+        transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
+      }
+      .edge-row:hover {
+        transform: translateY(-2px);
+        border-color: rgba(34, 211, 238, 0.45);
+      }
+      .edge-pair {
+        width: 145px;
+        flex: none;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .edge-track {
+        flex: 1;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .edge-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--cyan), var(--violet-hi));
+      }
+      .edge-num {
+        width: 42px;
+        text-align: right;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--text-2);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Top Hubs Grid */
+      .hubs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .hub-card {
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+      }
+      .hub-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(139, 92, 246, 0.55);
+      }
+      .hub-card code {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--cyan);
+      }
+      .hub-card p { font-size: 13px; color: var(--text-2); line-height: 1.45; }
+      .hub-meta {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--text-3);
+      }
+
+      /* Trust Boundaries */
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .trust-card { border-radius: 20px; padding: 22px; }
+      .trust-card h3 { font-size: 17px; font-weight: 650; margin: 12px 0 6px; }
+      .trust-card p { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
+      .t-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: rgba(52, 211, 153, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        color: var(--ok);
+      }
+      .t-icon.warn {
+        background: rgba(251, 191, 36, 0.14);
+        border-color: rgba(251, 191, 36, 0.35);
+        color: var(--warn);
+      }
+      .t-icon.violet {
+        background: rgba(139, 92, 246, 0.18);
+        border-color: rgba(139, 92, 246, 0.4);
+        color: #c4b5fd;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 32px 0 48px;
+        margin-top: 24px;
+      }
+      .foot-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font-size: 13px;
+        color: var(--text-3);
+      }
+
+      @media (max-width: 1100px) {
+        .stage-layout { grid-template-columns: 1fr; }
+        .hubs-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      @media (max-width: 820px) {
+        .col-labels { display: none; }
+        .nodes-grid {
+          grid-template-columns: 1fr 1fr;
+          height: auto;
+        }
+        .col { height: auto; gap: 12px; }
+        #link-svg { display: none; }
+        .matrix-grid, .hubs-grid, .trust-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .edge-glow { animation: none; stroke-dasharray: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.svg" alt="RVNX" />
+          <span>RVNX</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Showcase</a>
+          <a href="#diagram">Architecture</a>
+          <a href="#flows">Graph Edges</a>
+          <a href="#hubs">Top Hubs</a>
+          <a href="#security">Security</a>
+        </div>
+        <div class="nav-right">
+          <button class="btn btn-ghost" id="theme-btn">Sunset</button>
+          <a class="btn btn-pri" href="https://github.com/Rishabhvaibhav/RVNX" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <canvas id="neural-bg" aria-hidden="true"></canvas>
+        <div class="wrap hero-inner">
+          <div>
+            <div class="eyebrow"><i></i> Derived from graphify-out/graph.json</div>
+            <h1>RVNX System <span>Architecture.</span></h1>
+            <p class="hero-sub">
+              An interactive map of how voice, text, AI models, safety guards, and native desktop
+              drivers connect inside RVNX &mdash; powered by real dependency counts from the
+              codebase knowledge graph.
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="hstat glass"><b>6,203</b><span>Graph Nodes</span></div>
+            <div class="hstat glass"><b>13,228</b><span>Total Edges</span></div>
+            <div class="hstat glass"><b>320</b><span>Communities</span></div>
+            <div class="hstat glass"><b>135</b><span>App Modules</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Animated Architecture Diagram -->
+      <section class="arch-section" id="diagram">
+        <div class="wrap">
+          <div class="controls-bar">
+            <div class="flow-pills glass" id="scenario-pills" role="tablist" aria-label="Execution flows">
+              <button class="active" data-flow="all">All Connections</button>
+              <button data-flow="voice">Voice Command</button>
+              <button data-flow="local">Local Offline</button>
+              <button data-flow="safety">Approval Gate</button>
+              <button data-flow="browser">Browser Automation</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost" id="toggle-anim">Pause Flow</button>
+              <button class="btn btn-ghost" id="reset-sel">Reset Selection</button>
+            </div>
+          </div>
+
+          <div class="stage-layout">
+            <div class="diagram-shell glass" id="diagram-shell">
+              <div class="col-labels">
+                <span>1 · Entry &amp; UI</span>
+                <span>2 · IPC &amp; Core Hub</span>
+                <span>3 · Intelligence</span>
+                <span>4 · Safety &amp; OS</span>
+              </div>
+
+              <div class="canvas-wrap" id="canvas-wrap">
+                <svg id="link-svg" aria-hidden="true"></svg>
+                <div class="nodes-grid">
+                  <!-- Col 1: Entry & UI -->
+                  <div class="col">
+                    <button class="arch-node" data-id="input">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span>
+                        <span class="node-badge">Entry</span>
+                      </div>
+                      <b>Voice, Hotkey &amp; Input</b>
+                      <small>Ctrl+Space · Mic · Wake</small>
+                      <p>Global shortcut, wake phrase &ldquo;Hey RVNX&rdquo;, and typed prompts.</p>
+                    </button>
+
+                    <button class="arch-node" data-id="ui">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:#a78bfa;box-shadow:0 0 10px #a78bfa"></span>
+                        <span class="node-badge">267 deg</span>
+                      </div>
+                      <b>Floating Bar &amp; Settings</b>
+                      <small>bar.js · settings.js · setup.js</small>
+                      <p>Obsidian-glass draggable bar, Settings, neural scene &amp; wave pulse.</p>
+                    </button>
+                  </div>
+
+                  <!-- Col 2: IPC & Core Hub -->
+                  <div class="col">
+                    <button class="arch-node" data-id="ipc">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:var(--ok);box-shadow:0 0 10px var(--ok)"></span>
+                        <span class="node-badge">Sandbox</span>
+                      </div>
+                      <b>Preload IPC Bridge</b>
+                      <small>preload.js · contextIsolation</small>
+                      <p>Narrow, direction-specific channels protecting main-process secrets.</p>
+                    </button>
+
+                    <button class="arch-node node-hub selected" data-id="main">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:var(--violet-hi);box-shadow:0 0 12px var(--violet-hi)"></span>
+                        <span class="node-badge">1,665 deg</span>
+                      </div>
+                      <b>Main Process Orchestrator</b>
+                      <small>app/main.js · 203 nodes</small>
+                      <p>Central lifecycle, window manager, routing, state, and updates.</p>
+                    </button>
+                  </div>
+
+                  <!-- Col 3: Intelligence & Planning -->
+                  <div class="col">
+                    <button class="arch-node" data-id="lang">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:var(--peach);box-shadow:0 0 10px var(--peach)"></span>
+                        <span class="node-badge">194 deg</span>
+                      </div>
+                      <b>Language &amp; Wake Parser</b>
+                      <small>languages.js · i18n.js</small>
+                      <p>74+ locales, wake matching, stop detection &amp; quick commands.</p>
+                    </button>
+
+                    <button class="arch-node" data-id="ai">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span>
+                        <span class="node-badge">345 deg</span>
+                      </div>
+                      <b>AI &amp; Voice Engines</b>
+                      <small>local-services · gemini · whisper</small>
+                      <p>On-device LLM, Whisper STT, OpenAI, Gemini, DeepSeek &amp; Ollama.</p>
+                    </button>
+
+                    <button class="arch-node" data-id="cli">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:#818cf8;box-shadow:0 0 10px #818cf8"></span>
+                        <span class="node-badge">424 deg</span>
+                      </div>
+                      <b>Commands &amp; Headless CLI</b>
+                      <small>commands.js · headless/*</small>
+                      <p>Action parsing, workflows, batching &amp; CLI automation runner.</p>
+                    </button>
+                  </div>
+
+                  <!-- Col 4: Safety & OS -->
+                  <div class="col">
+                    <button class="arch-node" data-id="guard">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:var(--warn);box-shadow:0 0 10px var(--warn)"></span>
+                        <span class="node-badge">482 deg</span>
+                      </div>
+                      <b>Safety Guard &amp; Review</b>
+                      <small>controls/guard.js · review.js</small>
+                      <p>Validates targets, blocks risk, enforces user approval before input.</p>
+                    </button>
+
+                    <button class="arch-node" data-id="os">
+                      <div class="node-top">
+                        <span class="node-dot" style="background:var(--stop);box-shadow:0 0 10px var(--stop)"></span>
+                        <span class="node-badge">312 deg</span>
+                      </div>
+                      <b>OS Drivers &amp; Browser</b>
+                      <small>windows · mac · gnome · browser</small>
+                      <p>Native mouse, keys, screen capture, portal &amp; browser control.</p>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Inspector -->
+            <aside class="inspector glass" id="inspector" aria-live="polite">
+              <div class="insp-head">
+                <span class="insp-chip" id="insp-layer">Core Hub</span>
+                <span style="font-size:12px;color:var(--text-3);margin-left:auto" id="insp-badge">Central</span>
+              </div>
+              <h3 id="insp-title">Main Process Orchestrator</h3>
+              <p id="insp-desc">
+                Coordinates every RVNX subsystem: manages the floating drag-anywhere bar, setup
+                window, settings state, display bounds, provider routing, and auto-updater.
+              </p>
+              <div class="insp-metrics">
+                <div class="metric"><b id="insp-nodes">203</b><span>Graph Nodes</span></div>
+                <div class="metric"><b id="insp-edges">1,665</b><span>Total Degree</span></div>
+              </div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em">
+                Key Source Files
+              </div>
+              <div class="insp-files" id="insp-files"></div>
+              <div class="insp-note">
+                Tip: click any node in the diagram to isolate its upstream &amp; downstream signal paths.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Cross-Layer Edge Weights -->
+      <section class="block" id="flows">
+        <div class="wrap">
+          <div class="sec-label">Graphify Edge Matrix</div>
+          <h2 class="sec-title">Real cross-layer traffic.</h2>
+          <p class="sec-desc">
+            Direct call and dependency counts extracted straight from
+            <code>graphify-out/graph.json</code>. Notice how Core, AI, and Safety form the tightest
+            execution loop.
+          </p>
+          <div class="matrix-grid" id="matrix-grid"></div>
+        </div>
+      </section>
+
+      <!-- Top Architectural Hubs -->
+      <section class="block" id="hubs">
+        <div class="wrap">
+          <div class="sec-label">Codebase Hotspots</div>
+          <h2 class="sec-title">Top connected modules.</h2>
+          <p class="sec-desc">
+            The highest-degree source files across RVNX&rsquo;s 135 <code>app/</code> modules.
+          </p>
+          <div class="hubs-grid" id="hubs-grid"></div>
+        </div>
+      </section>
+
+      <!-- Trust Boundaries -->
+      <section class="block" id="security">
+        <div class="wrap">
+          <div class="sec-label">Isolation &amp; Consent</div>
+          <h2 class="sec-title">Three safety boundaries.</h2>
+          <p class="sec-desc">
+            Because RVNX can see your screen and send real input, every layer enforces explicit
+            isolation before an action ever touches the OS.
+          </p>
+          <div class="trust-grid">
+            <div class="trust-card glass">
+              <div class="t-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+              </div>
+              <h3>Sandboxed Renderer</h3>
+              <p>All UI windows run with <code>sandbox: true</code> and <code>contextIsolation: true</code>. Only typed preload IPC channels can reach Node.</p>
+            </div>
+            <div class="trust-card glass">
+              <div class="t-icon warn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" /><path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Mandatory Review Gate</h3>
+              <p><code>app/controls/guard.js</code> validates target focus, cancellation, and risk level. Payments, deletes, and sends pause for explicit approval.</p>
+            </div>
+            <div class="trust-card glass">
+              <div class="t-icon violet">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 8v4l3 2" />
+                </svg>
+              </div>
+              <h3>Main-Process Secrets</h3>
+              <p>API keys and tokens never enter the renderer, child environments, logs, or error stacks. Local mode keeps all data strictly on-device.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="assets/icon.svg" alt="" width="24" height="24" style="border-radius:6px" />
+          <span>&copy; 2026 <strong>Rishabh Vaibhav</strong> &middot; RVNX Architecture</span>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <a href="index.html">Homepage Showcase</a>
+          <a href="https://github.com/Rishabhvaibhav/RVNX" target="_blank" rel="noopener">GitHub Repo</a>
+          <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+
+      // Theme toggle
+      $("#theme-btn").addEventListener("click", () => {
+        const warm = document.documentElement.classList.toggle("warm");
+        $("#theme-btn").textContent = warm ? "Obsidian" : "Sunset";
+      });
+
+      // Neural background canvas
+      const bg = $("#neural-bg"), bgx = bg.getContext("2d");
+      const ptsSeed = Array.from({ length: 34 }, (_, i) => ({
+        x: Math.abs((Math.sin(i * 12.9898) * 43758.5453) % 1),
+        y: Math.abs((Math.sin(i * 78.233 + 1.2) * 24634.6345) % 1),
+        r: 1.1 + (i % 4) * 0.45,
+        vx: ((i % 7) - 3) * 0.006,
+        vy: ((i % 5) - 2) * 0.004,
+        cyan: i % 2 === 0,
+      }));
+      function drawBg(t) {
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        const w = bg.clientWidth || innerWidth, h = bg.clientHeight || 420;
+        if (bg.width !== Math.round(w * dpr) || bg.height !== Math.round(h * dpr)) {
+          bg.width = Math.round(w * dpr); bg.height = Math.round(h * dpr);
+        }
+        bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bgx.clearRect(0, 0, w, h);
+        const warm = document.documentElement.classList.contains("warm");
+        const pts = ptsSeed.map((n, i) => ({
+          x: ((n.x + (t / 1000) * n.vx + 10) % 1) * w,
+          y: ((n.y + Math.sin(t / 2400 + i) * 0.02 + 10) % 1) * h,
+          r: n.r, cyan: n.cyan,
+        }));
+        bgx.lineWidth = 0.8;
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d2 = dx * dx + dy * dy;
+            if (d2 < 12000) {
+              const a = (1 - d2 / 12000) * 0.18;
+              bgx.strokeStyle = pts[i].cyan
+                ? warm ? `rgba(255,186,166,${a})` : `rgba(34,211,238,${a})`
+                : `rgba(167,139,250,${a})`;
+              bgx.beginPath(); bgx.moveTo(pts[i].x, pts[i].y); bgx.lineTo(pts[j].x, pts[j].y); bgx.stroke();
+            }
+          }
+        }
+        pts.forEach((p, i) => {
+          const pulse = 0.65 + 0.35 * Math.sin(t / 950 + i);
+          bgx.fillStyle = p.cyan
+            ? warm ? `rgba(255,214,200,${0.62 * pulse})` : `rgba(103,232,249,${0.62 * pulse})`
+            : `rgba(196,181,253,${0.55 * pulse})`;
+          bgx.beginPath(); bgx.arc(p.x, p.y, p.r, 0, Math.PI * 2); bgx.fill();
+        });
+      }
+      function loop(t) {
+        drawBg(reduced ? 2500 : t);
+        if (!reduced) requestAnimationFrame(loop);
+      }
+      loop(0);
+
+      // Node metadata from graphify-out/graph.json
+      const NODE_INFO = {
+        input: {
+          layer: "Entry Point", badge: "Hardware",
+          title: "Voice, Hotkey & Input",
+          desc: "Captures global shortcuts (Ctrl+Space), microphone PCM streams for local wake detection, and natural-language text prompts from anywhere on the desktop.",
+          nodes: "—", edges: "—",
+          files: ["app/hotkey.js", "app/audio.js", "app/wake.js"],
+        },
+        ui: {
+          layer: "Renderer UI", badge: "Sandboxed",
+          title: "Floating Bar & Settings",
+          desc: "Obsidian-glass UI windows including the drag-anywhere command bar, interactive Settings pages, Neural Command OS setup canvas, and dual-harmonic voice pulse.",
+          nodes: "177", edges: "635",
+          files: ["app/bar.js", "app/bar.css", "app/settings.js", "app/setup.js", "app/sky.js", "app/wave.js"],
+        },
+        ipc: {
+          layer: "Trust Boundary", badge: "Isolated",
+          title: "Preload IPC Bridge",
+          desc: "Exposes only narrow, allow-listed IPC channels to the sandboxed renderer so no web content or reply text can invoke Node or access API keys.",
+          nodes: "14", edges: "48",
+          files: ["app/preload.js", "app/setup-preload.js", "app/menu-preload.js"],
+        },
+        main: {
+          layer: "Core Hub", badge: "Central",
+          title: "Main Process Orchestrator",
+          desc: "Coordinates every RVNX subsystem: manages the floating drag-anywhere bar, setup window, settings state, display bounds, provider routing, and auto-updater.",
+          nodes: "203", edges: "1,665",
+          files: ["app/main.js", "app/bar-bounds.js", "app/options.js", "app/updates.js"],
+        },
+        lang: {
+          layer: "Localization", badge: "74+ Locales",
+          title: "Language & Wake Parser",
+          desc: "Normalizes transcripts across 74+ languages, recognizes “Hey RVNX” / “R V N X” wake phrases, detects spoken Stop commands, and matches offline shortcuts.",
+          nodes: "30", edges: "194",
+          files: ["app/languages.js", "app/i18n.js", "app/phrases.json"],
+        },
+        ai: {
+          layer: "Intelligence", badge: "Local / Cloud",
+          title: "AI & Voice Engines",
+          desc: "Handles on-device llama/whisper servers, live voice streams, OpenAI, Google Gemini, DeepSeek, OpenRouter, Codex, and custom OpenAI-compatible servers.",
+          nodes: "256", edges: "1,290",
+          files: ["app/local-services.js", "app/gemini.js", "app/codex.js", "app/whisper.js", "app/on-device.js"],
+        },
+        cli: {
+          layer: "Execution Planner", badge: "Automation",
+          title: "Commands & Headless CLI",
+          desc: "Parses structured desktop commands, executes multi-step workflows, validates batches, and powers the headless command-line runner.",
+          nodes: "44", edges: "424",
+          files: ["app/commands.js", "app/headless/cli.js", "app/headless/runner.js", "bin/rvnx-cli.js"],
+        },
+        guard: {
+          layer: "Safety Gate", badge: "Mandatory",
+          title: "Safety Guard & Review",
+          desc: "Validates focus, target coordinates, and cancellation state before every real input. High-impact actions pause for explicit human approval.",
+          nodes: "71", edges: "482",
+          files: ["app/controls/guard.js", "app/controls/review.js", "app/input-guard.js", "app/pointer.js"],
+        },
+        os: {
+          layer: "Native Adapters", badge: "Cross-Platform",
+          title: "OS Drivers & Browser",
+          desc: "Platform-specific control adapters for Windows (C# helper), macOS (Accessibility), Linux (X11, GNOME Wayland portal, PipeWire), and browser automation.",
+          nodes: "238", edges: "1,020",
+          files: ["app/controls/windows-helper.cs", "app/controls/mac.js", "app/gnome-portal.py", "app/browser/control.js"],
+        },
+      };
+
+      // Edges between architectural nodes with colors & scenario memberships
+      const EDGES = [
+        { from: "input", to: "ui", color: "#22d3ee", flows: ["all", "voice", "local"] },
+        { from: "ui", to: "ipc", color: "#a78bfa", flows: ["all", "voice", "local", "safety"] },
+        { from: "ipc", to: "main", color: "#34d399", flows: ["all", "voice", "local", "safety"] },
+        { from: "main", to: "lang", color: "#f89880", flows: ["all", "voice", "local"] },
+        { from: "main", to: "ai", color: "#22d3ee", flows: ["all", "voice", "safety"] },
+        { from: "main", to: "cli", color: "#818cf8", flows: ["all", "local", "safety", "browser"] },
+        { from: "lang", to: "ai", color: "#f89880", flows: ["all", "voice"] },
+        { from: "ai", to: "cli", color: "#22d3ee", flows: ["all", "voice", "browser"] },
+        { from: "lang", to: "cli", color: "#f89880", flows: ["all", "local"] },
+        { from: "main", to: "guard", color: "#fbbf24", flows: ["all", "safety"] },
+        { from: "cli", to: "guard", color: "#fbbf24", flows: ["all", "voice", "local", "safety", "browser"] },
+        { from: "guard", to: "os", color: "#fb7185", flows: ["all", "voice", "local", "safety", "browser"] },
+        { from: "ai", to: "guard", color: "#fbbf24", flows: ["all", "safety"] },
+      ];
+
+      let activeFlow = "all";
+      let selectedNode = "main";
+      let paused = false;
+
+      function renderEdges() {
+        const wrap = $("#canvas-wrap");
+        const svg = $("#link-svg");
+        const wr = wrap.getBoundingClientRect();
+        if (!wr.width || window.innerWidth <= 820) { svg.innerHTML = ""; return; }
+        svg.setAttribute("viewBox", `0 0 ${wr.width} ${wr.height}`);
+
+        const parts = [];
+        EDGES.forEach((e, idx) => {
+          const a = document.querySelector(`.arch-node[data-id="${e.from}"]`);
+          const b = document.querySelector(`.arch-node[data-id="${e.to}"]`);
+          if (!a || !b) return;
+          const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+          const sameCol = Math.abs(ar.left - br.left) < 40;
+          let d;
+          if (sameCol) {
+            const x1 = ar.left + ar.width / 2 - wr.left;
+            const y1 = ar.bottom - wr.top;
+            const x2 = br.left + br.width / 2 - wr.left;
+            const y2 = br.top - wr.top;
+            d = `M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`;
+          } else {
+            const x1 = ar.right - wr.left;
+            const y1 = ar.top + ar.height / 2 - wr.top;
+            const x2 = br.left - wr.left;
+            const y2 = br.top + br.height / 2 - wr.top;
+            const dx = Math.max(36, (x2 - x1) * 0.5);
+            d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+          }
+          const inFlow = e.flows.includes(activeFlow);
+          const touchesSel = !selectedNode || e.from === selectedNode || e.to === selectedNode;
+          const hot = inFlow && touchesSel && (selectedNode !== null || activeFlow !== "all");
+          const dim = !inFlow || (selectedNode && !touchesSel);
+          const pid = `ep-${idx}`;
+          parts.push(`<path id="${pid}" class="edge-base ${dim ? "edge-dim" : ""}" d="${d}" />`);
+          parts.push(
+            `<path class="edge-glow ${dim ? "edge-dim" : ""} ${hot ? "edge-hot" : ""}" stroke="${e.color}" style="color:${e.color};opacity:${dim ? 0.08 : 0.72}" d="${d}" />`,
+          );
+          if (!dim && !paused && !reduced) {
+            const dur = (2.1 + (idx % 4) * 0.35).toFixed(2);
+            const begin = ((idx * 0.24) % 1.4).toFixed(2);
+            parts.push(
+              `<circle r="3.6" opacity="0" fill="${e.color}" style="filter:drop-shadow(0 0 7px ${e.color})"><set attributeName="opacity" to="1" begin="${begin}s"/><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>`,
+            );
+          }
+        });
+        svg.innerHTML = parts.join("");
+      }
+
+      function selectNode(id) {
+        selectedNode = id;
+        const connected = new Set();
+        if (id) {
+          connected.add(id);
+          EDGES.forEach((e) => {
+            if (e.from === id) connected.add(e.to);
+            if (e.to === id) connected.add(e.from);
+          });
+        }
+        $$(".arch-node").forEach((el) => {
+          const nid = el.dataset.id;
+          el.classList.toggle("selected", nid === id);
+          el.classList.toggle("dim", Boolean(id) && !connected.has(nid));
+        });
+        if (id && NODE_INFO[id]) {
+          const info = NODE_INFO[id];
+          $("#insp-layer").textContent = info.layer;
+          $("#insp-badge").textContent = info.badge;
+          $("#insp-title").textContent = info.title;
+          $("#insp-desc").textContent = info.desc;
+          $("#insp-nodes").textContent = info.nodes;
+          $("#insp-edges").textContent = info.edges;
+          $("#insp-files").innerHTML = info.files
+            .map((f) => `<a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/${f}" target="_blank" rel="noopener"><span>${f}</span><span>&rarr;</span></a>`)
+            .join("");
+        }
+        renderEdges();
+      }
+
+      $$(".arch-node").forEach((el) => el.addEventListener("click", () => selectNode(el.dataset.id)));
+      $$("#scenario-pills button").forEach((b) => b.addEventListener("click", () => {
+        $$("#scenario-pills button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeFlow = b.dataset.flow;
+        selectedNode = null;
+        $$(".arch-node").forEach((n) => {
+          n.classList.remove("selected");
+          const active = activeFlow === "all" || EDGES.some((e) => e.flows.includes(activeFlow) && (e.from === n.dataset.id || e.to === n.dataset.id));
+          n.classList.toggle("dim", !active);
+        });
+        renderEdges();
+      }));
+
+      $("#toggle-anim").addEventListener("click", () => {
+        paused = !paused;
+        $("#diagram-shell").classList.toggle("paused", paused);
+        $("#toggle-anim").textContent = paused ? "Resume Flow" : "Pause Flow";
+        renderEdges();
+      });
+
+      $("#reset-sel").addEventListener("click", () => {
+        activeFlow = "all";
+        selectedNode = null;
+        $$("#scenario-pills button").forEach((x) => x.classList.toggle("active", x.dataset.flow === "all"));
+        $$(".arch-node").forEach((el) => el.classList.remove("selected", "dim"));
+        showInspector("main");
+        renderEdges();
+      });
+
+      // Cross-layer matrix (real data from graphify-out/graph.json)
+      const MATRIX = [
+        ["AI → Core", 119, "ai"],
+        ["Core → AI", 104, "ai"],
+        ["Core → Safety", 104, "guard"],
+        ["AI → CLI", 66, "cli"],
+        ["Core → CLI", 51, "cli"],
+        ["Core → OS", 39, "os"],
+        ["CLI → Core", 32, "main"],
+        ["Safety → Core", 30, "guard"],
+        ["CLI → Safety", 28, "guard"],
+        ["AI → OS", 20, "os"],
+        ["OS → Core", 20, "os"],
+        ["OS → Safety", 19, "guard"],
+      ];
+      $("#matrix-grid").innerHTML = MATRIX.map(([pair, count, target]) => `
+        <button class="edge-row glass" data-target="${target}">
+          <span class="edge-pair">${pair}</span>
+          <div class="edge-track"><div class="edge-fill" style="width:${Math.round((count / 119) * 100)}%"></div></div>
+          <span class="edge-num">${count}</span>
+        </button>`).join("");
+      $$("#matrix-grid .edge-row").forEach((b) => b.addEventListener("click", () => {
+        selectNode(b.dataset.target);
+        $("#diagram").scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+
+      // Top hubs from graphify-out/graph.json
+      const HUBS = [
+        ["app/main.js", 203, 1665, "Electron main process, lifecycle, window placement, IPC routing & updates."],
+        ["app/controls/guard.js", 71, 482, "Focus, target, and cancellation safety validator before real desktop input."],
+        ["app/commands.js", 44, 424, "Structured command parsing, validation, and desktop action dispatching."],
+        ["app/local-services.js", 42, 345, "Local whisper/llama runtime orchestration, health checks & voice loops."],
+        ["app/controls/windows-helper.cs", 48, 312, "Native Windows input, UI automation, window focus, and DPI control helper."],
+        ["app/gnome-portal.py", 81, 311, "GNOME Wayland RemoteDesktop portal & PipeWire capture bridge."],
+        ["app/bar.js", 58, 267, "Floating drag-anywhere command bar state machine, sheets & voice UX."],
+        ["app/gemini.js", 36, 243, "Google Gemini API client, streaming responses & multimodal vision input."],
+        ["app/speech.js", 31, 240, "Microphone audio pipeline, level metering, and speech session control."],
+      ];
+      $("#hubs-grid").innerHTML = HUBS.map(([file, n, d, desc]) => `
+        <a class="hub-card glass" href="https://github.com/Rishabhvaibhav/RVNX/blob/main/${file}" target="_blank" rel="noopener">
+          <code>${file}</code>
+          <p>${desc}</p>
+          <div class="hub-meta"><span>${n} nodes</span><span>${d} degree</span></div>
+        </a>`).join("");
+
+      function showInspector(id) {
+        const info = NODE_INFO[id || "main"];
+        if (!info) return;
+        $("#insp-layer").textContent = info.layer;
+        $("#insp-badge").textContent = info.badge;
+        $("#insp-title").textContent = info.title;
+        $("#insp-desc").textContent = info.desc;
+        $("#insp-nodes").textContent = info.nodes;
+        $("#insp-edges").textContent = info.edges;
+        $("#insp-files").innerHTML = info.files
+          .map((f) => `<a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/${f}" target="_blank" rel="noopener"><span>${f}</span><span>&rarr;</span></a>`)
+          .join("");
+      }
+
+      // Initialize with ALL nodes & animated links illuminated!
+      selectedNode = null;
+      $$(".arch-node").forEach((el) => el.classList.remove("selected", "dim"));
+      showInspector("main");
+      renderEdges();
+      window.addEventListener("resize", renderEdges);
+      if (document.fonts?.ready) document.fonts.ready.then(renderEdges);
+    </script>
+  </body>
+</html>
