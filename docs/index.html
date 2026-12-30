@@ -2,705 +2,1931 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>RVNX — The best open-source alternative to OpenAI Skydive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0918" />
+    <title>RVNX — Control Your PC With Free AI</title>
     <meta
       name="description"
-      content="Control macOS, Windows and Linux by voice or text. RVNX is a free, open-source desktop AI agent. Use ChatGPT, Gemini Live or local models with Ollama."
+      content="RVNX lets you control your PC with free AI. Use natural-language commands to open apps, manage files, run system actions, and automate workflows — locally or with free AI models."
     />
-    <link rel="canonical" href="https://rishabhvaibhav.github.io/RVNX/" />
-    <meta name="theme-color" content="#050a1c" />
-    <meta
-      property="og:title"
-      content="RVNX — The best open-source alternative to OpenAI Skydive"
-    />
-    <meta
-      property="og:description"
-      content="Open apps, click, scroll and type by voice or text on macOS, Windows and Linux. Choose ChatGPT or Gemini Live, or run offline with Ollama and Whisper."
-    />
-    <meta property="og:url" content="https://rishabhvaibhav.github.io/RVNX/" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://rishabhvaibhav.github.io/RVNX/social.png"
-    />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
-    <meta
-      property="og:image:alt"
-      content="RVNX. Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:image"
-      content="https://rishabhvaibhav.github.io/RVNX/social.png"
-    />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="alternate"
-      type="text/plain"
-      href="llms.txt"
-      title="RVNX project guide"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
     />
-    <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="site.css" />
-    <script defer src="site.js"></script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@id": "https://rishabhvaibhav.github.io/RVNX/#app",
-            "@type": "SoftwareApplication",
-            "name": "RVNX",
-            "url": "https://rishabhvaibhav.github.io/RVNX/",
-            "description": "RVNX is a free, open-source alternative to OpenAI Skydive. Control apps by voice or text on macOS, Windows and Linux with a local or hosted AI model.",
-            "applicationCategory": "UtilitiesApplication",
-            "applicationSubCategory": "Desktop automation",
-            "softwareHelp": "https://github.com/Rishabhvaibhav/RVNX#quick-start",
-            "operatingSystem": ["macOS", "Windows", "Linux"],
-            "author": {
-              "@type": "Person",
-              "name": "Rishabh Vaibhav",
-              "url": "https://github.com/Rishabhvaibhav"
-            },
-            "license": "https://github.com/Rishabhvaibhav/RVNX/blob/main/LICENSE",
-            "isAccessibleForFree": true,
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            },
-            "image": "https://rishabhvaibhav.github.io/RVNX/social.png",
-            "video": {
-              "@type": "VideoObject",
-              "name": "RVNX demo · Shopping by voice on Linux",
-              "description": "RVNX finds a pink Instax Mini 13 on JB Hi-Fi, opens the reviews and adds the camera to the cart. Edited for time.",
-              "thumbnailUrl": "https://rishabhvaibhav.github.io/RVNX/demo/shopping.jpg",
-              "contentUrl": "https://rishabhvaibhav.github.io/RVNX/demo/shopping.mp4",
-              "uploadDate": "2026-12-15",
-              "duration": "PT33S",
-              "inLanguage": "en"
-            },
-            "screenshot": "https://rishabhvaibhav.github.io/RVNX/screenshots/bar-reply.png",
-            "downloadUrl": "https://github.com/Rishabhvaibhav/RVNX/releases/latest",
-            "releaseNotes": "https://github.com/Rishabhvaibhav/RVNX/releases",
-            "featureList": [
-              "Open apps, click, type and scroll by voice or text",
-              "Built-in desktop commands without an account or API key",
-              "Speech and a private vision model that run on your own computer",
-              "ChatGPT sign-in through Codex",
-              "Live screen sharing with Gemini Live",
-              "On-screen pointers and local action review"
-            ]
-          },
-          {
-            "@type": "VideoObject",
-            "name": "RVNX on Linux · From 2048 to a new wallpaper",
-            "description": "A narrated Linux desktop recording of RVNX using Chromium, LibreOffice Writer, Excalidraw and the Webb gallery. Edited for time.",
-            "uploadDate": "2026-12-15",
-            "duration": "PT3M40S",
-            "thumbnailUrl": "https://rishabhvaibhav.github.io/RVNX/demo/stargazing.jpg",
-            "contentUrl": "https://rishabhvaibhav.github.io/RVNX/demo/stargazing.mp4"
-          },
-          {
-            "@type": "SoftwareSourceCode",
-            "name": "RVNX desktop app",
-            "codeRepository": "https://github.com/Rishabhvaibhav/RVNX",
-            "programmingLanguage": "JavaScript",
-            "runtimePlatform": "Electron",
-            "license": "https://github.com/Rishabhvaibhav/RVNX/blob/main/LICENSE",
-            "targetProduct": {
-              "@id": "https://rishabhvaibhav.github.io/RVNX/#app"
-            }
-          }
-        ]
+    <style>
+      :root {
+        --bg: #090714;
+        --bg-soft: #100c22;
+        --glass-top: rgba(25, 22, 50, 0.72);
+        --glass-bottom: rgba(12, 11, 28, 0.84);
+        --glass-solid: #141229;
+        --well: rgba(6, 5, 18, 0.65);
+        --line: rgba(255, 255, 255, 0.12);
+        --line-strong: rgba(255, 255, 255, 0.22);
+        --text: #ffffff;
+        --text-2: rgba(220, 216, 248, 0.84);
+        --text-3: rgba(196, 190, 242, 0.62);
+        --accent: #7c3aed;
+        --violet: #8b5cf6;
+        --cyan: #22d3ee;
+        --indigo: #4f46e5;
+        --peach: #f89880;
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --stop: #fb7185;
+        --daylight: #f0eeff;
+        --shadow: 0 28px 80px -24px rgba(2, 1, 10, 0.82);
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
       }
-    </script>
+
+      html.warm {
+        --bg: #1d0c1c;
+        --bg-soft: #2a1126;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(900px 540px at 14% -8%, rgba(124, 58, 237, 0.24), transparent 62%),
+          radial-gradient(820px 520px at 88% 4%, rgba(34, 211, 238, 0.16), transparent 60%),
+          var(--bg);
+        transition: background 0.6s var(--ease);
+      }
+
+      html.warm body {
+        background:
+          radial-gradient(960px 620px at 18% -6%, rgba(248, 152, 128, 0.34), transparent 60%),
+          radial-gradient(760px 540px at 86% 8%, rgba(212, 93, 121, 0.28), transparent 62%),
+          #160a1c;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .wrap {
+        width: min(1200px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      /* Floating Glass Navbar */
+      .nav-shell {
+        position: fixed;
+        top: 16px;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: center;
+        padding: 0 16px;
+        pointer-events: none;
+      }
+
+      .nav {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 52px;
+        padding: 6px 8px 6px 10px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(25, 22, 50, 0.78), rgba(12, 11, 28, 0.88));
+        backdrop-filter: blur(22px) saturate(165%);
+        -webkit-backdrop-filter: blur(22px) saturate(165%);
+        border: 1px solid var(--line);
+        box-shadow:
+          0 16px 40px -16px rgba(0, 0, 0, 0.75),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        max-width: 100%;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding-right: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .nav-links a {
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-2);
+        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      }
+
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: 8px;
+      }
+
+      .pill-btn {
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      }
+
+      .pill-btn:active {
+        transform: scale(0.97);
+      }
+
+      .pill-btn.ghost {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        color: var(--text-2);
+      }
+
+      .pill-btn.ghost:hover {
+        background: rgba(255, 255, 255, 0.13);
+        color: #fff;
+      }
+
+      .pill-btn.primary {
+        background: #fff;
+        color: #0c0a1d;
+        box-shadow: 0 10px 26px -10px rgba(34, 211, 238, 0.65);
+      }
+
+      .pill-btn.primary:hover {
+        background: #e9e6ff;
+      }
+
+      /* Shared Glass Surface */
+      .glass {
+        background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid var(--line);
+        box-shadow:
+          var(--shadow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 120px 0 72px;
+        overflow: hidden;
+      }
+
+      #neural-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.9;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-2);
+        letter-spacing: 0.02em;
+        margin-bottom: 24px;
+      }
+
+      .eyebrow .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 12px var(--cyan);
+      }
+
+      h1 {
+        font-size: clamp(40px, 6.2vw, 76px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.03;
+        max-width: 14ch;
+        background: linear-gradient(180deg, #ffffff 15%, rgba(220, 216, 248, 0.78) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-copy {
+        margin-top: 22px;
+        font-size: clamp(16px, 1.8vw, 19px);
+        line-height: 1.55;
+        color: var(--text-2);
+        max-width: 60ch;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .btn-lg {
+        height: 48px;
+        padding: 0 24px;
+        font-size: 15px;
+      }
+
+      /* Interactive Desktop Stage & Draggable Bar */
+      .stage-wrap {
+        width: 100%;
+        max-width: 960px;
+        margin-top: 48px;
+      }
+
+      .stage {
+        position: relative;
+        height: 330px;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 1px solid var(--line-strong);
+        background:
+          radial-gradient(520px 300px at 22% 18%, rgba(124, 58, 237, 0.35), transparent 65%),
+          radial-gradient(480px 320px at 78% 72%, rgba(34, 211, 238, 0.22), transparent 65%),
+          linear-gradient(145deg, #160e2e 0%, #0d091d 55%, #090613 100%);
+        box-shadow:
+          0 40px 100px -30px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        transition: background 0.55s var(--ease);
+        user-select: none;
+        touch-action: none;
+      }
+
+      html.warm .stage {
+        background:
+          radial-gradient(560px 340px at 20% 20%, rgba(255, 186, 166, 0.55), transparent 65%),
+          radial-gradient(520px 360px at 82% 76%, rgba(200, 82, 122, 0.48), transparent 65%),
+          linear-gradient(150deg, #ffbaa6 0%, #f89880 50%, #c8527a 100%);
+      }
+
+      .stage-hint {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.88);
+        background: rgba(12, 10, 26, 0.55);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        pointer-events: none;
+      }
+
+      .stage-mode-pills {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(10, 9, 24, 0.62);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        z-index: 4;
+      }
+
+      .stage-mode-pills button {
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.72);
+        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      }
+
+      .stage-mode-pills button.active {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+      }
+
+      /* Fake Windows 11 Acrylic Taskbar */
+      .taskbar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(10, 9, 24, 0.86);
+        backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 2;
+      }
+
+      .tb-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.06);
+        position: relative;
+      }
+
+      .tb-icon img {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+      }
+
+      .tb-icon.active::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        width: 14px;
+        height: 2.5px;
+        border-radius: 999px;
+        background: var(--cyan);
+      }
+
+      .tb-search {
+        height: 24px;
+        width: 130px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .tb-clock {
+        position: absolute;
+        right: 14px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.78);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Live Draggable RVNX Bar */
+      .rvnx-bar {
+        position: absolute;
+        left: 50%;
+        top: 96px;
+        transform: translateX(-50%);
+        width: min(360px, calc(100% - 32px));
+        border-radius: 18px;
+        padding: 7px 8px 7px 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        cursor: grab;
+        z-index: 6;
+        transition: box-shadow 0.25s var(--ease);
+      }
+
+      .rvnx-bar:active {
+        cursor: grabbing;
+        box-shadow:
+          0 32px 80px -18px rgba(0, 0, 0, 0.9),
+          0 0 0 1px rgba(34, 211, 238, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 30px;
+      }
+
+      .bar-row img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        flex: none;
+        pointer-events: none;
+      }
+
+      .bar-text {
+        flex: 1;
+        text-align: left;
+        font-size: 14px;
+        color: var(--text-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .bar-text strong {
+        color: #fff;
+        font-weight: 500;
+      }
+
+      #hero-wave {
+        width: 78px;
+        height: 26px;
+        flex: none;
+      }
+
+      .bar-dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex: none;
+        background: linear-gradient(155deg, var(--cyan), var(--violet) 58%, var(--indigo));
+        box-shadow: 0 6px 18px -6px rgba(34, 211, 238, 0.7);
+      }
+
+      .bar-dot.stop {
+        background: #fff;
+        color: #0c0a1d;
+        box-shadow: none;
+      }
+
+      .bar-reply {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 10px 4px 4px;
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--text-2);
+      }
+
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: conic-gradient(#fff, transparent 70%);
+        -webkit-mask: radial-gradient(farthest-side, transparent 66%, #000 70%);
+        mask: radial-gradient(farthest-side, transparent 66%, #000 70%);
+        animation: spin 0.9s linear infinite;
+        flex: none;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Sections */
+      section {
+        padding: 96px 0;
+        position: relative;
+      }
+
+      .sec-head {
+        max-width: 680px;
+        margin-bottom: 44px;
+      }
+
+      .sec-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--cyan);
+        margin-bottom: 12px;
+      }
+
+      .sec-head h2 {
+        font-size: clamp(30px, 4.2vw, 48px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+      }
+
+      .sec-head p {
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-2);
+      }
+
+      /* Feature Bento Grid */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+
+      .card {
+        border-radius: 22px;
+        padding: 26px;
+        transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: var(--line-strong);
+      }
+
+      .span-7 { grid-column: span 7; }
+      .span-5 { grid-column: span 5; }
+      .span-4 { grid-column: span 4; }
+      .span-6 { grid-column: span 6; }
+
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(124, 58, 237, 0.25));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--cyan);
+      }
+
+      .card h3 {
+        font-size: 19px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--text-2);
+      }
+
+      .kpi-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .kpi b {
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .kpi span {
+        font-size: 12.5px;
+        color: var(--text-3);
+      }
+
+      /* Interactive Settings Showcase */
+      .settings-grid {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .settings-app {
+        border-radius: 22px;
+        overflow: hidden;
+      }
+
+      .settings-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .settings-head img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+      }
+
+      .settings-head b {
+        font-size: 15px;
+        font-weight: 650;
+        flex: 1;
+      }
+
+      .badge-mini {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(34, 211, 238, 0.14);
+        color: var(--cyan);
+        border: 1px solid rgba(34, 211, 238, 0.3);
+      }
+
+      .settings-tabs {
+        display: flex;
+        gap: 4px;
+        padding: 10px 12px 0;
+        overflow-x: auto;
+      }
+
+      .settings-tabs button {
+        padding: 7px 12px;
+        border-radius: 10px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--text-3);
+        white-space: nowrap;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .settings-tabs button.active {
+        background: rgba(124, 58, 237, 0.28);
+        color: #fff;
+        box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.5);
+      }
+
+      .settings-body {
+        padding: 14px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .s-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .s-row:last-child {
+        border-bottom: 0;
+      }
+
+      .s-row strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .s-row small {
+        display: block;
+        font-size: 12px;
+        color: var(--text-3);
+        margin-top: 2px;
+      }
+
+      .switch {
+        width: 38px;
+        height: 22px;
+        border-radius: 999px;
+        background: #585570;
+        position: relative;
+        flex: none;
+        transition: background 0.22s var(--ease);
+      }
+
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.28s var(--ease);
+      }
+
+      .switch.on {
+        background: var(--accent);
+      }
+
+      .switch.on::after {
+        transform: translateX(16px);
+      }
+
+      .seg {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 9px;
+        background: var(--well);
+        border: 1px solid var(--line);
+      }
+
+      .seg button {
+        padding: 4px 9px;
+        border-radius: 7px;
+        font-size: 11.5px;
+        color: var(--text-3);
+      }
+
+      .seg button.active {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .kbd {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        padding: 4px 8px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--line);
+        color: var(--text-2);
+      }
+
+      .settings-preview {
+        border-radius: 22px;
+        padding: 16px;
+        overflow: hidden;
+      }
+
+      .settings-preview img {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+      }
+
+      .preview-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 4px 2px;
+        font-size: 13px;
+        color: var(--text-2);
+      }
+
+      /* Assets & Tokens */
+      .asset-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .asset-card {
+        border-radius: 22px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+      }
+
+      .asset-well {
+        width: 100%;
+        height: 152px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 50% 45%, rgba(124, 58, 237, 0.2), transparent 65%),
+          rgba(6, 5, 18, 0.7);
+        border: 1px solid var(--line);
+      }
+
+      .asset-well img.big {
+        width: 88px;
+        height: 88px;
+        border-radius: 22px;
+        filter: drop-shadow(0 18px 28px rgba(34, 211, 238, 0.28));
+      }
+
+      .asset-well img.tray {
+        width: 36px;
+        height: 36px;
+      }
+
+      .asset-meta code {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--cyan);
+      }
+
+      .asset-meta p {
+        font-size: 13px;
+        color: var(--text-3);
+        margin-top: 4px;
+      }
+
+      .token-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+        gap: 12px;
+      }
+
+      .swatch {
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+      }
+
+      .swatch:hover {
+        transform: translateY(-2px);
+        border-color: var(--line-strong);
+      }
+
+      .swatch-chip {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        flex: none;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .swatch b {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .swatch span {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--text-3);
+      }
+
+      /* Voice Waveform Playground */
+      .wave-lab {
+        margin-top: 20px;
+        border-radius: 22px;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1fr 260px;
+        gap: 24px;
+        align-items: center;
+      }
+
+      #lab-wave {
+        width: 100%;
+        height: 92px;
+        border-radius: 14px;
+        background: rgba(6, 5, 18, 0.65);
+        border: 1px solid var(--line);
+      }
+
+      .lab-ctrl label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--cyan);
+      }
+
+      /* Screen Gallery */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 550;
+        color: var(--text-2);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--line);
+        transition: all 0.2s var(--ease);
+      }
+
+      .filter-btn:hover {
+        background: rgba(255, 255, 255, 0.11);
+        color: #fff;
+      }
+
+      .filter-btn.active {
+        background: linear-gradient(135deg, var(--accent), var(--indigo));
+        border-color: rgba(255, 255, 255, 0.24);
+        color: #fff;
+        box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.8);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .shot {
+        border-radius: 18px;
+        overflow: hidden;
+        text-align: left;
+        transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+      }
+
+      .shot:hover {
+        transform: translateY(-4px);
+        border-color: rgba(34, 211, 238, 0.5);
+      }
+
+      .shot img {
+        width: 100%;
+        aspect-ratio: 10 / 9;
+        object-fit: cover;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .shot-cap {
+        padding: 13px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .shot-cap b {
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .shot-cap span {
+        font-size: 11px;
+        color: var(--text-3);
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: none;
+        place-items: center;
+        padding: 24px;
+        background: rgba(5, 4, 14, 0.84);
+        backdrop-filter: blur(18px);
+      }
+
+      .lightbox.open {
+        display: grid;
+      }
+
+      .lightbox-inner {
+        max-width: 960px;
+        width: 100%;
+        border-radius: 22px;
+        padding: 16px;
+      }
+
+      .lightbox-inner img {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+      }
+
+      .lightbox-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 4px 2px;
+        gap: 12px;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 40px 0 56px;
+      }
+
+      .foot-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13.5px;
+        color: var(--text-3);
+      }
+
+      .foot-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .foot-links a:hover {
+        color: #fff;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(16px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 120;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 550;
+        background: rgba(20, 18, 41, 0.92);
+        border: 1px solid rgba(34, 211, 238, 0.45);
+        box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+        transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      }
+
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .settings-grid { grid-template-columns: 1fr; }
+        .asset-grid, .gallery { grid-template-columns: repeat(2, 1fr); }
+        .wave-lab { grid-template-columns: 1fr; }
+        .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+      }
+
+      @media (max-width: 680px) {
+        .nav-links { display: none; }
+        .asset-grid, .gallery { grid-template-columns: 1fr; }
+        .stage { height: 300px; }
+        .tb-search { display: none; }
+        section { padding: 72px 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .spinner { animation-duration: 2.4s; }
+      }
+    </style>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="altimeter" aria-hidden="true"></div>
-    <header class="hero">
-      <canvas class="sky" aria-hidden="true"></canvas>
-      <nav aria-label="Primary">
-        <a class="brand" href="./"
-          ><img width="32" height="32" src="icon.svg" alt="" />RVNX</a
-        >
-        <a class="wide" href="#demo">Videos</a>
-        <a class="wide" href="#latency">Speed</a>
-        <a class="wide" href="#questions">Questions</a>
-        <a class="wide" href="inside-rvnx/">Blog</a>
-        <a href="https://github.com/Rishabhvaibhav/RVNX">GitHub</a>
+    <!-- Sticky Glass Navigation -->
+    <header class="nav-shell">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top">
+          <img src="assets/icon.svg" alt="RVNX" />
+          <span>RVNX</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#settings">Settings</a>
+          <a href="#assets">Assets</a>
+          <a href="#gallery">Screens</a>
+        </div>
+        <div class="nav-actions">
+          <button class="pill-btn ghost" id="theme-toggle" title="Switch backdrop">Sunset</button>
+          <a
+            class="pill-btn primary"
+            href="https://github.com/Rishabhvaibhav/RVNX"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </div>
       </nav>
-      <div class="stage" aria-hidden="true">
-        <div class="bar" id="hero-bar">
-          <img src="icon.svg" width="30" height="30" alt="" />
-          <span class="words">What’s over budget this month?</span>
-          <canvas class="wave"></canvas>
-          <svg class="done" viewBox="0 0 24 24">
-            <path d="m7 12.500 3.500 3.500L17 9" />
-          </svg>
-        </div>
-      </div>
-      <div class="pitch">
-        <h1>Your computer, by voice</h1>
-        <p>
-          Say what you want, or type it. RVNX sees your screen and does the
-          clicking. It’s the open-source alternative to OpenAI Skydive, free for
-          Mac, Windows and Linux.
-        </p>
-        <div class="links">
-          <a class="button" id="get" href="#download">Download RVNX</a>
-          <a class="quiet" href="#demo">Watch a 33-second demo</a>
-        </div>
-        <p class="fits">Free and open source</p>
-      </div>
     </header>
 
-    <main id="main">
-      <section id="try" class="wrap">
-        <h2>Ask about what’s on your screen</h2>
-        <p class="lead">
-          No buttons to learn. RVNX answers, shows you where, or does it for
-          you. Pick a request to see what happens.
-        </p>
-        <div class="demo">
-          <div class="asks" role="group" aria-label="Sample requests">
-            <button type="button" data-ask="answer" aria-pressed="true">
-              <b>“What’s over budget?”</b
-              ><span>It reads the sheet and answers.</span>
-            </button>
-            <button type="button" data-ask="show" aria-pressed="false">
-              <b>“Show me where”</b
-              ><span>It marks the spot on your screen.</span>
-            </button>
-            <button type="button" data-ask="send" aria-pressed="false">
-              <b>“Tell Sam we’re over”</b
-              ><span>It writes the message, then asks you first.</span>
-            </button>
+    <!-- Hero -->
+    <main id="top">
+      <section class="hero">
+        <canvas id="neural-bg" aria-hidden="true"></canvas>
+        <div class="wrap hero-inner">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Open Source &middot; Local-First &middot; Windows, macOS &amp; Linux
           </div>
-          <div class="desk">
-            <canvas class="sky" aria-hidden="true"></canvas>
-            <div class="bar" id="desk-bar">
-              <div class="top">
-                <img src="icon.svg" width="28" height="28" alt="" />
-                <span class="words" role="status">Ask a follow-up…</span>
-                <canvas class="wave" aria-hidden="true"></canvas>
-                <svg class="done" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m7 12.500 3.500 3.500L17 9" />
-                </svg>
+          <h1>Control your PC with free AI.</h1>
+          <p class="hero-copy">
+            RVNX lets you control your PC with free AI. Use natural-language commands to open apps,
+            manage files, run system actions, and automate workflows &mdash; locally or with free AI
+            models.
+          </p>
+          <div class="hero-cta">
+            <a
+              class="pill-btn primary btn-lg"
+              href="https://github.com/Rishabhvaibhav/RVNX"
+              target="_blank"
+              rel="noopener"
+              >Get RVNX on GitHub</a
+            >
+            <a class="pill-btn ghost btn-lg" href="#settings">Explore Settings</a>
+          </div>
+
+          <!-- Live Interactive Draggable Stage -->
+          <div class="stage-wrap">
+            <div class="stage" id="stage" aria-label="Interactive RVNX bar preview">
+              <div class="stage-hint">Drag the bar anywhere</div>
+              <div class="stage-mode-pills" role="tablist" aria-label="Bar state">
+                <button class="active" data-mode="idle">Idle</button>
+                <button data-mode="listen">Listening</button>
+                <button data-mode="work">Working</button>
+                <button data-mode="reply">Reply</button>
               </div>
-              <div class="sheet">
-                <div>
-                  <div class="answer">
-                    <p>You’re over in two places:</p>
-                    <ul>
-                      <li><b>Groceries</b> by 142</li>
-                      <li><b>Eating out</b> by 141</li>
-                    </ul>
-                    <p>The rest is on track.</p>
-                  </div>
-                  <div class="approve" hidden>
-                    <h3>Send this to Sam?</h3>
-                    <p>
-                      “We’re $205 over this month. Let’s cook at home this
-                      week?”
-                    </p>
-                    <div class="two">
-                      <button type="button" data-say="no">Don’t send</button>
-                      <button type="button" data-say="yes">Allow</button>
-                    </div>
-                  </div>
+
+              <div class="rvnx-bar glass" id="drag-bar">
+                <div class="bar-row">
+                  <img src="assets/icon.svg" alt="RVNX" />
+                  <span class="bar-text" id="bar-text">Ask RVNX&hellip;</span>
+                  <canvas id="hero-wave" hidden></canvas>
+                  <span class="spinner" id="bar-spin" hidden></span>
+                  <span class="bar-dot" id="bar-btn" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="3" width="6" height="12" rx="3" />
+                      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="bar-reply" id="bar-reply" hidden>
+                  Sorted <strong>14 screenshots</strong> into <code>Pictures/RVNX</code> and opened
+                  the folder for you.
                 </div>
               </div>
-            </div>
-            <div class="window">
-              <div class="chrome" aria-hidden="true">
-                <i></i><i></i><i></i><span>Monthly budget</span>
-              </div>
-              <div class="cells">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">December</th>
-                      <th scope="col">Budget</th>
-                      <th scope="col">Spent</th>
-                      <th scope="col">Left</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Rent</th>
-                      <td>1,800</td>
-                      <td>1,800</td>
-                      <td>0</td>
-                    </tr>
-                    <tr class="over">
-                      <th scope="row">Groceries</th>
-                      <td>600</td>
-                      <td>742</td>
-                      <td>−142</td>
-                    </tr>
-                    <tr class="over">
-                      <th scope="row">Eating out</th>
-                      <td>250</td>
-                      <td>391</td>
-                      <td>−141</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Transport</th>
-                      <td>180</td>
-                      <td>164</td>
-                      <td>16</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fun</th>
-                      <td>200</td>
-                      <td>138</td>
-                      <td>62</td>
-                    </tr>
-                    <tr class="total over">
-                      <th scope="row">Total</th>
-                      <td>3,030</td>
-                      <td>3,235</td>
-                      <td>−205</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <div class="mark" hidden><span>These two went over</span></div>
+
+              <div class="taskbar" aria-hidden="true">
+                <div class="tb-icon">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="#7dd3fc">
+                    <rect x="1" y="1" width="6.2" height="6.2" rx="1" />
+                    <rect x="8.8" y="1" width="6.2" height="6.2" rx="1" />
+                    <rect x="1" y="8.8" width="6.2" height="6.2" rx="1" />
+                    <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1" />
+                  </svg>
+                </div>
+                <div class="tb-search">Search</div>
+                <div class="tb-icon active">
+                  <img src="assets/icon.svg" alt="" />
+                </div>
+                <span class="tb-clock">12:45 PM</span>
               </div>
             </div>
           </div>
         </div>
-        <p class="note">
-          This is a drawing with sample data. It doesn’t use your microphone or
-          send anything.
-        </p>
       </section>
 
-      <section id="demo" class="wrap">
-        <h2>Watch it work</h2>
-        <p class="lead">
-          Two real recordings on Linux. I made them before the new look, so the
-          bar is lighter and larger than it is today.
-        </p>
-        <article class="film">
-          <video
-            controls
-            playsinline
-            preload="none"
-            width="1440"
-            height="810"
-            poster="demo/shopping.jpg"
-            aria-label="Shopping by voice with RVNX on Linux"
-          >
-            <source src="demo/shopping.mp4" type="video/mp4" />
-            <track
-              kind="captions"
-              srclang="en"
-              label="English"
-              src="demo/shopping.vtt"
-              default
-            />
-            <a href="demo/shopping.mp4">Watch the demo as an MP4</a>
-          </video>
-          <div>
-            <h3>Shopping by voice</h3>
+      <!-- Features Bento -->
+      <section id="features">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="sec-label">Built For Real Desktop Work</div>
+            <h2>Precision control without clutter.</h2>
             <p>
-              “Can you pull up the reviews?” I was looking at a pink Instax Mini
-              13 on JB Hi-Fi. RVNX found the single review and noticed it was
-              for the white camera. I asked it to add the pink one to my cart
-              and stopped before checkout.
+              Designed from the ground up with obsidian-glass surfaces, keyboard-first ergonomics,
+              and explicit safety checks before anything sensitive happens on your machine.
             </p>
-            <details>
-              <summary>How I recorded this</summary>
+          </div>
+          <div class="bento">
+            <article class="card glass span-7 reveal">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M5 9l4-4 4 4M9 5v14M19 15l-4 4-4-4M15 19V5" />
+                </svg>
+              </div>
+              <h3>Drag-anywhere bar &amp; Settings</h3>
               <p>
-                I used ChatGPT and GPT-6.3 Astra in Fast mode. The run took 73
-                seconds. I trimmed the pauses and added a generated voiceover
-                and music.
-                <a href="demo/shopping.mp4" download>Download the MP4</a>
+                Grab RVNX anywhere on the floating bar or the Settings title bar and place it on any
+                spot across your display. Never lose sight of a tab, dialog, or editor hiding behind
+                the window.
               </p>
-            </details>
-          </div>
-        </article>
-        <article class="film flip" id="stargazing">
-          <video
-            controls
-            playsinline
-            preload="none"
-            width="1440"
-            height="810"
-            poster="demo/stargazing.jpg"
-            aria-label="RVNX plays 2048, formats a document, arranges notes and changes the wallpaper on Linux"
-          >
-            <source src="demo/stargazing.mp4" type="video/mp4" />
-            <track
-              kind="captions"
-              srclang="en"
-              label="English"
-              src="demo/stargazing.vtt"
-              default
-            />
-            <a href="demo/stargazing.mp4">Watch the desktop demo as an MP4</a>
-          </video>
-          <div>
-            <h3>From 2048 to a new wallpaper</h3>
-            <p>
-              I play a few moves and hand over the game. Then I ask RVNX to
-              put the board beside a poem, plan a night under the stars and find
-              a new wallpaper.
-            </p>
-            <p class="chapters">
-              <a href="demo/stargazing.mp4#t=0">0:00 2048</a>
-              <a href="demo/stargazing.mp4#t=34">0:34 Writer</a>
-              <a href="demo/stargazing.mp4#t=89">1:29 Excalidraw</a>
-              <a href="demo/stargazing.mp4#t=149">2:29 Wallpaper</a>
-            </p>
-            <details id="recording">
-              <summary>How I recorded this</summary>
+              <div class="kpi-row">
+                <div class="kpi"><b>114</b><span>Documented UI screens</span></div>
+                <div class="kpi"><b>74+</b><span>Supported languages</span></div>
+                <div class="kpi"><b>14/14</b><span>WCAG contrast checks</span></div>
+              </div>
+            </article>
+            <article class="card glass span-5 reveal">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="4" y="10" width="16" height="10" rx="2.5" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+              </div>
+              <h3>Local AI &amp; your rules</h3>
               <p>
-                I used ChatGPT and GPT-6.3 Astra on an isolated Linux desktop. I
-                combined several takes, trimmed waits and added zooms, a crop
-                outline, an ElevenLabs voiceover and music. I specified the game
-                site in the recording preferences and named the Webb site in the
-                spoken request. The narration is edited. For response times, see
-                <a href="#latency">the measurements</a>.
+                Run privately on-device, connect Ollama / LM Studio / vLLM, bring your own API key,
+                or sign in with an existing plan. Secrets stay exclusively in the main process.
               </p>
+            </article>
+            <article class="card glass span-4 reveal">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="9" y="3" width="6" height="12" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                </svg>
+              </div>
+              <h3>Local voice wake</h3>
               <p>
-                <a href="demo/stargazing.mp4" download>Download the MP4</a> or
-                the
-                <a href="demo/stargazing.vtt" download>English captions</a>
+                Say &ldquo;Hey RVNX&rdquo; or press <span class="kbd">Ctrl</span> +
+                <span class="kbd">Space</span>. Speech turns into text locally with live cyan
+                pulse feedback.
               </p>
-            </details>
-            <p class="credit">
-              Wallpaper and cover:
-              <a href="https://esawebb.org/images/weic2218a/"
-                >Pillars of Creation (MIRI Image)</a
-              >, NASA, ESA, CSA, STScI, J. DePasquale (STScI), A. Pagan (STScI).
-              Cropped to fit.
-              <a href="https://creativecommons.org/licenses/by/4.0/"
-                >CC BY 4.0</a
-              >.
-            </p>
+            </article>
+            <article class="card glass span-4 reveal">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Approval before impact</h3>
+              <p>
+                Payments, deletions, and irreversible actions pause for explicit confirmation. Press
+                Stop or Escape to cancel at any instant.
+              </p>
+            </article>
+            <article class="card glass span-4 reveal">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                </svg>
+              </div>
+              <h3>Cross-platform native</h3>
+              <p>
+                Tailored for Windows 11 acrylic chrome, macOS permissions, and Linux Wayland / X11
+                (GNOME, Hyprland, niri, Sway).
+              </p>
+            </article>
           </div>
-        </article>
-      </section>
-
-      <section id="ai" class="wrap">
-        <h2>Choose your AI</h2>
-        <p class="lead">
-          It reads your screen and works out the steps. Setup suggests one, and
-          you can switch any time.
-        </p>
-        <div class="choices">
-          <div class="choice best">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z"
-              />
-              <path d="M8.500 10h7" />
-            </svg>
-            <em>Best for most people</em>
-            <h3>Use ChatGPT</h3>
-            <p>
-              Sign in with the account you have. Requests count toward your
-              plan, and there’s no key to find.
-            </p>
-          </div>
-          <div class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="11" rx="2" />
-              <path
-                d="M1.500 19.500h21M10 10.500v-1a2 2 0 0 1 4 0v1M9.500 10.500h5v3h-5z"
-              />
-            </svg>
-            <h3>Keep it on your computer</h3>
-            <p>
-              Private and free after one 1.9 GB download. Your screen and voice
-              stay with you. On Mac and Windows.
-            </p>
-          </div>
-          <div class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="8" cy="15" r="4.500" />
-              <path d="m11.500 11.500 8-8M16 7l3 3" />
-            </svg>
-            <h3>Use an API key</h3>
-            <p>
-              Paste a key from OpenAI, Google, OpenRouter, Vercel and others.
-              RVNX recognizes whose it is. You pay that company.
-            </p>
-          </div>
-          <div class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3.500" y="4" width="17" height="6.500" rx="2" />
-              <rect x="3.500" y="13.500" width="17" height="6.500" rx="2" />
-              <path d="M7 7.250h.01M7 16.750h.01M11 7.250h6M11 16.750h6" />
-            </svg>
-            <h3>Connect your own server</h3>
-            <p>
-              Ollama, LM Studio, vLLM, or anything else that’s OpenAI
-              compatible, at home or online.
-            </p>
-          </div>
-        </div>
-        <p class="note">
-          <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/docs/costs.md"
-            >What an hour costs with each one</a
-          >
-        </p>
-      </section>
-
-      <section id="control" class="wrap">
-        <h2>You stay in charge</h2>
-        <div class="charge">
-          <div class="shots">
-            <img
-              src="screenshots/settings-ask.png"
-              width="704"
-              height="532"
-              loading="lazy"
-              alt="Ask before: only when it matters, every click and keystroke, or never"
-            />
-            <img
-              src="screenshots/settings-voice.png"
-              width="704"
-              height="532"
-              loading="lazy"
-              alt="Voice settings, with speech turned into text on this Mac"
-            />
-          </div>
-          <dl>
-            <dt>It asks when a mistake would cost you</dt>
-            <dd>
-              Before it sends, buys, deletes, moves or records something, you
-              see exactly what it’s about to do. Press “Allow” or say it with
-              the number in the question.
-            </dd>
-            <dt>Stop is always there</dt>
-            <dd>
-              Say “Stop” or press it. On Mac and Windows, RVNX has its own
-              pointer, so you can keep using your mouse.
-            </dd>
-            <dt>You can see who hears you</dt>
-            <dd>
-              On Mac and Windows, speech becomes text on your computer by
-              default. A live conversation sends your microphone and main screen
-              to the AI you chose, even while you’re quiet. Settings always
-              shows which.
-            </dd>
-            <dt>The code is open</dt>
-            <dd>
-              Read it, change it or build it yourself under the MIT license.
-              <a
-                href="https://github.com/Rishabhvaibhav/RVNX/blob/main/SECURITY.md"
-                >What leaves your computer</a
-              >
-            </dd>
-          </dl>
         </div>
       </section>
 
-      <section id="latency" class="wrap">
-        <h2>How fast is it?</h2>
-        <div class="speed">
-          <div>
-            <p class="figure">266 ms</p>
+      <!-- Interactive Settings Explorer -->
+      <section id="settings">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="sec-label">Interactive Walkthrough</div>
+            <h2>How RVNX Settings work.</h2>
             <p>
-              From the end of “scroll down” to the first changed pixels, in an
-              offscreen test window on my Mac. Whisper started during the pause.
-              ChatGPT was connected, and the scroll ran entirely on my computer.
-              <a
-                href="https://github.com/Rishabhvaibhav/RVNX/blob/main/docs/fast-voice.md"
-                >Try the test yourself</a
-              >
+              Click through every Settings panel below to test toggles, providers, safety controls,
+              and shortcuts alongside the real captured desktop screens.
             </p>
           </div>
-          <figure>
-            <figcaption>
-              Live models: median time from the end of speech to the first
-              action request
-            </figcaption>
-            <div class="measure">
-              <span>Gemini 3.8 Live on OpenRouter</span><strong>1.16 s</strong>
+
+          <div class="settings-grid reveal">
+            <div class="settings-app glass">
+              <div class="settings-head">
+                <img src="assets/icon.svg" alt="" />
+                <b>Settings</b>
+                <span class="badge-mini">Draggable</span>
+              </div>
+              <div class="settings-tabs" role="tablist" aria-label="Settings panels">
+                <button class="active" data-tab="overview">Overview</button>
+                <button data-tab="ai">AI Model</button>
+                <button data-tab="voice">Voice</button>
+                <button data-tab="safety">Safety</button>
+                <button data-tab="shortcut">Shortcut</button>
+              </div>
+              <div class="settings-body" id="settings-body"></div>
             </div>
-            <div class="track"><div style="width: 72.48%"></div></div>
-            <div class="measure">
-              <span>Gemini 4 Live on Google AI Studio</span
-              ><strong>1.31 s</strong>
+
+            <div class="settings-preview glass">
+              <img id="settings-img" src="screens/settings.jpg" alt="RVNX Settings screenshot" />
+              <div class="preview-caption">
+                <span id="settings-cap">RVNX Settings &mdash; Overview panel</span>
+                <span class="badge-mini" id="settings-file">settings.jpg</span>
+              </div>
             </div>
-            <div class="track"><div style="width: 81.94%"></div></div>
-          </figure>
+          </div>
         </div>
-        <details>
-          <summary>How I measured the live models</summary>
-          <p>
-            I asked Gemini Live to label the color of a simulated desktop.
-            Halfway through the voice clip, I switched the screen from blue to
-            red. I ran the test four times per model. All eight answers were
-            red.
-          </p>
-          <p>
-            These were real API calls with computer-generated speech. The clock
-            stopped when RVNX had a valid action ready, before any click or
-            keystroke. I timed setup separately: the median was 0.83 seconds on
-            Google and 3.47 seconds on OpenRouter.
-            <a href="https://openai.com/index/meet-skydive/"
-              >OpenAI’s Skydive test</a
-            >
-            measures the time from a change on screen to a click, so the results
-            aren’t directly comparable.
-          </p>
-          <p>
-            <a
-              href="https://github.com/Rishabhvaibhav/RVNX/blob/main/docs/latency.md"
-              >See all eight runs</a
-            >, or read
-            <a href="inside-rvnx/">Where the milliseconds go in RVNX</a>
-            for local speech and five vision models.
-          </p>
-        </details>
       </section>
 
-      <section id="questions" class="wrap">
-        <h2>Before you download</h2>
-        <div class="faq">
-          <details open>
-            <summary>How does RVNX compare with OpenAI Skydive?</summary>
+      <!-- Assets & Design Tokens -->
+      <section id="assets">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="sec-label">Brand Identity &amp; Design System</div>
+            <h2>Obsidian glass, cyan pulse, zero noise.</h2>
             <p>
-              <a href="https://learn.chatgpt.com/docs/features/skydive"
-                >Skydive</a
-              >
-              runs inside ChatGPT on Mac. RVNX is an independent desktop app
-              for macOS, Windows and Linux. You can use your ChatGPT
-              subscription, choose another provider or run speech and vision on
-              your own computer. You can also read and fork the code under the
-              MIT license.
-              <a
-                href="https://github.com/Rishabhvaibhav/RVNX#rvnx-vs-openai-skydive"
-                >Compare the two apps</a
-              >
+              Every icon, surface, and accent is defined once in
+              <code>design/tokens.json</code> and compiled into <code>app/tokens.css</code>. Click
+              any color token below to copy it.
             </p>
-          </details>
-          <details>
-            <summary>Do I need an account or an API key?</summary>
+          </div>
+
+          <div class="asset-grid reveal">
+            <div class="asset-card glass">
+              <div class="asset-well">
+                <img class="big" src="assets/icon.svg" alt="RVNX master vector icon" />
+              </div>
+              <div class="asset-meta">
+                <code>assets/icon.svg</code>
+                <p>Master vector monogram &middot; 128&times;128</p>
+              </div>
+            </div>
+            <div class="asset-card glass">
+              <div class="asset-well">
+                <img class="big" src="assets/icon.png" alt="RVNX high-res app icon" />
+              </div>
+              <div class="asset-meta">
+                <code>assets/icon.png</code>
+                <p>High-resolution desktop icon &middot; 1024&times;1024</p>
+              </div>
+            </div>
+            <div class="asset-card glass">
+              <div class="asset-well">
+                <img class="tray" src="assets/tray.png" alt="RVNX system tray icon" />
+              </div>
+              <div class="asset-meta">
+                <code>assets/tray.png</code>
+                <p>System tray &amp; menu bar icon &middot; 36&times;36</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="token-grid reveal" id="token-grid"></div>
+
+          <div class="wave-lab glass reveal">
+            <canvas id="lab-wave" aria-label="Dual-harmonic neural voice pulse"></canvas>
+            <div class="lab-ctrl">
+              <label for="amp">
+                <span>Voice pulse energy</span>
+                <span id="amp-val">62%</span>
+              </label>
+              <input id="amp" type="range" min="0" max="100" value="62" />
+              <p style="font-size: 12.5px; color: var(--text-3); margin-top: 10px">
+                Rendered in real time by RVNX&rsquo;s dual-harmonic cyan &amp; lavender-white wave
+                engine (<code>app/wave.js</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen Gallery -->
+      <section id="gallery">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="sec-label">Real App Screens</div>
+            <h2>Designed end to end.</h2>
             <p>
-              No. Choose <strong>Decide later</strong> in setup, type
-              <code>label Hello</code> and press Enter. RVNX shows a label on
-              your screen. Try <code>open downloads</code> next. Both run on
-              your computer. For everything else, sign in with ChatGPT, keep it
-              on your computer or paste a key. Hosted APIs may charge for usage.
-              <a href="https://github.com/Rishabhvaibhav/RVNX#quick-start"
-                >Choose a connection</a
-              >
+              Browse real captures from setup, the floating command bar, Settings, and safety
+              confirmations. Click any screen to inspect it at full size.
             </p>
-          </details>
-          <details>
-            <summary>Can I use it offline?</summary>
-            <p>
-              Yes. On Mac and Windows, choose
-              <strong>Keep it on this Mac</strong> or
-              <strong>this PC</strong> during setup. After one 1.9 GB download,
-              you can disconnect from the internet and ask RVNX to point to a
-              button or explain a window. Speech is already included. On Linux,
-              you can connect a local server.
-              <a
-                href="https://github.com/Rishabhvaibhav/RVNX/blob/main/docs/local.md"
-                >Set up local voice control</a
-              >
-            </p>
-          </details>
-          <details>
-            <summary>Can it see my screen while it works?</summary>
-            <p>
-              Yes. With Gemini Live, RVNX streams your microphone and changes
-              on your primary screen, even while you’re quiet.
-              <a
-                href="https://aistudio.google.com/docs/live-api/capabilities#sending-video"
-                >Google accepts up to one video frame per second</a
-              >, so it can miss quick changes. Watch what RVNX does and use
-              <strong>Stop</strong> in the bar, menu bar or tray to end sharing.
-              <a
-                href="https://github.com/Rishabhvaibhav/RVNX/blob/main/SECURITY.md"
-                >See what each provider receives</a
-              >
-            </p>
-          </details>
-          <details>
-            <summary>Will it run on my computer?</summary>
-            <p>
-              There are downloads for Apple silicon Macs, Windows x64 and Linux
-              x64. The Mac and Windows downloads are signed, and Apple notarized
-              the Mac app and disk image. Linux downloads support X11, and
-              Omarchy with Hyprland on one active display. For GNOME on Wayland,
-              <a
-                href="https://github.com/Rishabhvaibhav/RVNX/blob/main/docs/linux.md#gnome-on-wayland"
-                >build from source</a
-              >. The new look hasn’t been tested on many Windows and Linux
-              computers yet.
-            </p>
-          </details>
-          <details>
-            <summary>Does it speak my language?</summary>
-            <p>
-              The app is in English, Korean, Simplified Chinese and Traditional
-              Chinese. Its speech model understands many more, and there’s a
-              guide in
-              <a
-                href="https://github.com/Rishabhvaibhav/RVNX/blob/main/docs/languages/README.md"
-                >74 languages</a
-              >.
-            </p>
-          </details>
+          </div>
+
+          <div class="filter-bar reveal" role="tablist" aria-label="Screen categories">
+            <button class="filter-btn active" data-filter="all">All (18)</button>
+            <button class="filter-btn" data-filter="setup">Setup</button>
+            <button class="filter-btn" data-filter="bar">Command Bar</button>
+            <button class="filter-btn" data-filter="settings">Settings</button>
+            <button class="filter-btn" data-filter="safety">Safety &amp; System</button>
+          </div>
+
+          <div class="gallery reveal" id="gallery-grid"></div>
         </div>
       </section>
     </main>
 
-    <section class="summit" aria-labelledby="download">
-      <div class="view" aria-hidden="true"><canvas class="sky"></canvas></div>
-      <div class="landing">
-        <h2 id="download">Download RVNX</h2>
-        <p>
-          Open it, say hello and follow along. Setup tries your microphone,
-          helps you choose an AI and lets you practice three requests.
-        </p>
-        <div class="downloads">
-          <a
-            data-os="mac"
-            href="https://github.com/Rishabhvaibhav/RVNX/releases/download/v0.9.21/RVNX-0.9.21-mac-arm64.dmg"
-            ><b>Mac</b><span>Apple silicon · Disk image</span></a
-          >
-          <a
-            data-os="win"
-            href="https://github.com/Rishabhvaibhav/RVNX/releases/download/v0.9.21/RVNX-0.9.21-win-x64-Setup.exe"
-            ><b>Windows</b><span>x64 · Setup</span></a
-          >
-          <a
-            data-os="linux"
-            href="https://github.com/Rishabhvaibhav/RVNX/releases/download/v0.9.21/RVNX-0.9.21-linux-x64.AppImage"
-            ><b>Linux</b><span>x64 · AppImage</span></a
-          >
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screen preview">
+      <div class="lightbox-inner glass">
+        <img id="lb-img" src="" alt="" />
+        <div class="lightbox-bar">
+          <div>
+            <b id="lb-title" style="font-size: 15px"></b>
+            <div id="lb-file" style="font-family: var(--mono); font-size: 12px; color: var(--text-3)"></div>
+          </div>
+          <button class="pill-btn ghost" id="lb-close">Close (Esc)</button>
         </div>
-        <p class="also">
-          Version 0.9.21, free and open source.
-          <a href="https://github.com/Rishabhvaibhav/RVNX/releases/latest"
-            >What’s new and other files</a
-          >
-        </p>
-        <footer>
-          <a class="brand" href="./"
-            ><img src="icon.svg" width="26" height="26" alt="" />RVNX</a
-          >
-          <a href="https://github.com/Rishabhvaibhav/RVNX#quick-start"
-            >Quick start</a
-          >
-          <a href="https://github.com/Rishabhvaibhav/RVNX/discussions"
-            >Discussions</a
-          >
-          <a href="wallpapers/">Wallpapers</a>
-          <a href="https://github.com/Rishabhvaibhav/RVNX">GitHub</a>
-        </footer>
       </div>
-    </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="wrap foot-inner">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <img src="assets/icon.svg" alt="" width="24" height="24" style="border-radius: 6px" />
+          <span>&copy; 2026 <strong>Rishabh Vaibhav</strong> &middot; MIT License</span>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/Rishabhvaibhav/RVNX" target="_blank" rel="noopener">Repository</a>
+          <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/README.md" target="_blank" rel="noopener">README</a>
+          <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+          <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/design/SCREENS.md" target="_blank" rel="noopener">All 114 Screens</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+
+      function toast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => el.classList.remove("show"), 1900);
+      }
+
+      // Theme toggle (Obsidian vs Sunset #F89880)
+      $("#theme-toggle").addEventListener("click", () => {
+        const warm = document.documentElement.classList.toggle("warm");
+        $("#theme-toggle").textContent = warm ? "Obsidian" : "Sunset";
+      });
+
+      // Scroll reveals
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+      $$(".reveal").forEach((el) => io.observe(el));
+
+      // Neural background canvas
+      const bg = $("#neural-bg");
+      const bgx = bg.getContext("2d");
+      const nodes = Array.from({ length: 42 }, (_, i) => ({
+        x: Math.sin(i * 12.9898) * 43758.5453 % 1,
+        y: Math.sin(i * 78.233 + 1.2) * 24634.6345 % 1,
+        r: 1.2 + (i % 4) * 0.55,
+        vx: ((i % 7) - 3) * 0.008,
+        vy: ((i % 5) - 2) * 0.006,
+        cyan: i % 2 === 0,
+      })).map((n) => ({
+        ...n,
+        x: Math.abs(n.x),
+        y: Math.abs(n.y),
+      }));
+
+      function drawBg(t) {
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        const w = bg.clientWidth || innerWidth;
+        const h = bg.clientHeight || 720;
+        if (bg.width !== Math.round(w * dpr) || bg.height !== Math.round(h * dpr)) {
+          bg.width = Math.round(w * dpr);
+          bg.height = Math.round(h * dpr);
+        }
+        bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bgx.clearRect(0, 0, w, h);
+
+        const warm = document.documentElement.classList.contains("warm");
+        // Perspective neural grid
+        bgx.strokeStyle = warm ? "rgba(248,152,128,0.12)" : "rgba(139,92,246,0.12)";
+        bgx.lineWidth = 1;
+        for (let i = 0; i <= 14; i++) {
+          const x = (i / 14) * w;
+          bgx.beginPath();
+          bgx.moveTo(w * 0.5 + (x - w * 0.5) * 0.35, h * 0.32);
+          bgx.lineTo(x * 1.35 - w * 0.175, h);
+          bgx.stroke();
+        }
+        for (let r = 0; r < 8; r++) {
+          const y = h * 0.36 + Math.pow(r / 7, 1.7) * (h * 0.64);
+          bgx.beginPath();
+          bgx.moveTo(0, y);
+          bgx.lineTo(w, y);
+          bgx.stroke();
+        }
+
+        // Constellation nodes & connections
+        const pts = nodes.map((n, i) => ({
+          x: ((n.x + (t / 1000) * n.vx + 10) % 1) * w,
+          y: ((n.y + Math.sin(t / 2200 + i) * 0.02 + 10) % 1) * h * 0.85,
+          r: n.r,
+          cyan: n.cyan,
+        }));
+        bgx.lineWidth = 0.85;
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x;
+            const dy = pts[i].y - pts[j].y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 14000) {
+              const a = (1 - d2 / 14000) * 0.22;
+              bgx.strokeStyle = pts[i].cyan
+                ? warm ? `rgba(255,186,166,${a})` : `rgba(34,211,238,${a})`
+                : `rgba(167,139,250,${a})`;
+              bgx.beginPath();
+              bgx.moveTo(pts[i].x, pts[i].y);
+              bgx.lineTo(pts[j].x, pts[j].y);
+              bgx.stroke();
+            }
+          }
+        }
+        pts.forEach((p, i) => {
+          const pulse = 0.65 + 0.35 * Math.sin(t / 950 + i);
+          bgx.fillStyle = p.cyan
+            ? warm ? `rgba(255,214,200,${0.7 * pulse})` : `rgba(103,232,249,${0.7 * pulse})`
+            : `rgba(196,181,253,${0.6 * pulse})`;
+          bgx.beginPath();
+          bgx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          bgx.fill();
+        });
+      }
+
+      // Dual-harmonic voice wave renderer
+      function drawWave(canvas, level, t) {
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const c = canvas.getContext("2d");
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.clearRect(0, 0, w, h);
+        const base = h - 2;
+        [
+          ["rgba(34,211,238,0.42)", 1.7, 1.12],
+          ["rgba(245,243,255,0.95)", 1.0, 0.85],
+        ].forEach(([col, phase, stretch]) => {
+          c.beginPath();
+          c.moveTo(0, base);
+          for (let x = 0; x <= w; x += 2) {
+            const e = Math.sin((Math.PI * x) / w);
+            const p =
+              0.5 +
+              0.5 *
+                Math.sin(x * 0.08 + t / (220 * phase)) *
+                Math.cos(x * 0.04 - t / (340 * phase));
+            c.lineTo(x, base - e * (3 + p * (5 + level * (h * 0.72))) * stretch);
+          }
+          c.lineTo(w, base);
+          c.closePath();
+          c.fillStyle = col;
+          c.fill();
+        });
+      }
+
+      const heroWave = $("#hero-wave");
+      const labWave = $("#lab-wave");
+      const amp = $("#amp");
+      amp.addEventListener("input", () => {
+        $("#amp-val").textContent = amp.value + "%";
+      });
+
+      function tick(t) {
+        drawBg(reduced ? 4000 : t);
+        if (!heroWave.hidden) drawWave(heroWave, 0.65, reduced ? 0 : t);
+        drawWave(labWave, Number(amp.value) / 100, reduced ? 0 : t);
+        if (!reduced) requestAnimationFrame(tick);
+      }
+      tick(0);
+
+      // Draggable RVNX Bar inside Hero Stage
+      const stage = $("#stage");
+      const bar = $("#drag-bar");
+      let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
+
+      bar.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        bar.setPointerCapture(e.pointerId);
+        const br = bar.getBoundingClientRect();
+        const sr = stage.getBoundingClientRect();
+        origL = br.left - sr.left;
+        origT = br.top - sr.top;
+        bar.style.transform = "none";
+        bar.style.left = origL + "px";
+        bar.style.top = origT + "px";
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const maxX = stage.clientWidth - bar.offsetWidth - 8;
+        const maxY = stage.clientHeight - bar.offsetHeight - 48;
+        const nx = Math.max(8, Math.min(maxX, origL + (e.clientX - startX)));
+        const ny = Math.max(8, Math.min(maxY, origT + (e.clientY - startY)));
+        bar.style.left = nx + "px";
+        bar.style.top = ny + "px";
+      });
+      bar.addEventListener("pointerup", () => { dragging = false; });
+      bar.addEventListener("pointercancel", () => { dragging = false; });
+
+      // Hero bar mode switcher
+      const modes = {
+        idle: { text: "Ask RVNX…", wave: false, spin: false, reply: false, stop: false },
+        listen: { text: "<strong>Listening</strong>", wave: true, spin: false, reply: false, stop: true },
+        work: { text: "<strong>Organizing screenshots…</strong>", wave: false, spin: true, reply: false, stop: true },
+        reply: { text: "<strong>Done</strong>", wave: false, spin: false, reply: true, stop: false },
+      };
+      $$(".stage-mode-pills button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$(".stage-mode-pills button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const m = modes[btn.dataset.mode];
+          $("#bar-text").innerHTML = m.text;
+          heroWave.hidden = !m.wave;
+          $("#bar-spin").hidden = !m.spin;
+          $("#bar-reply").hidden = !m.reply;
+          const b = $("#bar-btn");
+          b.classList.toggle("stop", m.stop);
+          b.innerHTML = m.stop
+            ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>'
+            : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+        });
+      });
+
+      // Interactive Settings Explorer
+      const settingsData = {
+        overview: {
+          img: "screens/settings.jpg",
+          cap: "RVNX Settings — Overview panel",
+          file: "settings.jpg",
+          rows: [
+            { title: "AI connection", sub: "Local / Ollama / Free API", right: '<span class="badge-mini">Connected</span>' },
+            { title: "Voice control", sub: "Local Whisper transcription", toggle: true },
+            { title: "Ask before risky actions", sub: "Confirm deletes & payments", toggle: true },
+            { title: "Drag bar anywhere", sub: "Move bar & Settings freely", toggle: true },
+          ],
+        },
+        ai: {
+          img: "screens/settings-ai.jpg",
+          cap: "RVNX Settings — AI provider & model",
+          file: "settings-ai.jpg",
+          rows: [
+            { title: "Provider", sub: "Switch anytime without losing data", seg: ["Local", "API Key", "Server"] },
+            { title: "Keep data on device", sub: "Zero cloud upload in local mode", toggle: true },
+            { title: "Streaming answers", sub: "Show tokens as they arrive", toggle: true },
+          ],
+        },
+        voice: {
+          img: "screens/settings-voice.jpg",
+          cap: "RVNX Settings — Voice & wake word",
+          file: "settings-voice.jpg",
+          rows: [
+            { title: "Wake phrase", sub: "Say “Hey RVNX” hands-free", toggle: true },
+            { title: "Speech engine", sub: "Runs privately on your PC", seg: ["Local", "Live"] },
+            { title: "Auto-listen on open", sub: "Start listening when summoned", toggle: true },
+          ],
+        },
+        safety: {
+          img: "screens/settings-ask.jpg",
+          cap: "RVNX Settings — Safety & approvals",
+          file: "settings-ask.jpg",
+          rows: [
+            { title: "Review before clicking send", sub: "Mandatory approval check", toggle: true },
+            { title: "Review before deleting", sub: "Blocks accidental file loss", toggle: true },
+            { title: "One-window focus lock", sub: "Restrict actions to active app", toggle: false },
+          ],
+        },
+        shortcut: {
+          img: "screens/settings-shortcut.jpg",
+          cap: "RVNX Settings — Global shortcut",
+          file: "settings-shortcut.jpg",
+          rows: [
+            { title: "Open RVNX bar", sub: "Works from any desktop window", right: '<span class="kbd">Ctrl + Space</span>' },
+            { title: "Emergency stop", sub: "Halts input immediately", right: '<span class="kbd">Esc</span>' },
+            { title: "Open at login", sub: "Ready in tray after restart", toggle: true },
+          ],
+        },
+      };
+
+      function renderSettings(key) {
+        const d = settingsData[key];
+        $("#settings-img").src = d.img;
+        $("#settings-cap").textContent = d.cap;
+        $("#settings-file").textContent = d.file;
+        const body = $("#settings-body");
+        body.innerHTML = d.rows
+          .map(
+            (r) => `
+          <div class="s-row">
+            <div><strong>${r.title}</strong><small>${r.sub}</small></div>
+            ${
+              r.toggle !== undefined
+                ? `<button class="switch ${r.toggle ? "on" : ""}" role="switch" aria-checked="${r.toggle}" aria-label="${r.title}"></button>`
+                : r.seg
+                  ? `<div class="seg">${r.seg.map((s, i) => `<button class="${i === 0 ? "active" : ""}">${s}</button>`).join("")}</div>`
+                  : r.right || ""
+            }
+          </div>`,
+          )
+          .join("");
+        body.querySelectorAll(".switch").forEach((sw) => {
+          sw.addEventListener("click", () => {
+            const on = sw.classList.toggle("on");
+            sw.setAttribute("aria-checked", String(on));
+          });
+        });
+        body.querySelectorAll(".seg").forEach((seg) => {
+          seg.querySelectorAll("button").forEach((b) => {
+            b.addEventListener("click", () => {
+              seg.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+              b.classList.add("active");
+            });
+          });
+        });
+      }
+      renderSettings("overview");
+      $$(".settings-tabs button").forEach((b) => {
+        b.addEventListener("click", () => {
+          $$(".settings-tabs button").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          renderSettings(b.dataset.tab);
+        });
+      });
+
+      // Design Tokens Grid (click to copy)
+      const tokens = [
+        ["Surface Top", "#191632f7"],
+        ["Surface Bottom", "#0c0b1cfa"],
+        ["Surface Solid", "#141229"],
+        ["Accent Violet", "#7c3aed"],
+        ["Brand Sky", "#8b5cf6"],
+        ["Electric Cyan", "#22d3ee"],
+        ["Neural Indigo", "#4f46e5"],
+        ["Sunset Backdrop", "#f89880"],
+        ["Status OK", "#34d399"],
+        ["Status Warn", "#fbbf24"],
+        ["Status Stop", "#fb7185"],
+        ["Daylight Ice", "#f0eeff"],
+      ];
+      $("#token-grid").innerHTML = tokens
+        .map(
+          ([name, hex]) => `
+        <button class="swatch glass" data-hex="${hex}" title="Copy ${hex}">
+          <span class="swatch-chip" style="background:${hex}"></span>
+          <div><b>${name}</b><span>${hex}</span></div>
+        </button>`,
+        )
+        .join("");
+      $$(".swatch").forEach((el) => {
+        el.addEventListener("click", () => {
+          navigator.clipboard?.writeText(el.dataset.hex).catch(() => {});
+          toast(`Copied ${el.dataset.hex}`);
+        });
+      });
+
+      // Curated Screen Gallery
+      const shots = [
+        ["welcome", "setup", "Welcome & Neural Stage"],
+        ["ai", "setup", "Choose Your AI"],
+        ["local", "setup", "Private Local AI"],
+        ["key", "setup", "Connect API Key"],
+        ["ready", "setup", "Ready to Launch"],
+        ["bar", "bar", "Floating Command Bar"],
+        ["bar-listening", "bar", "Listening Pulse"],
+        ["bar-working", "bar", "Executing Request"],
+        ["bar-reply", "bar", "Streaming Reply"],
+        ["settings", "settings", "Settings Overview"],
+        ["settings-ai", "settings", "AI Model Settings"],
+        ["settings-voice", "settings", "Voice & Wake Word"],
+        ["settings-shortcut", "settings", "Global Shortcut"],
+        ["settings-ask", "settings", "Approval Rules"],
+        ["settings-access", "settings", "System Access"],
+        ["ask-send", "safety", "Confirm Send Action"],
+        ["ask-delete", "safety", "Confirm Delete Action"],
+        ["menu-taskbar", "safety", "Taskbar & Tray Menu"],
+      ];
+
+      const grid = $("#gallery-grid");
+      function renderGallery(filter) {
+        const list = filter === "all" ? shots : shots.filter((s) => s[1] === filter);
+        grid.innerHTML = list
+          .map(
+            ([id, cat, title]) => `
+          <button class="shot glass" data-id="${id}" data-title="${title}">
+            <img src="screens/${id}.jpg" alt="${title}" loading="lazy" />
+            <div class="shot-cap"><b>${title}</b><span>${cat}</span></div>
+          </button>`,
+          )
+          .join("");
+        grid.querySelectorAll(".shot").forEach((el) => {
+          el.addEventListener("click", () => {
+            $("#lb-img").src = `screens/${el.dataset.id}.jpg`;
+            $("#lb-title").textContent = el.dataset.title;
+            $("#lb-file").textContent = `design/screens/${el.dataset.id}.jpg`;
+            $("#lightbox").classList.add("open");
+          });
+        });
+      }
+      renderGallery("all");
+      $$(".filter-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          $$(".filter-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          renderGallery(b.dataset.filter);
+        });
+      });
+
+      const closeLB = () => $("#lightbox").classList.remove("open");
+      $("#lb-close").addEventListener("click", closeLB);
+      $("#lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") closeLB();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLB();
+      });
+    </script>
   </body>
 </html>

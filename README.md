@@ -16,7 +16,7 @@
 
 <br />
 
-[Quick Start](#quick-start) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Design System](#rvnx-design-system) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [AI Providers](#ai-connections) &nbsp;·&nbsp; [Knowledge Graph](#knowledge-graph) &nbsp;·&nbsp; [Security](#security--control)
+[Live Site](https://rishabhvaibhav.github.io/RVNX/) &nbsp;·&nbsp; [Quick Start](#quick-start) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Design System](#rvnx-design-system) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [AI Providers](#ai-connections) &nbsp;·&nbsp; [Knowledge Graph](#knowledge-graph) &nbsp;·&nbsp; [Security](#security--control)
 
 </div>
 
@@ -27,10 +27,6 @@
 **RVNX** is an open-source, voice- and text-first AI desktop control assistant designed by **Rishabh Vaibhav**. It floats unobtrusively over your workspace inside an obsidian-glass command bar, listens locally or responds to natural-language prompts, sees your screen when asked, and executes real desktop actions while keeping you firmly in control.
 
 > **You stay in command.** Sensitive actions require explicit approval, built-in local commands work offline with zero API keys, and pressing `Stop` or `Esc` halts execution immediately.
-
-<div align="center">
-  <img src="docs/demo/rvnx.gif" width="760" alt="RVNX in action" />
-</div>
 
 ---
 
