@@ -1,0 +1,18 @@
+# RVNX Python Requirements
+# Core desktop app runs on Node.js / Electron (see package.json).
+# These Python packages are used by audio/demo tooling and the knowledge graph.
+
+# Demo audio synthesis & processing (demo/*.py, demo/desktop/*.py)
+numpy
+scipy
+soundfile
+kokoro-onnx
+
+# Knowledge graph tooling (graphify-out/)
+graphifyy
+
+# Platform-provided / optional dependencies:
+# - Linux GNOME Wayland portal (app/gnome-portal.py, test/gtk-delivery.py):
+#   PyGObject (python3-gi) via system package manager
+# - Blender scene rendering (demo/desktop/studio.py):
+#   bpy / mathutils (bundled inside Blender)

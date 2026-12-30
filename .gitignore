@@ -1,0 +1,11 @@
+# Environment variables & secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Local dependency caches
+node_modules/
+.venv/
+
+# OS metadata
+.DS_Store
