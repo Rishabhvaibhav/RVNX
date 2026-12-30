@@ -31,7 +31,7 @@
 
 <div align="center">
 
-### [Explore the Interactive RVNX Showcase &rarr;](https://rishabhvaibhav.github.io/RVNX/)
+### [Explore the Interactive RVNX Showcase &rarr;](https://rishabhvaibhav.github.io/RVNX/docs)
 
 <sub>Try the live drag-anywhere command bar, interactive Settings walkthrough, brand assets, design tokens, and full screen gallery.</sub>
 
