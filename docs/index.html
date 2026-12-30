@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0918" />
-    <title>RVNX — Control Your PC With Free AI</title>
+    <meta name="theme-color" content="#0a0816" />
+    <title>RVNX — Complete App, Design System &amp; Asset Showcase</title>
     <meta
       name="description"
-      content="RVNX lets you control your PC with free AI. Use natural-language commands to open apps, manage files, run system actions, and automate workflows — locally or with free AI models."
+      content="RVNX lets you control your PC with free AI. Explore the entire app architecture, brand assets, 27 design tokens, interactive bar & Settings, and all 114 UI screens."
     />
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,38 +18,35 @@
     />
     <style>
       :root {
-        --bg: #090714;
-        --bg-soft: #100c22;
-        --glass-top: rgba(25, 22, 50, 0.72);
-        --glass-bottom: rgba(12, 11, 28, 0.84);
-        --glass-solid: #141229;
-        --well: rgba(6, 5, 18, 0.65);
-        --line: rgba(255, 255, 255, 0.12);
-        --line-strong: rgba(255, 255, 255, 0.22);
+        --bg: #080612;
+        --bg-elev: #0f0c20;
+        --glass-a: rgba(25, 22, 50, 0.72);
+        --glass-b: rgba(11, 10, 26, 0.86);
+        --well: rgba(5, 4, 15, 0.72);
+        --line: rgba(255, 255, 255, 0.11);
+        --line-hi: rgba(255, 255, 255, 0.22);
         --text: #ffffff;
-        --text-2: rgba(220, 216, 248, 0.84);
-        --text-3: rgba(196, 190, 242, 0.62);
-        --accent: #7c3aed;
-        --violet: #8b5cf6;
+        --text-2: rgba(226, 222, 250, 0.82);
+        --text-3: rgba(196, 190, 242, 0.58);
+        --violet: #7c3aed;
+        --violet-hi: #8b5cf6;
         --cyan: #22d3ee;
         --indigo: #4f46e5;
         --peach: #f89880;
         --ok: #34d399;
         --warn: #fbbf24;
         --stop: #fb7185;
-        --daylight: #f0eeff;
-        --shadow: 0 28px 80px -24px rgba(2, 1, 10, 0.82);
         --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
         --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
         --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
       }
 
       html.warm {
-        --bg: #1d0c1c;
-        --bg-soft: #2a1126;
+        --bg: #170a1c;
+        --bg-elev: #240f25;
       }
 
-      * {
+      *, *::before, *::after {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
@@ -68,49 +65,46 @@
         min-height: 100vh;
         overflow-x: hidden;
         background:
-          radial-gradient(900px 540px at 14% -8%, rgba(124, 58, 237, 0.24), transparent 62%),
-          radial-gradient(820px 520px at 88% 4%, rgba(34, 211, 238, 0.16), transparent 60%),
+          radial-gradient(1000px 560px at 12% -6%, rgba(124, 58, 237, 0.22), transparent 62%),
+          radial-gradient(880px 520px at 88% 2%, rgba(34, 211, 238, 0.14), transparent 60%),
           var(--bg);
-        transition: background 0.6s var(--ease);
+        transition: background 0.55s var(--ease);
       }
 
       html.warm body {
         background:
-          radial-gradient(960px 620px at 18% -6%, rgba(248, 152, 128, 0.34), transparent 60%),
-          radial-gradient(760px 540px at 86% 8%, rgba(212, 93, 121, 0.28), transparent 62%),
+          radial-gradient(1040px 640px at 16% -6%, rgba(248, 152, 128, 0.34), transparent 60%),
+          radial-gradient(820px 560px at 86% 6%, rgba(212, 93, 121, 0.28), transparent 62%),
           #160a1c;
       }
 
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button {
-        font: inherit;
-        color: inherit;
-        background: none;
-        border: 0;
-        cursor: pointer;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
+      a { color: inherit; text-decoration: none; }
+      button, input { font: inherit; color: inherit; }
+      button { background: none; border: 0; cursor: pointer; }
+      img { display: block; max-width: 100%; }
 
       .wrap {
-        width: min(1200px, calc(100% - 40px));
+        width: min(1220px, calc(100% - 40px));
         margin: 0 auto;
       }
 
-      /* Floating Glass Navbar */
-      .nav-shell {
+      .glass {
+        background: linear-gradient(180deg, var(--glass-a), var(--glass-b));
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1px solid var(--line);
+        box-shadow:
+          0 24px 70px -28px rgba(0, 0, 0, 0.82),
+          inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      }
+
+      /* Sticky Top Bar */
+      .topbar {
         position: fixed;
-        top: 16px;
+        top: 14px;
         left: 0;
         right: 0;
-        z-index: 50;
+        z-index: 60;
         display: flex;
         justify-content: center;
         padding: 0 16px;
@@ -121,34 +115,33 @@
         pointer-events: auto;
         display: flex;
         align-items: center;
-        gap: 6px;
-        height: 52px;
-        padding: 6px 8px 6px 10px;
+        gap: 4px;
+        height: 50px;
+        padding: 5px 7px 5px 10px;
         border-radius: 999px;
-        background: linear-gradient(180deg, rgba(25, 22, 50, 0.78), rgba(12, 11, 28, 0.88));
-        backdrop-filter: blur(22px) saturate(165%);
-        -webkit-backdrop-filter: blur(22px) saturate(165%);
+        background: linear-gradient(180deg, rgba(22, 19, 44, 0.82), rgba(10, 9, 24, 0.9));
+        backdrop-filter: blur(22px) saturate(170%);
+        -webkit-backdrop-filter: blur(22px) saturate(170%);
         border: 1px solid var(--line);
         box-shadow:
-          0 16px 40px -16px rgba(0, 0, 0, 0.75),
-          inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        max-width: 100%;
+          0 18px 46px -18px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.15);
       }
 
       .brand {
         display: flex;
         align-items: center;
         gap: 9px;
-        padding-right: 12px;
-        font-weight: 700;
+        padding: 0 12px 0 2px;
         font-size: 14px;
-        letter-spacing: -0.01em;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
 
       .brand img {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
       }
 
       .nav-links {
@@ -158,82 +151,66 @@
       }
 
       .nav-links a {
-        padding: 7px 12px;
+        padding: 6px 12px;
         border-radius: 999px;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 500;
         color: var(--text-2);
-        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+        transition: background 0.18s var(--ease), color 0.18s var(--ease);
       }
 
       .nav-links a:hover {
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.09);
         color: #fff;
       }
 
-      .nav-actions {
+      .nav-right {
         display: flex;
         align-items: center;
         gap: 6px;
         margin-left: 8px;
       }
 
-      .pill-btn {
+      .btn {
         height: 36px;
         padding: 0 14px;
         border-radius: 999px;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 600;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 7px;
-        transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+        transition: transform 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
       }
 
-      .pill-btn:active {
-        transform: scale(0.97);
-      }
+      .btn:active { transform: scale(0.97); }
 
-      .pill-btn.ghost {
+      .btn-ghost {
         background: rgba(255, 255, 255, 0.07);
         border: 1px solid var(--line);
         color: var(--text-2);
       }
 
-      .pill-btn.ghost:hover {
-        background: rgba(255, 255, 255, 0.13);
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.14);
         color: #fff;
       }
 
-      .pill-btn.primary {
+      .btn-pri {
         background: #fff;
         color: #0c0a1d;
-        box-shadow: 0 10px 26px -10px rgba(34, 211, 238, 0.65);
+        box-shadow: 0 10px 26px -12px rgba(34, 211, 238, 0.72);
       }
 
-      .pill-btn.primary:hover {
-        background: #e9e6ff;
-      }
+      .btn-pri:hover { background: #ece8ff; }
 
-      /* Shared Glass Surface */
-      .glass {
-        background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-        backdrop-filter: blur(24px) saturate(160%);
-        -webkit-backdrop-filter: blur(24px) saturate(160%);
-        border: 1px solid var(--line);
-        box-shadow:
-          var(--shadow),
-          inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      }
+      .btn-lg { height: 46px; padding: 0 22px; font-size: 14px; }
 
-      /* Hero Section */
+      /* Hero */
       .hero {
         position: relative;
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 120px 0 72px;
+        padding: 118px 0 64px;
         overflow: hidden;
       }
 
@@ -243,35 +220,33 @@
         width: 100%;
         height: 100%;
         pointer-events: none;
-        opacity: 0.9;
+        opacity: 0.85;
       }
 
-      .hero-inner {
+      .hero-grid {
         position: relative;
         z-index: 2;
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 44px;
         align-items: center;
-        text-align: center;
       }
 
       .eyebrow {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 6px 14px;
+        padding: 5px 12px;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid var(--line);
-        backdrop-filter: blur(12px);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 550;
         color: var(--text-2);
-        letter-spacing: 0.02em;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
       }
 
-      .eyebrow .dot {
+      .eyebrow i {
         width: 7px;
         height: 7px;
         border-radius: 50%;
@@ -280,204 +255,232 @@
       }
 
       h1 {
-        font-size: clamp(40px, 6.2vw, 76px);
+        font-size: clamp(38px, 5vw, 62px);
         font-weight: 700;
         letter-spacing: -0.04em;
-        line-height: 1.03;
-        max-width: 14ch;
-        background: linear-gradient(180deg, #ffffff 15%, rgba(220, 216, 248, 0.78) 100%);
+        line-height: 1.04;
+      }
+
+      h1 span {
+        background: linear-gradient(135deg, #67e8f9 0%, #c4b5fd 55%, #f89880 100%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
 
-      .hero-copy {
-        margin-top: 22px;
-        font-size: clamp(16px, 1.8vw, 19px);
-        line-height: 1.55;
+      .hero-sub {
+        margin-top: 18px;
+        font-size: 16.5px;
+        line-height: 1.6;
         color: var(--text-2);
-        max-width: 60ch;
+        max-width: 52ch;
       }
 
       .hero-cta {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .stat-strip {
         margin-top: 32px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
       }
 
-      .btn-lg {
-        height: 48px;
-        padding: 0 24px;
-        font-size: 15px;
+      .stat b {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
       }
 
-      /* Interactive Desktop Stage & Draggable Bar */
-      .stage-wrap {
+      .stat span {
+        font-size: 12px;
+        color: var(--text-3);
+      }
+
+      /* Hero Featured Visual Stack */
+      .hero-showcase {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .hero-frame {
+        border-radius: 22px;
+        padding: 12px;
+        overflow: hidden;
+      }
+
+      .hero-frame img {
         width: 100%;
-        max-width: 960px;
-        margin-top: 48px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
       }
 
+      .hero-mini-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .mini-shot {
+        border-radius: 14px;
+        overflow: hidden;
+        padding: 6px;
+        transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+      }
+
+      .mini-shot:hover {
+        transform: translateY(-3px);
+        border-color: var(--cyan);
+      }
+
+      .mini-shot img {
+        width: 100%;
+        border-radius: 9px;
+      }
+
+      /* Section Base */
+      section {
+        padding: 84px 0;
+        position: relative;
+      }
+
+      .sec-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 34px;
+        flex-wrap: wrap;
+      }
+
+      .sec-head-copy { max-width: 640px; }
+
+      .sec-label {
+        font-size: 11.5px;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--cyan);
+        margin-bottom: 10px;
+      }
+
+      .sec-head h2 {
+        font-size: clamp(28px, 3.8vw, 44px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+      }
+
+      .sec-head p {
+        margin-top: 10px;
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: var(--text-2);
+      }
+
+      /* Interactive Draggable Bar Stage */
       .stage {
         position: relative;
-        height: 330px;
-        border-radius: 26px;
+        height: 360px;
+        border-radius: 24px;
         overflow: hidden;
-        border: 1px solid var(--line-strong);
+        border: 1px solid var(--line-hi);
         background:
-          radial-gradient(520px 300px at 22% 18%, rgba(124, 58, 237, 0.35), transparent 65%),
-          radial-gradient(480px 320px at 78% 72%, rgba(34, 211, 238, 0.22), transparent 65%),
+          radial-gradient(560px 320px at 20% 18%, rgba(124, 58, 237, 0.34), transparent 64%),
+          radial-gradient(520px 340px at 80% 72%, rgba(34, 211, 238, 0.22), transparent 64%),
           linear-gradient(145deg, #160e2e 0%, #0d091d 55%, #090613 100%);
         box-shadow:
-          0 40px 100px -30px rgba(0, 0, 0, 0.85),
+          0 36px 96px -28px rgba(0, 0, 0, 0.85),
           inset 0 1px 0 rgba(255, 255, 255, 0.16);
-        transition: background 0.55s var(--ease);
         user-select: none;
         touch-action: none;
       }
 
       html.warm .stage {
         background:
-          radial-gradient(560px 340px at 20% 20%, rgba(255, 186, 166, 0.55), transparent 65%),
-          radial-gradient(520px 360px at 82% 76%, rgba(200, 82, 122, 0.48), transparent 65%),
+          radial-gradient(600px 360px at 20% 20%, rgba(255, 186, 166, 0.56), transparent 65%),
+          radial-gradient(540px 360px at 82% 76%, rgba(200, 82, 122, 0.48), transparent 65%),
           linear-gradient(150deg, #ffbaa6 0%, #f89880 50%, #c8527a 100%);
       }
 
-      .stage-hint {
+      .stage-hud {
         position: absolute;
         top: 14px;
-        left: 16px;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 11px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.88);
-        background: rgba(12, 10, 26, 0.55);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        pointer-events: none;
-      }
-
-      .stage-mode-pills {
-        position: absolute;
-        top: 12px;
-        right: 12px;
+        left: 14px;
+        right: 14px;
         display: flex;
-        gap: 4px;
-        padding: 4px;
-        border-radius: 999px;
-        background: rgba(10, 9, 24, 0.62);
-        backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
         z-index: 4;
       }
 
-      .stage-mode-pills button {
+      .stage-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 550;
+        background: rgba(10, 9, 24, 0.62);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .pills {
+        display: inline-flex;
+        gap: 3px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(10, 9, 24, 0.64);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .pills button {
         padding: 5px 11px;
         border-radius: 999px;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 550;
         color: rgba(255, 255, 255, 0.72);
-        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+        transition: background 0.18s, color 0.18s;
       }
 
-      .stage-mode-pills button.active {
-        background: rgba(255, 255, 255, 0.16);
+      .pills button.active {
+        background: rgba(255, 255, 255, 0.18);
         color: #fff;
       }
 
-      /* Fake Windows 11 Acrylic Taskbar */
-      .taskbar {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        background: rgba(10, 9, 24, 0.86);
-        backdrop-filter: blur(18px);
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        z-index: 2;
-      }
-
-      .tb-icon {
-        width: 26px;
-        height: 26px;
-        border-radius: 6px;
-        display: grid;
-        place-items: center;
-        background: rgba(255, 255, 255, 0.06);
-        position: relative;
-      }
-
-      .tb-icon img {
-        width: 18px;
-        height: 18px;
-        border-radius: 4px;
-      }
-
-      .tb-icon.active::after {
-        content: "";
-        position: absolute;
-        bottom: -5px;
-        width: 14px;
-        height: 2.5px;
-        border-radius: 999px;
-        background: var(--cyan);
-      }
-
-      .tb-search {
-        height: 24px;
-        width: 130px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.09);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        display: flex;
-        align-items: center;
-        padding: 0 10px;
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.65);
-      }
-
-      .tb-clock {
-        position: absolute;
-        right: 14px;
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.78);
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* Live Draggable RVNX Bar */
       .rvnx-bar {
         position: absolute;
         left: 50%;
-        top: 96px;
+        top: 118px;
         transform: translateX(-50%);
-        width: min(360px, calc(100% - 32px));
+        width: min(390px, calc(100% - 32px));
         border-radius: 18px;
-        padding: 7px 8px 7px 9px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+        padding: 8px 9px;
         cursor: grab;
         z-index: 6;
-        transition: box-shadow 0.25s var(--ease);
       }
 
       .rvnx-bar:active {
         cursor: grabbing;
         box-shadow:
-          0 32px 80px -18px rgba(0, 0, 0, 0.9),
-          0 0 0 1px rgba(34, 211, 238, 0.45),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+          0 32px 84px -18px rgba(0, 0, 0, 0.92),
+          0 0 0 1px rgba(34, 211, 238, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
       }
 
       .bar-row {
@@ -491,13 +494,11 @@
         width: 28px;
         height: 28px;
         border-radius: 7px;
-        flex: none;
         pointer-events: none;
       }
 
-      .bar-text {
+      .bar-msg {
         flex: 1;
-        text-align: left;
         font-size: 14px;
         color: var(--text-2);
         white-space: nowrap;
@@ -505,177 +506,134 @@
         text-overflow: ellipsis;
       }
 
-      .bar-text strong {
-        color: #fff;
-        font-weight: 500;
-      }
+      .bar-msg strong { color: #fff; font-weight: 600; }
 
-      #hero-wave {
-        width: 78px;
-        height: 26px;
-        flex: none;
-      }
+      #hero-wave { width: 84px; height: 26px; flex: none; }
 
-      .bar-dot {
+      .bar-circle {
         width: 30px;
         height: 30px;
         border-radius: 50%;
         display: grid;
         place-items: center;
         flex: none;
-        background: linear-gradient(155deg, var(--cyan), var(--violet) 58%, var(--indigo));
-        box-shadow: 0 6px 18px -6px rgba(34, 211, 238, 0.7);
+        background: linear-gradient(155deg, var(--cyan), var(--violet-hi) 60%, var(--indigo));
       }
 
-      .bar-dot.stop {
-        background: #fff;
-        color: #0c0a1d;
-        box-shadow: none;
-      }
+      .bar-circle.stop { background: #fff; color: #0c0a1d; }
 
-      .bar-reply {
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 10px 4px 4px;
-        text-align: left;
+      .bar-sheet {
+        margin-top: 10px;
+        padding: 10px 6px 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.11);
         font-size: 13px;
         line-height: 1.5;
         color: var(--text-2);
       }
 
-      .spinner {
+      .bar-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .bar-actions span {
+        flex: 1;
+        text-align: center;
+        padding: 7px 10px;
+        border-radius: 9px;
+        font-size: 12.5px;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .bar-actions span.pri {
+        background: #fff;
+        color: #0c0a1d;
+      }
+
+      .spin {
         width: 18px;
         height: 18px;
         border-radius: 50%;
         background: conic-gradient(#fff, transparent 70%);
         -webkit-mask: radial-gradient(farthest-side, transparent 66%, #000 70%);
         mask: radial-gradient(farthest-side, transparent 66%, #000 70%);
-        animation: spin 0.9s linear infinite;
+        animation: rot 0.9s linear infinite;
         flex: none;
       }
 
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
+      @keyframes rot { to { transform: rotate(360deg); } }
+
+      .taskbar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 40px;
+        background: rgba(10, 9, 24, 0.88);
+        backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
       }
 
-      /* Sections */
-      section {
-        padding: 96px 0;
+      .tb-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.06);
         position: relative;
       }
 
-      .sec-head {
-        max-width: 680px;
-        margin-bottom: 44px;
+      .tb-btn img { width: 18px; height: 18px; border-radius: 4px; }
+
+      .tb-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        width: 14px;
+        height: 2.5px;
+        border-radius: 999px;
+        background: var(--cyan);
       }
 
-      .sec-label {
-        font-size: 12px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--cyan);
-        margin-bottom: 12px;
-      }
-
-      .sec-head h2 {
-        font-size: clamp(30px, 4.2vw, 48px);
-        font-weight: 700;
-        letter-spacing: -0.035em;
-        line-height: 1.08;
-      }
-
-      .sec-head p {
-        margin-top: 14px;
-        font-size: 16px;
-        line-height: 1.6;
-        color: var(--text-2);
-      }
-
-      /* Feature Bento Grid */
-      .bento {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap: 16px;
-      }
-
-      .card {
-        border-radius: 22px;
-        padding: 26px;
-        transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
-      }
-
-      .card:hover {
-        transform: translateY(-3px);
-        border-color: var(--line-strong);
-      }
-
-      .span-7 { grid-column: span 7; }
-      .span-5 { grid-column: span 5; }
-      .span-4 { grid-column: span 4; }
-      .span-6 { grid-column: span 6; }
-
-      .card-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        margin-bottom: 18px;
-        background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(124, 58, 237, 0.25));
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        color: var(--cyan);
-      }
-
-      .card h3 {
-        font-size: 19px;
-        font-weight: 650;
-        letter-spacing: -0.02em;
-        margin-bottom: 8px;
-      }
-
-      .card p {
-        font-size: 14.5px;
-        line-height: 1.55;
-        color: var(--text-2);
-      }
-
-      .kpi-row {
+      .tb-search {
+        height: 24px;
+        width: 140px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         display: flex;
-        flex-wrap: wrap;
-        gap: 24px;
-        margin-top: 22px;
-        padding-top: 18px;
-        border-top: 1px solid var(--line);
+        align-items: center;
+        padding: 0 10px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.65);
       }
 
-      .kpi b {
-        display: block;
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: -0.03em;
+      .tb-time {
+        position: absolute;
+        right: 14px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.78);
+        font-variant-numeric: tabular-nums;
       }
 
-      .kpi span {
-        font-size: 12.5px;
-        color: var(--text-3);
-      }
-
-      /* Interactive Settings Showcase */
-      .settings-grid {
+      /* Settings Interactive Split */
+      .settings-split {
         display: grid;
-        grid-template-columns: 420px 1fr;
-        gap: 24px;
+        grid-template-columns: 470px 1fr;
+        gap: 20px;
         align-items: start;
       }
 
-      .settings-app {
-        border-radius: 22px;
-        overflow: hidden;
-      }
+      .s-panel { border-radius: 22px; overflow: hidden; }
 
-      .settings-head {
+      .s-head {
         display: flex;
         align-items: center;
         gap: 10px;
@@ -684,57 +642,42 @@
         background: rgba(255, 255, 255, 0.03);
       }
 
-      .settings-head img {
-        width: 24px;
-        height: 24px;
-        border-radius: 6px;
-      }
+      .s-head img { width: 22px; height: 22px; border-radius: 6px; }
+      .s-head b { flex: 1; font-size: 14.5px; font-weight: 650; }
 
-      .settings-head b {
-        font-size: 15px;
-        font-weight: 650;
-        flex: 1;
-      }
-
-      .badge-mini {
+      .chip {
         font-size: 11px;
         font-weight: 600;
         padding: 3px 9px;
         border-radius: 999px;
         background: rgba(34, 211, 238, 0.14);
         color: var(--cyan);
-        border: 1px solid rgba(34, 211, 238, 0.3);
+        border: 1px solid rgba(34, 211, 238, 0.28);
       }
 
-      .settings-tabs {
+      .s-tabs {
         display: flex;
+        flex-wrap: wrap;
         gap: 4px;
-        padding: 10px 12px 0;
-        overflow-x: auto;
+        padding: 10px 14px 0;
       }
 
-      .settings-tabs button {
-        padding: 7px 12px;
-        border-radius: 10px;
-        font-size: 12.5px;
-        font-weight: 500;
+      .s-tabs button {
+        padding: 6px 10px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 550;
         color: var(--text-3);
         white-space: nowrap;
-        transition: background 0.2s, color 0.2s;
       }
 
-      .settings-tabs button.active {
-        background: rgba(124, 58, 237, 0.28);
+      .s-tabs button.active {
+        background: rgba(124, 58, 237, 0.3);
         color: #fff;
-        box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.5);
+        box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.55);
       }
 
-      .settings-body {
-        padding: 14px 18px 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
+      .s-body { padding: 12px 18px 18px; }
 
       .s-row {
         display: flex;
@@ -745,34 +688,21 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
 
-      .s-row:last-child {
-        border-bottom: 0;
-      }
+      .s-row:last-child { border-bottom: 0; }
+      .s-row strong { display: block; font-size: 13.5px; font-weight: 600; }
+      .s-row small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; }
 
-      .s-row strong {
-        display: block;
-        font-size: 13.5px;
-        font-weight: 600;
-      }
-
-      .s-row small {
-        display: block;
-        font-size: 12px;
-        color: var(--text-3);
-        margin-top: 2px;
-      }
-
-      .switch {
+      .sw {
         width: 38px;
         height: 22px;
         border-radius: 999px;
         background: #585570;
         position: relative;
         flex: none;
-        transition: background 0.22s var(--ease);
+        transition: background 0.2s var(--ease);
       }
 
-      .switch::after {
+      .sw::after {
         content: "";
         position: absolute;
         top: 2px;
@@ -781,37 +711,22 @@
         height: 18px;
         border-radius: 50%;
         background: #fff;
-        transition: transform 0.28s var(--ease);
+        transition: transform 0.25s var(--ease);
       }
 
-      .switch.on {
-        background: var(--accent);
-      }
-
-      .switch.on::after {
-        transform: translateX(16px);
-      }
+      .sw.on { background: var(--violet); }
+      .sw.on::after { transform: translateX(16px); }
 
       .seg {
         display: inline-flex;
         padding: 2px;
-        border-radius: 9px;
+        border-radius: 8px;
         background: var(--well);
         border: 1px solid var(--line);
       }
 
-      .seg button {
-        padding: 4px 9px;
-        border-radius: 7px;
-        font-size: 11.5px;
-        color: var(--text-3);
-      }
-
-      .seg button.active {
-        background: rgba(255, 255, 255, 0.16);
-        color: #fff;
-        font-weight: 600;
-      }
+      .seg button { padding: 4px 9px; border-radius: 6px; font-size: 11.5px; color: var(--text-3); }
+      .seg button.active { background: rgba(255, 255, 255, 0.16); color: #fff; font-weight: 600; }
 
       .kbd {
         font-family: var(--mono);
@@ -820,200 +735,245 @@
         border-radius: 7px;
         background: rgba(255, 255, 255, 0.08);
         border: 1px solid var(--line);
-        color: var(--text-2);
       }
 
-      .settings-preview {
-        border-radius: 22px;
-        padding: 16px;
-        overflow: hidden;
-      }
-
-      .settings-preview img {
-        width: 100%;
-        border-radius: 14px;
-        border: 1px solid var(--line);
-      }
-
-      .preview-caption {
+      .s-preview { border-radius: 22px; padding: 14px; }
+      .s-preview img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+      .s-cap {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 14px 4px 2px;
+        padding: 12px 4px 2px;
         font-size: 13px;
         color: var(--text-2);
       }
 
-      /* Assets & Tokens */
-      .asset-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-bottom: 24px;
-      }
+      /* App Folder Explorer */
+      .explorer { border-radius: 22px; overflow: hidden; }
 
-      .asset-card {
-        border-radius: 22px;
-        padding: 24px;
+      .exp-toolbar {
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
         align-items: center;
-        text-align: center;
-        gap: 14px;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.025);
       }
 
-      .asset-well {
-        width: 100%;
-        height: 152px;
-        border-radius: 16px;
-        display: grid;
-        place-items: center;
-        background:
-          radial-gradient(circle at 50% 45%, rgba(124, 58, 237, 0.2), transparent 65%),
-          rgba(6, 5, 18, 0.7);
+      .search {
+        flex: 1;
+        min-width: 210px;
+        height: 38px;
+        padding: 0 13px;
+        border-radius: 11px;
+        background: var(--well);
+        border: 1px solid var(--line);
+        font-size: 13px;
+        outline: 0;
+      }
+
+      .search:focus { border-color: var(--cyan); }
+
+      .exp-folders {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .f-pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 550;
+        color: var(--text-2);
+        background: rgba(255, 255, 255, 0.06);
         border: 1px solid var(--line);
       }
 
-      .asset-well img.big {
-        width: 88px;
-        height: 88px;
-        border-radius: 22px;
-        filter: drop-shadow(0 18px 28px rgba(34, 211, 238, 0.28));
+      .f-pill.active {
+        background: linear-gradient(135deg, var(--violet), var(--indigo));
+        border-color: rgba(255, 255, 255, 0.24);
+        color: #fff;
       }
 
-      .asset-well img.tray {
+      .file-grid {
+        max-height: 460px;
+        overflow-y: auto;
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 8px;
+      }
+
+      .file-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        transition: background 0.16s, border-color 0.16s, transform 0.16s;
+      }
+
+      .file-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(34, 211, 238, 0.35);
+        transform: translateY(-1px);
+      }
+
+      .ext {
         width: 36px;
-        height: 36px;
-      }
-
-      .asset-meta code {
+        height: 26px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
         font-family: var(--mono);
-        font-size: 12px;
-        color: var(--cyan);
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        flex: none;
+        background: rgba(124, 58, 237, 0.22);
+        color: #d8b4fe;
+        border: 1px solid rgba(139, 92, 246, 0.3);
       }
 
-      .asset-meta p {
+      .ext.css { background: rgba(34, 211, 238, 0.16); color: #67e8f9; border-color: rgba(34, 211, 238, 0.3); }
+      .ext.html { background: rgba(248, 152, 128, 0.18); color: #fdba74; border-color: rgba(248, 152, 128, 0.32); }
+      .ext.py { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.3); }
+      .ext.json { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border-color: rgba(251, 191, 36, 0.3); }
+
+      .file-meta { min-width: 0; flex: 1; }
+      .file-meta b {
+        display: block;
         font-size: 13px;
-        color: var(--text-3);
-        margin-top: 4px;
+        font-weight: 550;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
+      .file-meta span {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--text-3);
+      }
+
+      /* Brand Assets & Tokens */
+      .asset-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .asset-card {
+        border-radius: 20px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .asset-well {
+        height: 150px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        background: radial-gradient(circle at 50% 42%, rgba(124, 58, 237, 0.22), transparent 66%), #080614;
+        transition: background 0.3s var(--ease);
+      }
+
+      .asset-well.light { background: #f4f2ff; }
+      .asset-well.peach { background: linear-gradient(145deg, #ffbaa6, #f89880 55%, #d96678); }
+
+      .asset-well img.big { width: 88px; height: 88px; border-radius: 22px; }
+      .asset-well img.tray { width: 42px; height: 42px; }
+
+      .asset-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .asset-foot code { font-family: var(--mono); font-size: 12px; color: var(--cyan); }
+      .asset-foot span { font-size: 12px; color: var(--text-3); }
 
       .token-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+        gap: 10px;
       }
 
       .swatch {
-        border-radius: 16px;
-        padding: 12px;
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 11px;
+        padding: 10px 12px;
+        border-radius: 14px;
         text-align: left;
-        transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+        transition: transform 0.16s, border-color 0.16s;
       }
 
-      .swatch:hover {
-        transform: translateY(-2px);
-        border-color: var(--line-strong);
-      }
-
-      .swatch-chip {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
+      .swatch:hover { transform: translateY(-2px); border-color: var(--line-hi); }
+      .chip-col {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
         flex: none;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.2);
       }
 
-      .swatch b {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-      }
+      .swatch b { display: block; font-size: 12.5px; font-weight: 600; }
+      .swatch span { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
 
-      .swatch span {
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--text-3);
-      }
-
-      /* Voice Waveform Playground */
       .wave-lab {
-        margin-top: 20px;
-        border-radius: 22px;
-        padding: 24px;
+        margin-top: 18px;
+        border-radius: 20px;
+        padding: 20px;
         display: grid;
-        grid-template-columns: 1fr 260px;
-        gap: 24px;
+        grid-template-columns: 1fr 250px;
+        gap: 20px;
         align-items: center;
       }
 
       #lab-wave {
         width: 100%;
-        height: 92px;
-        border-radius: 14px;
-        background: rgba(6, 5, 18, 0.65);
+        height: 86px;
+        border-radius: 13px;
+        background: rgba(6, 5, 18, 0.72);
         border: 1px solid var(--line);
       }
 
-      .lab-ctrl label {
-        display: flex;
-        justify-content: space-between;
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 10px;
-      }
-
-      input[type="range"] {
-        width: 100%;
-        accent-color: var(--cyan);
-      }
-
-      /* Screen Gallery */
-      .filter-bar {
+      /* All 114 Screens Gallery */
+      .gallery-bar {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 24px;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
       }
 
-      .filter-btn {
-        padding: 8px 16px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 550;
-        color: var(--text-2);
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--line);
-        transition: all 0.2s var(--ease);
+      .gallery-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
       }
 
-      .filter-btn:hover {
-        background: rgba(255, 255, 255, 0.11);
-        color: #fff;
-      }
-
-      .filter-btn.active {
-        background: linear-gradient(135deg, var(--accent), var(--indigo));
-        border-color: rgba(255, 255, 255, 0.24);
-        color: #fff;
-        box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.8);
-      }
-
-      .gallery {
+      .g-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        gap: 14px;
       }
 
       .shot {
-        border-radius: 18px;
+        border-radius: 16px;
         overflow: hidden;
         text-align: left;
-        transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+        transition: transform 0.24s var(--ease), border-color 0.24s var(--ease);
       }
 
       .shot:hover {
@@ -1026,24 +986,24 @@
         aspect-ratio: 10 / 9;
         object-fit: cover;
         border-bottom: 1px solid var(--line);
+        background: #0d0b1c;
       }
 
       .shot-cap {
-        padding: 13px 15px;
+        padding: 12px 14px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
       }
 
-      .shot-cap b {
-        font-size: 13.5px;
-        font-weight: 600;
-      }
+      .shot-cap b { font-size: 13px; font-weight: 600; }
+      .shot-cap span { font-size: 11px; color: var(--text-3); }
 
-      .shot-cap span {
-        font-size: 11px;
-        color: var(--text-3);
+      .load-more-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
       }
 
       /* Lightbox */
@@ -1053,40 +1013,44 @@
         z-index: 100;
         display: none;
         place-items: center;
-        padding: 24px;
-        background: rgba(5, 4, 14, 0.84);
+        padding: 20px;
+        background: rgba(5, 4, 14, 0.88);
         backdrop-filter: blur(18px);
       }
 
-      .lightbox.open {
-        display: grid;
-      }
+      .lightbox.open { display: grid; }
 
-      .lightbox-inner {
-        max-width: 960px;
+      .lb-card {
+        max-width: 980px;
         width: 100%;
         border-radius: 22px;
         padding: 16px;
       }
 
-      .lightbox-inner img {
+      .lb-card img {
         width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
         border-radius: 14px;
         border: 1px solid var(--line);
+        background: #0b0918;
       }
 
-      .lightbox-bar {
+      .lb-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 4px 2px;
         gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 4px 2px;
       }
+
+      .lb-bar p { font-size: 12.5px; color: var(--text-2); margin-top: 3px; max-width: 60ch; }
 
       /* Footer */
       footer {
         border-top: 1px solid var(--line);
-        padding: 40px 0 56px;
+        padding: 36px 0 52px;
       }
 
       .foot-inner {
@@ -1095,428 +1059,363 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        font-size: 13.5px;
+        font-size: 13px;
         color: var(--text-3);
       }
 
-      .foot-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+      .foot-links a:hover { color: #fff; }
 
-      .foot-links a:hover {
-        color: #fff;
-      }
-
-      /* Toast */
       .toast {
         position: fixed;
-        bottom: 24px;
+        bottom: 22px;
         left: 50%;
-        transform: translateX(-50%) translateY(16px);
+        transform: translateX(-50%) translateY(14px);
         opacity: 0;
         pointer-events: none;
         z-index: 120;
-        padding: 10px 18px;
+        padding: 9px 16px;
         border-radius: 999px;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 550;
-        background: rgba(20, 18, 41, 0.92);
+        background: rgba(20, 18, 41, 0.94);
         border: 1px solid rgba(34, 211, 238, 0.45);
-        box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
-        transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+        transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
       }
 
-      .toast.show {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      /* Scroll Reveal */
-      .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
-      }
-
-      .reveal.in {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
       @media (max-width: 980px) {
-        .settings-grid { grid-template-columns: 1fr; }
-        .asset-grid, .gallery { grid-template-columns: repeat(2, 1fr); }
-        .wave-lab { grid-template-columns: 1fr; }
-        .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+        .hero-grid, .settings-split, .wave-lab { grid-template-columns: 1fr; }
+        .asset-row, .g-grid { grid-template-columns: repeat(2, 1fr); }
       }
 
       @media (max-width: 680px) {
         .nav-links { display: none; }
-        .asset-grid, .gallery { grid-template-columns: 1fr; }
-        .stage { height: 300px; }
+        .asset-row, .g-grid { grid-template-columns: 1fr; }
+        .stat-strip { grid-template-columns: repeat(2, 1fr); }
+        .stage { height: 320px; }
         .tb-search { display: none; }
-        section { padding: 72px 0; }
+        section { padding: 62px 0; }
       }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .reveal { opacity: 1; transform: none; transition: none; }
-        .spinner { animation-duration: 2.4s; }
+        .spin { animation-duration: 2.4s; }
       }
     </style>
   </head>
   <body>
-    <!-- Sticky Glass Navigation -->
-    <header class="nav-shell">
+    <!-- Top Glass Nav -->
+    <header class="topbar">
       <nav class="nav" aria-label="Primary">
         <a class="brand" href="#top">
           <img src="assets/icon.svg" alt="RVNX" />
           <span>RVNX</span>
         </a>
         <div class="nav-links">
-          <a href="#features">Features</a>
+          <a href="#bar">Live Bar</a>
           <a href="#settings">Settings</a>
+          <a href="#app-folder">App Folder</a>
           <a href="#assets">Assets</a>
-          <a href="#gallery">Screens</a>
+          <a href="#screens">114 Screens</a>
         </div>
-        <div class="nav-actions">
-          <button class="pill-btn ghost" id="theme-toggle" title="Switch backdrop">Sunset</button>
-          <a
-            class="pill-btn primary"
-            href="https://github.com/Rishabhvaibhav/RVNX"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
+        <div class="nav-right">
+          <button class="btn btn-ghost" id="theme-btn">Sunset</button>
+          <a class="btn btn-pri" href="https://github.com/Rishabhvaibhav/RVNX" target="_blank" rel="noopener">GitHub</a>
         </div>
       </nav>
     </header>
 
-    <!-- Hero -->
     <main id="top">
+      <!-- Hero -->
       <section class="hero">
         <canvas id="neural-bg" aria-hidden="true"></canvas>
-        <div class="wrap hero-inner">
-          <div class="eyebrow">
-            <span class="dot"></span>
-            Open Source &middot; Local-First &middot; Windows, macOS &amp; Linux
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow"><i></i> RVNX Desktop OS &middot; By Rishabh Vaibhav</div>
+            <h1>Control your PC with <span>free AI.</span></h1>
+            <p class="hero-sub">
+              Use natural-language commands to open apps, manage files, run system actions, and
+              automate workflows &mdash; locally or with free AI models. Explore every asset, design
+              token, app module, and all 114 UI screens below.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-pri btn-lg" href="#screens">Browse All 114 Screens</a>
+              <a class="btn btn-ghost btn-lg" href="#app-folder">Explore App Folder</a>
+            </div>
+            <div class="stat-strip">
+              <div class="stat"><b id="st-screens">114</b><span>UI Screens</span></div>
+              <div class="stat"><b id="st-files">135</b><span>App Modules</span></div>
+              <div class="stat"><b id="st-tokens">27</b><span>Color Tokens</span></div>
+              <div class="stat"><b id="st-nodes">6,213</b><span>Graph Nodes</span></div>
+            </div>
           </div>
-          <h1>Control your PC with free AI.</h1>
-          <p class="hero-copy">
-            RVNX lets you control your PC with free AI. Use natural-language commands to open apps,
-            manage files, run system actions, and automate workflows &mdash; locally or with free AI
-            models.
-          </p>
-          <div class="hero-cta">
-            <a
-              class="pill-btn primary btn-lg"
-              href="https://github.com/Rishabhvaibhav/RVNX"
-              target="_blank"
-              rel="noopener"
-              >Get RVNX on GitHub</a
-            >
-            <a class="pill-btn ghost btn-lg" href="#settings">Explore Settings</a>
-          </div>
 
-          <!-- Live Interactive Draggable Stage -->
-          <div class="stage-wrap">
-            <div class="stage" id="stage" aria-label="Interactive RVNX bar preview">
-              <div class="stage-hint">Drag the bar anywhere</div>
-              <div class="stage-mode-pills" role="tablist" aria-label="Bar state">
-                <button class="active" data-mode="idle">Idle</button>
-                <button data-mode="listen">Listening</button>
-                <button data-mode="work">Working</button>
-                <button data-mode="reply">Reply</button>
-              </div>
-
-              <div class="rvnx-bar glass" id="drag-bar">
-                <div class="bar-row">
-                  <img src="assets/icon.svg" alt="RVNX" />
-                  <span class="bar-text" id="bar-text">Ask RVNX&hellip;</span>
-                  <canvas id="hero-wave" hidden></canvas>
-                  <span class="spinner" id="bar-spin" hidden></span>
-                  <span class="bar-dot" id="bar-btn" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="9" y="3" width="6" height="12" rx="3" />
-                      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-                    </svg>
-                  </span>
-                </div>
-                <div class="bar-reply" id="bar-reply" hidden>
-                  Sorted <strong>14 screenshots</strong> into <code>Pictures/RVNX</code> and opened
-                  the folder for you.
-                </div>
-              </div>
-
-              <div class="taskbar" aria-hidden="true">
-                <div class="tb-icon">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="#7dd3fc">
-                    <rect x="1" y="1" width="6.2" height="6.2" rx="1" />
-                    <rect x="8.8" y="1" width="6.2" height="6.2" rx="1" />
-                    <rect x="1" y="8.8" width="6.2" height="6.2" rx="1" />
-                    <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1" />
-                  </svg>
-                </div>
-                <div class="tb-search">Search</div>
-                <div class="tb-icon active">
-                  <img src="assets/icon.svg" alt="" />
-                </div>
-                <span class="tb-clock">12:45 PM</span>
-              </div>
+          <div class="hero-showcase">
+            <div class="hero-frame glass">
+              <img src="screens/welcome.jpg" alt="RVNX Welcome Screen" />
+            </div>
+            <div class="hero-mini-row">
+              <button class="mini-shot glass" onclick="openById('bar-listening')">
+                <img src="screens/bar-listening.jpg" alt="Listening bar" />
+              </button>
+              <button class="mini-shot glass" onclick="openById('settings')">
+                <img src="screens/settings.jpg" alt="Settings overview" />
+              </button>
+              <button class="mini-shot glass" onclick="openById('ready')">
+                <img src="screens/ready.jpg" alt="Ready screen" />
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Features Bento -->
-      <section id="features">
+      <!-- Live Draggable Bar Stage -->
+      <section id="bar">
         <div class="wrap">
-          <div class="sec-head reveal">
-            <div class="sec-label">Built For Real Desktop Work</div>
-            <h2>Precision control without clutter.</h2>
-            <p>
-              Designed from the ground up with obsidian-glass surfaces, keyboard-first ergonomics,
-              and explicit safety checks before anything sensitive happens on your machine.
-            </p>
+          <div class="sec-head">
+            <div class="sec-head-copy">
+              <div class="sec-label">Interactive Floating Bar</div>
+              <h2>Drag it anywhere on screen.</h2>
+              <p>
+                Grab the obsidian-glass bar below and drop it anywhere inside the desktop stage.
+                Switch states to preview listening, working, streaming replies, and safety approval.
+              </p>
+            </div>
           </div>
-          <div class="bento">
-            <article class="card glass span-7 reveal">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M5 9l4-4 4 4M9 5v14M19 15l-4 4-4-4M15 19V5" />
+
+          <div class="stage" id="stage">
+            <div class="stage-hud">
+              <div class="stage-tag">Drag bar anywhere &middot; Mouse or touch</div>
+              <div class="pills" role="tablist" aria-label="Bar states">
+                <button class="active" data-mode="idle">Idle</button>
+                <button data-mode="listen">Listening</button>
+                <button data-mode="work">Working</button>
+                <button data-mode="reply">Reply</button>
+                <button data-mode="ask">Approval</button>
+              </div>
+            </div>
+
+            <div class="rvnx-bar glass" id="drag-bar">
+              <div class="bar-row">
+                <img src="assets/icon.svg" alt="" />
+                <span class="bar-msg" id="bar-msg">Ask RVNX&hellip;</span>
+                <canvas id="hero-wave" hidden></canvas>
+                <span class="spin" id="bar-spin" hidden></span>
+                <span class="bar-circle" id="bar-circle">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="3" width="6" height="12" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                  </svg>
+                </span>
+              </div>
+              <div class="bar-sheet" id="bar-sheet" hidden></div>
+            </div>
+
+            <div class="taskbar" aria-hidden="true">
+              <div class="tb-btn">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="#7dd3fc">
+                  <rect x="1" y="1" width="6.2" height="6.2" rx="1" />
+                  <rect x="8.8" y="1" width="6.2" height="6.2" rx="1" />
+                  <rect x="1" y="8.8" width="6.2" height="6.2" rx="1" />
+                  <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1" />
                 </svg>
               </div>
-              <h3>Drag-anywhere bar &amp; Settings</h3>
-              <p>
-                Grab RVNX anywhere on the floating bar or the Settings title bar and place it on any
-                spot across your display. Never lose sight of a tab, dialog, or editor hiding behind
-                the window.
-              </p>
-              <div class="kpi-row">
-                <div class="kpi"><b>114</b><span>Documented UI screens</span></div>
-                <div class="kpi"><b>74+</b><span>Supported languages</span></div>
-                <div class="kpi"><b>14/14</b><span>WCAG contrast checks</span></div>
-              </div>
-            </article>
-            <article class="card glass span-5 reveal">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <rect x="4" y="10" width="16" height="10" rx="2.5" />
-                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                </svg>
-              </div>
-              <h3>Local AI &amp; your rules</h3>
-              <p>
-                Run privately on-device, connect Ollama / LM Studio / vLLM, bring your own API key,
-                or sign in with an existing plan. Secrets stay exclusively in the main process.
-              </p>
-            </article>
-            <article class="card glass span-4 reveal">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <rect x="9" y="3" width="6" height="12" rx="3" />
-                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-                </svg>
-              </div>
-              <h3>Local voice wake</h3>
-              <p>
-                Say &ldquo;Hey RVNX&rdquo; or press <span class="kbd">Ctrl</span> +
-                <span class="kbd">Space</span>. Speech turns into text locally with live cyan
-                pulse feedback.
-              </p>
-            </article>
-            <article class="card glass span-4 reveal">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-              </div>
-              <h3>Approval before impact</h3>
-              <p>
-                Payments, deletions, and irreversible actions pause for explicit confirmation. Press
-                Stop or Escape to cancel at any instant.
-              </p>
-            </article>
-            <article class="card glass span-4 reveal">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-                </svg>
-              </div>
-              <h3>Cross-platform native</h3>
-              <p>
-                Tailored for Windows 11 acrylic chrome, macOS permissions, and Linux Wayland / X11
-                (GNOME, Hyprland, niri, Sway).
-              </p>
-            </article>
+              <div class="tb-search">Search</div>
+              <div class="tb-btn active"><img src="assets/icon.svg" alt="" /></div>
+              <span class="tb-time">1:08 PM</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Interactive Settings Explorer -->
+      <!-- Settings Explorer -->
       <section id="settings">
         <div class="wrap">
-          <div class="sec-head reveal">
-            <div class="sec-label">Interactive Walkthrough</div>
-            <h2>How RVNX Settings work.</h2>
-            <p>
-              Click through every Settings panel below to test toggles, providers, safety controls,
-              and shortcuts alongside the real captured desktop screens.
-            </p>
+          <div class="sec-head">
+            <div class="sec-head-copy">
+              <div class="sec-label">Settings Environment</div>
+              <h2>Interactive Settings walkthrough.</h2>
+              <p>
+                Test every Settings tab directly and inspect the real captured desktop screenshot
+                alongside each panel.
+              </p>
+            </div>
           </div>
 
-          <div class="settings-grid reveal">
-            <div class="settings-app glass">
-              <div class="settings-head">
+          <div class="settings-split">
+            <div class="s-panel glass">
+              <div class="s-head">
                 <img src="assets/icon.svg" alt="" />
                 <b>Settings</b>
-                <span class="badge-mini">Draggable</span>
+                <span class="chip">Draggable Header</span>
               </div>
-              <div class="settings-tabs" role="tablist" aria-label="Settings panels">
+              <div class="s-tabs" id="s-tabs">
                 <button class="active" data-tab="overview">Overview</button>
                 <button data-tab="ai">AI Model</button>
                 <button data-tab="voice">Voice</button>
                 <button data-tab="safety">Safety</button>
                 <button data-tab="shortcut">Shortcut</button>
+                <button data-tab="access">Access</button>
               </div>
-              <div class="settings-body" id="settings-body"></div>
+              <div class="s-body" id="s-body"></div>
             </div>
 
-            <div class="settings-preview glass">
-              <img id="settings-img" src="screens/settings.jpg" alt="RVNX Settings screenshot" />
-              <div class="preview-caption">
-                <span id="settings-cap">RVNX Settings &mdash; Overview panel</span>
-                <span class="badge-mini" id="settings-file">settings.jpg</span>
+            <div class="s-preview glass">
+              <img id="s-img" src="screens/settings.jpg" alt="RVNX Settings" />
+              <div class="s-cap">
+                <span id="s-cap">Settings &mdash; Overview</span>
+                <span class="chip" id="s-file">settings.jpg</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Assets & Design Tokens -->
+      <!-- App Folder Explorer -->
+      <section id="app-folder">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-head-copy">
+              <div class="sec-label">Codebase Architecture</div>
+              <h2>The entire <code>app/</code> folder.</h2>
+              <p>
+                Search and filter all 135 files inside RVNX&rsquo;s Electron application directory
+                &mdash; main process, bar, setup, settings, OS adapters, browser control, and more.
+              </p>
+            </div>
+            <span class="chip" id="file-count">135 files</span>
+          </div>
+
+          <div class="explorer glass">
+            <div class="exp-toolbar">
+              <input class="search" id="file-search" placeholder="Search app files (e.g. bar, settings, openai, wave)…" />
+              <div class="exp-folders" id="folder-pills"></div>
+            </div>
+            <div class="file-grid" id="file-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Assets & Design Tokens -->
       <section id="assets">
         <div class="wrap">
-          <div class="sec-head reveal">
-            <div class="sec-label">Brand Identity &amp; Design System</div>
-            <h2>Obsidian glass, cyan pulse, zero noise.</h2>
-            <p>
-              Every icon, surface, and accent is defined once in
-              <code>design/tokens.json</code> and compiled into <code>app/tokens.css</code>. Click
-              any color token below to copy it.
-            </p>
-          </div>
-
-          <div class="asset-grid reveal">
-            <div class="asset-card glass">
-              <div class="asset-well">
-                <img class="big" src="assets/icon.svg" alt="RVNX master vector icon" />
-              </div>
-              <div class="asset-meta">
-                <code>assets/icon.svg</code>
-                <p>Master vector monogram &middot; 128&times;128</p>
-              </div>
+          <div class="sec-head">
+            <div class="sec-head-copy">
+              <div class="sec-label">Brand Assets &amp; Tokens</div>
+              <h2>Every icon &amp; color token.</h2>
+              <p>
+                Switch the icon preview backdrop to inspect contrast, or click any of the 27 color
+                tokens from <code>design/tokens.json</code> to copy its value.
+              </p>
             </div>
-            <div class="asset-card glass">
-              <div class="asset-well">
-                <img class="big" src="assets/icon.png" alt="RVNX high-res app icon" />
-              </div>
-              <div class="asset-meta">
-                <code>assets/icon.png</code>
-                <p>High-resolution desktop icon &middot; 1024&times;1024</p>
-              </div>
-            </div>
-            <div class="asset-card glass">
-              <div class="asset-well">
-                <img class="tray" src="assets/tray.png" alt="RVNX system tray icon" />
-              </div>
-              <div class="asset-meta">
-                <code>assets/tray.png</code>
-                <p>System tray &amp; menu bar icon &middot; 36&times;36</p>
-              </div>
+            <div class="pills" id="well-theme">
+              <button class="active" data-well="dark">Dark</button>
+              <button data-well="peach">Sunset</button>
+              <button data-well="light">Light</button>
             </div>
           </div>
 
-          <div class="token-grid reveal" id="token-grid"></div>
+          <div class="asset-row">
+            <div class="asset-card glass">
+              <div class="asset-well"><img class="big" src="assets/icon.svg" alt="icon.svg" /></div>
+              <div class="asset-foot"><code>assets/icon.svg</code><span>Vector &middot; 128&times;128</span></div>
+            </div>
+            <div class="asset-card glass">
+              <div class="asset-well"><img class="big" src="assets/icon.png" alt="icon.png" /></div>
+              <div class="asset-foot"><code>assets/icon.png</code><span>App icon &middot; 1024&times;1024</span></div>
+            </div>
+            <div class="asset-card glass">
+              <div class="asset-well"><img class="tray" src="assets/tray.png" alt="tray.png" /></div>
+              <div class="asset-foot"><code>assets/tray.png</code><span>Tray icon &middot; 36&times;36</span></div>
+            </div>
+          </div>
 
-          <div class="wave-lab glass reveal">
-            <canvas id="lab-wave" aria-label="Dual-harmonic neural voice pulse"></canvas>
-            <div class="lab-ctrl">
-              <label for="amp">
-                <span>Voice pulse energy</span>
+          <div class="token-grid" id="token-grid"></div>
+
+          <div class="wave-lab glass">
+            <canvas id="lab-wave" aria-label="RVNX voice waveform"></canvas>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px">
+                <span>Neural voice pulse</span>
                 <span id="amp-val">62%</span>
-              </label>
-              <input id="amp" type="range" min="0" max="100" value="62" />
-              <p style="font-size: 12.5px; color: var(--text-3); margin-top: 10px">
-                Rendered in real time by RVNX&rsquo;s dual-harmonic cyan &amp; lavender-white wave
-                engine (<code>app/wave.js</code>).
+              </div>
+              <input id="amp" type="range" min="0" max="100" value="62" style="width:100%;accent-color:var(--cyan)" />
+              <p style="font-size:12px;color:var(--text-3);margin-top:8px">
+                Live dual-harmonic cyan &amp; white-lavender waveform matching <code>app/wave.js</code>.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Screen Gallery -->
-      <section id="gallery">
+      <!-- All 114 Design Screens -->
+      <section id="screens">
         <div class="wrap">
-          <div class="sec-head reveal">
-            <div class="sec-label">Real App Screens</div>
-            <h2>Designed end to end.</h2>
-            <p>
-              Browse real captures from setup, the floating command bar, Settings, and safety
-              confirmations. Click any screen to inspect it at full size.
-            </p>
+          <div class="sec-head">
+            <div class="sec-head-copy">
+              <div class="sec-label">Complete Design Gallery</div>
+              <h2>All 114 RVNX UI screens.</h2>
+              <p>
+                Every single captured screen from <code>design/screens/</code>. Filter by category,
+                search by name or description, and click any image to inspect full-size with arrow
+                key navigation.
+              </p>
+            </div>
+            <span class="chip" id="screen-count">114 screens</span>
           </div>
 
-          <div class="filter-bar reveal" role="tablist" aria-label="Screen categories">
-            <button class="filter-btn active" data-filter="all">All (18)</button>
-            <button class="filter-btn" data-filter="setup">Setup</button>
-            <button class="filter-btn" data-filter="bar">Command Bar</button>
-            <button class="filter-btn" data-filter="settings">Settings</button>
-            <button class="filter-btn" data-filter="safety">Safety &amp; System</button>
+          <div class="gallery-bar">
+            <input class="search" id="screen-search" placeholder="Search all 114 screens (e.g. shortcut, voice, local, delete, linux)…" />
           </div>
-
-          <div class="gallery reveal" id="gallery-grid"></div>
+          <div class="gallery-tabs" id="screen-groups"></div>
+          <div class="g-grid" id="screen-grid"></div>
+          <div class="load-more-wrap">
+            <button class="btn btn-ghost btn-lg" id="show-all-btn">Show all 114 screens</button>
+          </div>
         </div>
       </section>
     </main>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screen preview">
-      <div class="lightbox-inner glass">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+      <div class="lb-card glass">
         <img id="lb-img" src="" alt="" />
-        <div class="lightbox-bar">
+        <div class="lb-bar">
           <div>
-            <b id="lb-title" style="font-size: 15px"></b>
-            <div id="lb-file" style="font-family: var(--mono); font-size: 12px; color: var(--text-3)"></div>
+            <b id="lb-title" style="font-size:15px"></b>
+            <p id="lb-why"></p>
+            <div id="lb-meta" style="font-family:var(--mono);font-size:11px;color:var(--cyan);margin-top:4px"></div>
           </div>
-          <button class="pill-btn ghost" id="lb-close">Close (Esc)</button>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost" id="lb-prev">&larr; Prev</button>
+            <button class="btn btn-ghost" id="lb-next">Next &rarr;</button>
+            <button class="btn btn-pri" id="lb-close">Close</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Footer -->
     <footer>
       <div class="wrap foot-inner">
-        <div style="display: flex; align-items: center; gap: 10px">
-          <img src="assets/icon.svg" alt="" width="24" height="24" style="border-radius: 6px" />
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="assets/icon.svg" alt="" width="24" height="24" style="border-radius:6px" />
           <span>&copy; 2026 <strong>Rishabh Vaibhav</strong> &middot; MIT License</span>
         </div>
         <div class="foot-links">
-          <a href="https://github.com/Rishabhvaibhav/RVNX" target="_blank" rel="noopener">Repository</a>
+          <a href="https://github.com/Rishabhvaibhav/RVNX" target="_blank" rel="noopener">GitHub Repo</a>
           <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/README.md" target="_blank" rel="noopener">README</a>
           <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
-          <a href="https://github.com/Rishabhvaibhav/RVNX/blob/main/design/SCREENS.md" target="_blank" rel="noopener">All 114 Screens</a>
         </div>
       </div>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="data.js"></script>
     <script>
+      const DATA = window.RVNX_DATA || { stats: {}, screens: [], appFiles: [], tokens: [] };
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const $ = (s) => document.querySelector(s);
       const $$ = (s) => [...document.querySelectorAll(s)];
@@ -1526,406 +1425,331 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toast.t);
-        toast.t = setTimeout(() => el.classList.remove("show"), 1900);
+        toast.t = setTimeout(() => el.classList.remove("show"), 1800);
       }
 
-      // Theme toggle (Obsidian vs Sunset #F89880)
-      $("#theme-toggle").addEventListener("click", () => {
-        const warm = document.documentElement.classList.toggle("warm");
-        $("#theme-toggle").textContent = warm ? "Obsidian" : "Sunset";
-      });
+      // Stats
+      if (DATA.stats.screens) $("#st-screens").textContent = DATA.stats.screens;
+      if (DATA.stats.files) $("#st-files").textContent = DATA.stats.files;
+      if (DATA.tokens.length) $("#st-tokens").textContent = DATA.tokens.length;
+      if (DATA.stats.nodes) $("#st-nodes").textContent = DATA.stats.nodes.toLocaleString();
 
-      // Scroll reveals
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add("in");
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { threshold: 0.12 },
-      );
-      $$(".reveal").forEach((el) => io.observe(el));
+      // Theme switch
+      $("#theme-btn").addEventListener("click", () => {
+        const warm = document.documentElement.classList.toggle("warm");
+        $("#theme-btn").textContent = warm ? "Obsidian" : "Sunset";
+      });
 
       // Neural background canvas
       const bg = $("#neural-bg");
       const bgx = bg.getContext("2d");
-      const nodes = Array.from({ length: 42 }, (_, i) => ({
-        x: Math.sin(i * 12.9898) * 43758.5453 % 1,
-        y: Math.sin(i * 78.233 + 1.2) * 24634.6345 % 1,
-        r: 1.2 + (i % 4) * 0.55,
-        vx: ((i % 7) - 3) * 0.008,
-        vy: ((i % 5) - 2) * 0.006,
+      const nodes = Array.from({ length: 38 }, (_, i) => ({
+        x: Math.abs((Math.sin(i * 12.9898) * 43758.5453) % 1),
+        y: Math.abs((Math.sin(i * 78.233 + 1.2) * 24634.6345) % 1),
+        r: 1.1 + (i % 4) * 0.5,
+        vx: ((i % 7) - 3) * 0.007,
+        vy: ((i % 5) - 2) * 0.005,
         cyan: i % 2 === 0,
-      })).map((n) => ({
-        ...n,
-        x: Math.abs(n.x),
-        y: Math.abs(n.y),
       }));
-
       function drawBg(t) {
         const dpr = Math.min(2, devicePixelRatio || 1);
         const w = bg.clientWidth || innerWidth;
-        const h = bg.clientHeight || 720;
+        const h = bg.clientHeight || 640;
         if (bg.width !== Math.round(w * dpr) || bg.height !== Math.round(h * dpr)) {
           bg.width = Math.round(w * dpr);
           bg.height = Math.round(h * dpr);
         }
         bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
         bgx.clearRect(0, 0, w, h);
-
         const warm = document.documentElement.classList.contains("warm");
-        // Perspective neural grid
-        bgx.strokeStyle = warm ? "rgba(248,152,128,0.12)" : "rgba(139,92,246,0.12)";
+        bgx.strokeStyle = warm ? "rgba(248,152,128,0.11)" : "rgba(139,92,246,0.11)";
         bgx.lineWidth = 1;
-        for (let i = 0; i <= 14; i++) {
-          const x = (i / 14) * w;
+        for (let i = 0; i <= 12; i++) {
+          const x = (i / 12) * w;
           bgx.beginPath();
-          bgx.moveTo(w * 0.5 + (x - w * 0.5) * 0.35, h * 0.32);
+          bgx.moveTo(w * 0.5 + (x - w * 0.5) * 0.35, h * 0.28);
           bgx.lineTo(x * 1.35 - w * 0.175, h);
           bgx.stroke();
         }
-        for (let r = 0; r < 8; r++) {
-          const y = h * 0.36 + Math.pow(r / 7, 1.7) * (h * 0.64);
+        for (let r = 0; r < 7; r++) {
+          const y = h * 0.32 + Math.pow(r / 6, 1.7) * (h * 0.68);
           bgx.beginPath();
           bgx.moveTo(0, y);
           bgx.lineTo(w, y);
           bgx.stroke();
         }
-
-        // Constellation nodes & connections
         const pts = nodes.map((n, i) => ({
           x: ((n.x + (t / 1000) * n.vx + 10) % 1) * w,
           y: ((n.y + Math.sin(t / 2200 + i) * 0.02 + 10) % 1) * h * 0.85,
           r: n.r,
           cyan: n.cyan,
         }));
-        bgx.lineWidth = 0.85;
+        bgx.lineWidth = 0.8;
         for (let i = 0; i < pts.length; i++) {
           for (let j = i + 1; j < pts.length; j++) {
-            const dx = pts[i].x - pts[j].x;
-            const dy = pts[i].y - pts[j].y;
-            const d2 = dx * dx + dy * dy;
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d2 = dx * dx + dy * dy;
             if (d2 < 14000) {
-              const a = (1 - d2 / 14000) * 0.22;
+              const a = (1 - d2 / 14000) * 0.2;
               bgx.strokeStyle = pts[i].cyan
                 ? warm ? `rgba(255,186,166,${a})` : `rgba(34,211,238,${a})`
                 : `rgba(167,139,250,${a})`;
-              bgx.beginPath();
-              bgx.moveTo(pts[i].x, pts[i].y);
-              bgx.lineTo(pts[j].x, pts[j].y);
-              bgx.stroke();
+              bgx.beginPath(); bgx.moveTo(pts[i].x, pts[i].y); bgx.lineTo(pts[j].x, pts[j].y); bgx.stroke();
             }
           }
         }
         pts.forEach((p, i) => {
           const pulse = 0.65 + 0.35 * Math.sin(t / 950 + i);
           bgx.fillStyle = p.cyan
-            ? warm ? `rgba(255,214,200,${0.7 * pulse})` : `rgba(103,232,249,${0.7 * pulse})`
+            ? warm ? `rgba(255,214,200,${0.68 * pulse})` : `rgba(103,232,249,${0.68 * pulse})`
             : `rgba(196,181,253,${0.6 * pulse})`;
-          bgx.beginPath();
-          bgx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          bgx.fill();
+          bgx.beginPath(); bgx.arc(p.x, p.y, p.r, 0, Math.PI * 2); bgx.fill();
         });
       }
 
-      // Dual-harmonic voice wave renderer
+      // Dual-harmonic waveform
       function drawWave(canvas, level, t) {
         const dpr = Math.min(2, devicePixelRatio || 1);
-        const w = canvas.clientWidth;
-        const h = canvas.clientHeight;
+        const w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) return;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-          canvas.width = Math.round(w * dpr);
-          canvas.height = Math.round(h * dpr);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
         }
         const c = canvas.getContext("2d");
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         c.clearRect(0, 0, w, h);
         const base = h - 2;
-        [
-          ["rgba(34,211,238,0.42)", 1.7, 1.12],
-          ["rgba(245,243,255,0.95)", 1.0, 0.85],
-        ].forEach(([col, phase, stretch]) => {
-          c.beginPath();
-          c.moveTo(0, base);
+        [["rgba(34,211,238,0.42)", 1.7, 1.12], ["rgba(245,243,255,0.95)", 1, 0.85]].forEach(([col, ph, st]) => {
+          c.beginPath(); c.moveTo(0, base);
           for (let x = 0; x <= w; x += 2) {
             const e = Math.sin((Math.PI * x) / w);
-            const p =
-              0.5 +
-              0.5 *
-                Math.sin(x * 0.08 + t / (220 * phase)) *
-                Math.cos(x * 0.04 - t / (340 * phase));
-            c.lineTo(x, base - e * (3 + p * (5 + level * (h * 0.72))) * stretch);
+            const p = 0.5 + 0.5 * Math.sin(x * 0.08 + t / (220 * ph)) * Math.cos(x * 0.04 - t / (340 * ph));
+            c.lineTo(x, base - e * (3 + p * (5 + level * (h * 0.72))) * st);
           }
-          c.lineTo(w, base);
-          c.closePath();
-          c.fillStyle = col;
-          c.fill();
+          c.lineTo(w, base); c.closePath(); c.fillStyle = col; c.fill();
         });
       }
 
-      const heroWave = $("#hero-wave");
-      const labWave = $("#lab-wave");
-      const amp = $("#amp");
-      amp.addEventListener("input", () => {
-        $("#amp-val").textContent = amp.value + "%";
-      });
-
+      const heroWave = $("#hero-wave"), labWave = $("#lab-wave"), amp = $("#amp");
+      amp.addEventListener("input", () => { $("#amp-val").textContent = amp.value + "%"; });
       function tick(t) {
-        drawBg(reduced ? 4000 : t);
-        if (!heroWave.hidden) drawWave(heroWave, 0.65, reduced ? 0 : t);
+        drawBg(reduced ? 3000 : t);
+        if (!heroWave.hidden) drawWave(heroWave, 0.68, reduced ? 0 : t);
         drawWave(labWave, Number(amp.value) / 100, reduced ? 0 : t);
         if (!reduced) requestAnimationFrame(tick);
       }
       tick(0);
 
-      // Draggable RVNX Bar inside Hero Stage
-      const stage = $("#stage");
-      const bar = $("#drag-bar");
-      let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
-
+      // Draggable Bar
+      const stage = $("#stage"), bar = $("#drag-bar");
+      let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
       bar.addEventListener("pointerdown", (e) => {
         dragging = true;
         bar.setPointerCapture(e.pointerId);
-        const br = bar.getBoundingClientRect();
-        const sr = stage.getBoundingClientRect();
-        origL = br.left - sr.left;
-        origT = br.top - sr.top;
-        bar.style.transform = "none";
-        bar.style.left = origL + "px";
-        bar.style.top = origT + "px";
-        startX = e.clientX;
-        startY = e.clientY;
+        const br = bar.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        ol = br.left - sr.left; ot = br.top - sr.top;
+        bar.style.transform = "none"; bar.style.left = ol + "px"; bar.style.top = ot + "px";
+        sx = e.clientX; sy = e.clientY;
       });
       bar.addEventListener("pointermove", (e) => {
         if (!dragging) return;
-        const maxX = stage.clientWidth - bar.offsetWidth - 8;
-        const maxY = stage.clientHeight - bar.offsetHeight - 48;
-        const nx = Math.max(8, Math.min(maxX, origL + (e.clientX - startX)));
-        const ny = Math.max(8, Math.min(maxY, origT + (e.clientY - startY)));
-        bar.style.left = nx + "px";
-        bar.style.top = ny + "px";
+        bar.style.left = Math.max(8, Math.min(stage.clientWidth - bar.offsetWidth - 8, ol + e.clientX - sx)) + "px";
+        bar.style.top = Math.max(54, Math.min(stage.clientHeight - bar.offsetHeight - 48, ot + e.clientY - sy)) + "px";
       });
       bar.addEventListener("pointerup", () => { dragging = false; });
       bar.addEventListener("pointercancel", () => { dragging = false; });
 
-      // Hero bar mode switcher
-      const modes = {
-        idle: { text: "Ask RVNX…", wave: false, spin: false, reply: false, stop: false },
-        listen: { text: "<strong>Listening</strong>", wave: true, spin: false, reply: false, stop: true },
-        work: { text: "<strong>Organizing screenshots…</strong>", wave: false, spin: true, reply: false, stop: true },
-        reply: { text: "<strong>Done</strong>", wave: false, spin: false, reply: true, stop: false },
+      const barModes = {
+        idle: { msg: "Ask RVNX…", wave: false, spin: false, stop: false, sheet: "" },
+        listen: { msg: "<strong>Listening</strong>", wave: true, spin: false, stop: true, sheet: "" },
+        work: { msg: "<strong>Organizing Downloads…</strong>", wave: false, spin: true, stop: true, sheet: "" },
+        reply: { msg: "<strong>Done</strong>", wave: false, spin: false, stop: false, sheet: "Moved <strong>14 screenshots</strong> into <code>Pictures/RVNX</code> and opened the folder." },
+        ask: { msg: "<strong>Review action</strong>", wave: false, spin: false, stop: false, sheet: 'Delete <strong>3 duplicate installers</strong> (412 MB)?<div class="bar-actions"><span>Cancel</span><span class="pri">Confirm</span></div>' },
       };
-      $$(".stage-mode-pills button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          $$(".stage-mode-pills button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const m = modes[btn.dataset.mode];
-          $("#bar-text").innerHTML = m.text;
+      $$("#bar .pills button").forEach((b) => {
+        b.addEventListener("click", () => {
+          $$("#bar .pills button").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          const m = barModes[b.dataset.mode];
+          $("#bar-msg").innerHTML = m.msg;
           heroWave.hidden = !m.wave;
           $("#bar-spin").hidden = !m.spin;
-          $("#bar-reply").hidden = !m.reply;
-          const b = $("#bar-btn");
-          b.classList.toggle("stop", m.stop);
-          b.innerHTML = m.stop
+          const sh = $("#bar-sheet");
+          sh.hidden = !m.sheet;
+          sh.innerHTML = m.sheet;
+          const c = $("#bar-circle");
+          c.classList.toggle("stop", m.stop);
+          c.innerHTML = m.stop
             ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>'
             : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
         });
       });
 
-      // Interactive Settings Explorer
-      const settingsData = {
-        overview: {
-          img: "screens/settings.jpg",
-          cap: "RVNX Settings — Overview panel",
-          file: "settings.jpg",
-          rows: [
-            { title: "AI connection", sub: "Local / Ollama / Free API", right: '<span class="badge-mini">Connected</span>' },
-            { title: "Voice control", sub: "Local Whisper transcription", toggle: true },
-            { title: "Ask before risky actions", sub: "Confirm deletes & payments", toggle: true },
-            { title: "Drag bar anywhere", sub: "Move bar & Settings freely", toggle: true },
-          ],
-        },
-        ai: {
-          img: "screens/settings-ai.jpg",
-          cap: "RVNX Settings — AI provider & model",
-          file: "settings-ai.jpg",
-          rows: [
-            { title: "Provider", sub: "Switch anytime without losing data", seg: ["Local", "API Key", "Server"] },
-            { title: "Keep data on device", sub: "Zero cloud upload in local mode", toggle: true },
-            { title: "Streaming answers", sub: "Show tokens as they arrive", toggle: true },
-          ],
-        },
-        voice: {
-          img: "screens/settings-voice.jpg",
-          cap: "RVNX Settings — Voice & wake word",
-          file: "settings-voice.jpg",
-          rows: [
-            { title: "Wake phrase", sub: "Say “Hey RVNX” hands-free", toggle: true },
-            { title: "Speech engine", sub: "Runs privately on your PC", seg: ["Local", "Live"] },
-            { title: "Auto-listen on open", sub: "Start listening when summoned", toggle: true },
-          ],
-        },
-        safety: {
-          img: "screens/settings-ask.jpg",
-          cap: "RVNX Settings — Safety & approvals",
-          file: "settings-ask.jpg",
-          rows: [
-            { title: "Review before clicking send", sub: "Mandatory approval check", toggle: true },
-            { title: "Review before deleting", sub: "Blocks accidental file loss", toggle: true },
-            { title: "One-window focus lock", sub: "Restrict actions to active app", toggle: false },
-          ],
-        },
-        shortcut: {
-          img: "screens/settings-shortcut.jpg",
-          cap: "RVNX Settings — Global shortcut",
-          file: "settings-shortcut.jpg",
-          rows: [
-            { title: "Open RVNX bar", sub: "Works from any desktop window", right: '<span class="kbd">Ctrl + Space</span>' },
-            { title: "Emergency stop", sub: "Halts input immediately", right: '<span class="kbd">Esc</span>' },
-            { title: "Open at login", sub: "Ready in tray after restart", toggle: true },
-          ],
-        },
+      // Settings Explorer
+      const sMap = {
+        overview: { img: "settings.jpg", cap: "Settings — Overview", rows: [
+          { t: "AI connection", s: "Local / Ollama / Free API", r: '<span class="chip">Connected</span>' },
+          { t: "Voice control", s: "Local speech recognition", on: true },
+          { t: "Ask before risky actions", s: "Confirm deletes & sends", on: true },
+          { t: "Drag bar & Settings anywhere", s: "Free positioning across display", on: true },
+        ]},
+        ai: { img: "settings-ai.jpg", cap: "Settings — AI Model", rows: [
+          { t: "Provider", s: "Switch anytime", seg: ["Local", "API Key", "Server"] },
+          { t: "Keep data on device", s: "Zero cloud upload", on: true },
+          { t: "Stream replies", s: "Render output live", on: true },
+        ]},
+        voice: { img: "settings-voice.jpg", cap: "Settings — Voice", rows: [
+          { t: "Wake phrase", s: "Say “Hey RVNX”", on: true },
+          { t: "Speech mode", s: "On-device or live", seg: ["Local", "Live"] },
+          { t: "Auto-listen on open", s: "Listen on shortcut", on: true },
+        ]},
+        safety: { img: "settings-ask.jpg", cap: "Settings — Safety & Approvals", rows: [
+          { t: "Confirm before send", s: "Review outgoing messages", on: true },
+          { t: "Confirm before delete", s: "Prevent accidental loss", on: true },
+          { t: "One-window focus lock", s: "Restrict to active app", on: false },
+        ]},
+        shortcut: { img: "settings-shortcut.jpg", cap: "Settings — Global Shortcut", rows: [
+          { t: "Summon RVNX", s: "Works in any app", r: '<span class="kbd">Ctrl + Space</span>' },
+          { t: "Emergency stop", s: "Halt actions immediately", r: '<span class="kbd">Esc</span>' },
+          { t: "Open at login", s: "Launch quietly in tray", on: true },
+        ]},
+        access: { img: "settings-access.jpg", cap: "Settings — System Access", rows: [
+          { t: "Microphone", s: "For voice commands", r: '<span class="chip">Allowed</span>' },
+          { t: "Screen capture", s: "To read active windows", r: '<span class="chip">Allowed</span>' },
+          { t: "Click & type control", s: "Only when you ask", on: true },
+        ]},
       };
-
       function renderSettings(key) {
-        const d = settingsData[key];
-        $("#settings-img").src = d.img;
-        $("#settings-cap").textContent = d.cap;
-        $("#settings-file").textContent = d.file;
-        const body = $("#settings-body");
-        body.innerHTML = d.rows
-          .map(
-            (r) => `
+        const d = sMap[key];
+        $("#s-img").src = "screens/" + d.img;
+        $("#s-cap").textContent = d.cap;
+        $("#s-file").textContent = d.img;
+        const body = $("#s-body");
+        body.innerHTML = d.rows.map((r) => `
           <div class="s-row">
-            <div><strong>${r.title}</strong><small>${r.sub}</small></div>
-            ${
-              r.toggle !== undefined
-                ? `<button class="switch ${r.toggle ? "on" : ""}" role="switch" aria-checked="${r.toggle}" aria-label="${r.title}"></button>`
-                : r.seg
-                  ? `<div class="seg">${r.seg.map((s, i) => `<button class="${i === 0 ? "active" : ""}">${s}</button>`).join("")}</div>`
-                  : r.right || ""
-            }
-          </div>`,
-          )
-          .join("");
-        body.querySelectorAll(".switch").forEach((sw) => {
-          sw.addEventListener("click", () => {
-            const on = sw.classList.toggle("on");
-            sw.setAttribute("aria-checked", String(on));
-          });
-        });
-        body.querySelectorAll(".seg").forEach((seg) => {
-          seg.querySelectorAll("button").forEach((b) => {
-            b.addEventListener("click", () => {
-              seg.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
-              b.classList.add("active");
-            });
-          });
-        });
+            <div><strong>${r.t}</strong><small>${r.s}</small></div>
+            ${r.on !== undefined ? `<button class="sw ${r.on ? "on" : ""}" role="switch" aria-checked="${r.on}" aria-label="${r.t}"></button>`
+              : r.seg ? `<div class="seg">${r.seg.map((x, i) => `<button class="${i === 0 ? "active" : ""}">${x}</button>`).join("")}</div>`
+              : r.r || ""}
+          </div>`).join("");
+        body.querySelectorAll(".sw").forEach((sw) => sw.addEventListener("click", () => {
+          const on = sw.classList.toggle("on");
+          sw.setAttribute("aria-checked", String(on));
+        }));
+        body.querySelectorAll(".seg").forEach((seg) => seg.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+          seg.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+        })));
       }
       renderSettings("overview");
-      $$(".settings-tabs button").forEach((b) => {
-        b.addEventListener("click", () => {
-          $$(".settings-tabs button").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          renderSettings(b.dataset.tab);
-        });
-      });
+      $$("#s-tabs button").forEach((b) => b.addEventListener("click", () => {
+        $$("#s-tabs button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        renderSettings(b.dataset.tab);
+      }));
 
-      // Design Tokens Grid (click to copy)
-      const tokens = [
-        ["Surface Top", "#191632f7"],
-        ["Surface Bottom", "#0c0b1cfa"],
-        ["Surface Solid", "#141229"],
-        ["Accent Violet", "#7c3aed"],
-        ["Brand Sky", "#8b5cf6"],
-        ["Electric Cyan", "#22d3ee"],
-        ["Neural Indigo", "#4f46e5"],
-        ["Sunset Backdrop", "#f89880"],
-        ["Status OK", "#34d399"],
-        ["Status Warn", "#fbbf24"],
-        ["Status Stop", "#fb7185"],
-        ["Daylight Ice", "#f0eeff"],
-      ];
-      $("#token-grid").innerHTML = tokens
-        .map(
-          ([name, hex]) => `
-        <button class="swatch glass" data-hex="${hex}" title="Copy ${hex}">
-          <span class="swatch-chip" style="background:${hex}"></span>
-          <div><b>${name}</b><span>${hex}</span></div>
-        </button>`,
-        )
-        .join("");
-      $$(".swatch").forEach((el) => {
-        el.addEventListener("click", () => {
-          navigator.clipboard?.writeText(el.dataset.hex).catch(() => {});
-          toast(`Copied ${el.dataset.hex}`);
-        });
-      });
-
-      // Curated Screen Gallery
-      const shots = [
-        ["welcome", "setup", "Welcome & Neural Stage"],
-        ["ai", "setup", "Choose Your AI"],
-        ["local", "setup", "Private Local AI"],
-        ["key", "setup", "Connect API Key"],
-        ["ready", "setup", "Ready to Launch"],
-        ["bar", "bar", "Floating Command Bar"],
-        ["bar-listening", "bar", "Listening Pulse"],
-        ["bar-working", "bar", "Executing Request"],
-        ["bar-reply", "bar", "Streaming Reply"],
-        ["settings", "settings", "Settings Overview"],
-        ["settings-ai", "settings", "AI Model Settings"],
-        ["settings-voice", "settings", "Voice & Wake Word"],
-        ["settings-shortcut", "settings", "Global Shortcut"],
-        ["settings-ask", "settings", "Approval Rules"],
-        ["settings-access", "settings", "System Access"],
-        ["ask-send", "safety", "Confirm Send Action"],
-        ["ask-delete", "safety", "Confirm Delete Action"],
-        ["menu-taskbar", "safety", "Taskbar & Tray Menu"],
-      ];
-
-      const grid = $("#gallery-grid");
-      function renderGallery(filter) {
-        const list = filter === "all" ? shots : shots.filter((s) => s[1] === filter);
-        grid.innerHTML = list
-          .map(
-            ([id, cat, title]) => `
-          <button class="shot glass" data-id="${id}" data-title="${title}">
-            <img src="screens/${id}.jpg" alt="${title}" loading="lazy" />
-            <div class="shot-cap"><b>${title}</b><span>${cat}</span></div>
-          </button>`,
-          )
-          .join("");
-        grid.querySelectorAll(".shot").forEach((el) => {
-          el.addEventListener("click", () => {
-            $("#lb-img").src = `screens/${el.dataset.id}.jpg`;
-            $("#lb-title").textContent = el.dataset.title;
-            $("#lb-file").textContent = `design/screens/${el.dataset.id}.jpg`;
-            $("#lightbox").classList.add("open");
-          });
-        });
+      // App Folder Explorer (all 135 files)
+      const folders = ["all", ...new Set(DATA.appFiles.map((f) => f.folder))];
+      let activeFolder = "all";
+      $("#folder-pills").innerHTML = folders.map((f) => `<button class="f-pill ${f === "all" ? "active" : ""}" data-f="${f}">${f === "all" ? "All" : f}</button>`).join("");
+      function fmtSize(bytes) {
+        return bytes >= 1024 ? (bytes / 1024).toFixed(1) + " KB" : bytes + " B";
       }
-      renderGallery("all");
-      $$(".filter-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          $$(".filter-btn").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          renderGallery(b.dataset.filter);
+      function renderFiles() {
+        const q = $("#file-search").value.trim().toLowerCase();
+        const list = DATA.appFiles.filter((f) => (activeFolder === "all" || f.folder === activeFolder) && (!q || f.path.toLowerCase().includes(q)));
+        $("#file-count").textContent = `${list.length} file${list.length === 1 ? "" : "s"}`;
+        $("#file-grid").innerHTML = list.map((f) => `
+          <a class="file-item" href="https://github.com/Rishabhvaibhav/RVNX/blob/main/${f.path}" target="_blank" rel="noopener">
+            <span class="ext ${f.ext}">${f.ext.slice(0, 4)}</span>
+            <div class="file-meta"><b>${f.name}</b><span>${f.folder} &middot; ${fmtSize(f.size)}</span></div>
+          </a>`).join("");
+      }
+      renderFiles();
+      $("#file-search").addEventListener("input", renderFiles);
+      $$("#folder-pills .f-pill").forEach((b) => b.addEventListener("click", () => {
+        $$("#folder-pills .f-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeFolder = b.dataset.f;
+        renderFiles();
+      }));
+
+      // Asset well theme switch
+      $$("#well-theme button").forEach((b) => b.addEventListener("click", () => {
+        $$("#well-theme button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        $$(".asset-well").forEach((w) => {
+          w.classList.remove("light", "peach");
+          if (b.dataset.well !== "dark") w.classList.add(b.dataset.well);
         });
-      });
+      }));
+
+      // All 27 Design Color Tokens
+      $("#token-grid").innerHTML = DATA.tokens.map((t) => `
+        <button class="swatch glass" data-val="${t.value}" title="${t.desc}">
+          <span class="chip-col" style="background:${t.value}"></span>
+          <div><b>${t.name}</b><span>${t.value}</span></div>
+        </button>`).join("");
+      $$(".swatch").forEach((el) => el.addEventListener("click", () => {
+        navigator.clipboard?.writeText(el.dataset.val).catch(() => {});
+        toast(`Copied ${el.dataset.val}`);
+      }));
+
+      // All 114 Screens Gallery + Lightbox
+      const groups = ["All", ...new Set(DATA.screens.map((s) => s.group))];
+      let activeGroup = "All", showAll = false, visibleList = [], lbIndex = 0;
+      $("#screen-groups").innerHTML = groups.map((g) => `<button class="f-pill ${g === "All" ? "active" : ""}" data-g="${g}">${g}</button>`).join("");
+
+      function renderScreens() {
+        const q = $("#screen-search").value.trim().toLowerCase();
+        visibleList = DATA.screens.filter((s) =>
+          (activeGroup === "All" || s.group === activeGroup) &&
+          (!q || s.title.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.why.toLowerCase().includes(q))
+        );
+        const cap = showAll || q || activeGroup !== "All" ? visibleList.length : Math.min(24, visibleList.length);
+        $("#screen-count").textContent = `${visibleList.length} screen${visibleList.length === 1 ? "" : "s"}`;
+        $("#screen-grid").innerHTML = visibleList.slice(0, cap).map((s, idx) => `
+          <button class="shot glass" data-i="${idx}">
+            <img src="screens/${s.id}.jpg" alt="${s.title}" loading="lazy" />
+            <div class="shot-cap"><b>${s.title}</b><span>${s.group}</span></div>
+          </button>`).join("");
+        $("#show-all-btn").style.display = cap < visibleList.length ? "inline-flex" : "none";
+        $$("#screen-grid .shot").forEach((el) => el.addEventListener("click", () => openLB(Number(el.dataset.i))));
+      }
+      function openLB(i) {
+        if (!visibleList.length) return;
+        lbIndex = (i + visibleList.length) % visibleList.length;
+        const s = visibleList[lbIndex];
+        $("#lb-img").src = `screens/${s.id}.jpg`;
+        $("#lb-title").textContent = s.title;
+        $("#lb-why").textContent = s.why;
+        $("#lb-meta").textContent = `${s.group} · ${s.os} · design/screens/${s.id}.jpg (${lbIndex + 1}/${visibleList.length})`;
+        $("#lightbox").classList.add("open");
+      }
+      window.openById = (id) => {
+        visibleList = DATA.screens;
+        const i = DATA.screens.findIndex((s) => s.id === id);
+        if (i >= 0) openLB(i);
+      };
+      renderScreens();
+      $("#screen-search").addEventListener("input", renderScreens);
+      $("#show-all-btn").addEventListener("click", () => { showAll = true; renderScreens(); });
+      $$("#screen-groups .f-pill").forEach((b) => b.addEventListener("click", () => {
+        $$("#screen-groups .f-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeGroup = b.dataset.g;
+        renderScreens();
+      }));
 
       const closeLB = () => $("#lightbox").classList.remove("open");
       $("#lb-close").addEventListener("click", closeLB);
-      $("#lightbox").addEventListener("click", (e) => {
-        if (e.target.id === "lightbox") closeLB();
-      });
+      $("#lb-prev").addEventListener("click", () => openLB(lbIndex - 1));
+      $("#lb-next").addEventListener("click", () => openLB(lbIndex + 1));
+      $("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLB(); });
       document.addEventListener("keydown", (e) => {
+        if (!$("#lightbox").classList.contains("open")) return;
         if (e.key === "Escape") closeLB();
+        if (e.key === "ArrowLeft") openLB(lbIndex - 1);
+        if (e.key === "ArrowRight") openLB(lbIndex + 1);
       });
     </script>
   </body>
