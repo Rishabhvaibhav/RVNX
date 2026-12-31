@@ -2292,9 +2292,9 @@
     "semantic_hash": ""
   },
   "docs/index.html": {
-    "mtime": 1798616465.3231862,
-    "seen": 1798633340.29377,
-    "ast_hash": "cd306b0fdae85723e102092a377a1648",
+    "mtime": 1798712439.7928345,
+    "seen": 1798713148.077481,
+    "ast_hash": "f4a8ae682b374fd5070f5e3e7f7674c3",
     "semantic_hash": ""
   },
   "docs/inside-rvnx/README.md": {
@@ -3767,40 +3767,10 @@
     "ast_hash": "308d9c3993e1d83af67f259007942232",
     "semantic_hash": ""
   },
-  "docs/demo/local.mp4": {
-    "mtime": 1798603501.0,
-    "seen": 1798633340.29394,
-    "ast_hash": "70d72628f3259b9cba0aee9e9953a2aa",
-    "semantic_hash": ""
-  },
-  "docs/demo/replay.mp4": {
-    "mtime": 1798603501.0,
-    "seen": 1798633340.293941,
-    "ast_hash": "a4dac3136c496c22c25ee69748ee3be7",
-    "semantic_hash": ""
-  },
-  "docs/demo/rvnx.mp4": {
-    "mtime": 1798603501.0,
-    "seen": 1798633340.293941,
-    "ast_hash": "1c67c27e9704d98817b486239b2863ca",
-    "semantic_hash": ""
-  },
-  "docs/demo/shopping.mp4": {
-    "mtime": 1798603501.0,
-    "seen": 1798633340.293942,
-    "ast_hash": "ddc9f8e92d0b3ec54050e3205deddae4",
-    "semantic_hash": ""
-  },
-  "docs/demo/stargazing.mp4": {
-    "mtime": 1798603501.0,
-    "seen": 1798633340.293942,
-    "ast_hash": "6bc8a7077a28c4a99616a41cf8b33df4",
-    "semantic_hash": ""
-  },
   "docs/data.js": {
-    "mtime": 1798616344.7322202,
-    "seen": 1798633340.29366,
-    "ast_hash": "e189e48a5b25559a0885d2dee718efdd",
+    "mtime": 1798712422.269593,
+    "seen": 1798713148.077366,
+    "ast_hash": "5eb96a39c7d120003eeaea388820b36d",
     "semantic_hash": ""
   },
   "requirements.txt": {
@@ -4512,9 +4482,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.html": {
-    "mtime": 1798622631.3605092,
-    "seen": 1798633340.293767,
-    "ast_hash": "bedcc0fbfc98b83092bd7fed1d7605c1",
+    "mtime": 1798712439.8138776,
+    "seen": 1798713148.077476,
+    "ast_hash": "5c024683fc28bea4932616008277da58",
     "semantic_hash": ""
   },
   "app/free-providers.js": {
