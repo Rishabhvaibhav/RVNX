@@ -781,10 +781,10 @@
             </p>
           </div>
           <div class="hero-stats">
-            <div class="hstat glass"><b>6,203</b><span>Graph Nodes</span></div>
-            <div class="hstat glass"><b>13,228</b><span>Total Edges</span></div>
-            <div class="hstat glass"><b>320</b><span>Communities</span></div>
-            <div class="hstat glass"><b>135</b><span>App Modules</span></div>
+            <div class="hstat glass"><b>6,286</b><span>Graph Nodes</span></div>
+            <div class="hstat glass"><b>13,380</b><span>Total Edges</span></div>
+            <div class="hstat glass"><b>327</b><span>Communities</span></div>
+            <div class="hstat glass"><b>136</b><span>App Modules</span></div>
           </div>
         </div>
       </section>
@@ -882,8 +882,8 @@
                         <span class="node-badge">345 deg</span>
                       </div>
                       <b>AI &amp; Voice Engines</b>
-                      <small>local-services · gemini · whisper</small>
-                      <p>On-device LLM, Whisper STT, OpenAI, Gemini, DeepSeek &amp; Ollama.</p>
+                      <small>free-providers · gemini · whisper</small>
+                      <p>Free-first routing (Agnes, NVIDIA, Chutes, AtlasCloud, HF) + auto fallback &amp; Whisper STT.</p>
                     </button>
 
                     <button class="arch-node" data-id="cli">
@@ -1132,11 +1132,11 @@
           files: ["app/languages.js", "app/i18n.js", "app/phrases.json"],
         },
         ai: {
-          layer: "Intelligence", badge: "Local / Cloud",
+          layer: "Intelligence", badge: "Free-First",
           title: "AI & Voice Engines",
-          desc: "Handles on-device llama/whisper servers, live voice streams, OpenAI, Google Gemini, DeepSeek, OpenRouter, Codex, and custom OpenAI-compatible servers.",
-          nodes: "256", edges: "1,290",
-          files: ["app/local-services.js", "app/gemini.js", "app/codex.js", "app/whisper.js", "app/on-device.js"],
+          desc: "Free-first multi-provider layer (Agnes AI, NVIDIA NIM, Chutes AI, AtlasCloud, HuggingFace) with automatic failover on 401/402/429/503, >7/10 benchmark ranking, plus Gemini, OpenRouter, OpenAI, DeepSeek, Ollama & Whisper STT.",
+          nodes: "290+", edges: "1,400+",
+          files: ["app/free-providers.js", "app/local-services.js", "app/gemini.js", "app/codex.js", "app/whisper.js"],
         },
         cli: {
           layer: "Execution Planner", badge: "Automation",

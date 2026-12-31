@@ -1119,6 +1119,7 @@
           <a href="#app-folder">App Folder</a>
           <a href="#assets">Assets</a>
           <a href="#screens">114 Screens</a>
+          <a href="architecture.html">Architecture</a>
         </div>
         <div class="nav-right">
           <button class="btn btn-ghost" id="theme-btn">Sunset</button>
@@ -1146,9 +1147,9 @@
             </div>
             <div class="stat-strip">
               <div class="stat"><b id="st-screens">114</b><span>UI Screens</span></div>
-              <div class="stat"><b id="st-files">135</b><span>App Modules</span></div>
+              <div class="stat"><b id="st-files">136</b><span>App Modules</span></div>
               <div class="stat"><b id="st-tokens">27</b><span>Color Tokens</span></div>
-              <div class="stat"><b id="st-nodes">6,213</b><span>Graph Nodes</span></div>
+              <div class="stat"><b id="st-nodes">6,286</b><span>Graph Nodes</span></div>
             </div>
           </div>
 
@@ -1592,10 +1593,11 @@
           { t: "Ask before risky actions", s: "Confirm deletes & sends", on: true },
           { t: "Drag bar & Settings anywhere", s: "Free positioning across display", on: true },
         ]},
-        ai: { img: "settings-ai.jpg", cap: "Settings — AI Model", rows: [
-          { t: "Provider", s: "Switch anytime", seg: ["Local", "API Key", "Server"] },
-          { t: "Keep data on device", s: "Zero cloud upload", on: true },
-          { t: "Stream replies", s: "Render output live", on: true },
+        ai: { img: "settings-ai.jpg", cap: "Settings — API Keys & Ranked Models", rows: [
+          { t: "API keys manager", s: "OpenRouter, Gemini, Agnes, NVIDIA, Chutes & more", r: '<span class="chip">v0.9.22</span>' },
+          { t: "Top-scored models (>7/10)", s: "Pinned first in every catalog", on: true },
+          { t: "Free-provider auto fallback", s: "Retries next key on 402/429/503", on: true },
+          { t: "Keep data on device", s: "Zero cloud upload in local mode", on: true },
         ]},
         voice: { img: "settings-voice.jpg", cap: "Settings — Voice", rows: [
           { t: "Wake phrase", s: "Say “Hey RVNX”", on: true },
