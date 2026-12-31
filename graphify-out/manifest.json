@@ -1,8 +1,8 @@
 {
   "app/ai.js": {
-    "mtime": 1798633299.3611255,
-    "seen": 1798633340.293577,
-    "ast_hash": "f7c6e965b3e76b1c423a092c959dad37",
+    "mtime": 1798712144.5825484,
+    "seen": 1798712161.723844,
+    "ast_hash": "1b394c84be8a332e114ef68c8b796445",
     "semantic_hash": ""
   },
   "app/audio.js": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "app/main.js": {
-    "mtime": 1798633327.9805312,
-    "seen": 1798633340.293617,
-    "ast_hash": "3afa9f75790cad5c7c8773a9be53bf98",
+    "mtime": 1798712144.6329978,
+    "seen": 1798712161.723881,
+    "ast_hash": "d7deb8dc16f7a75b56ca94256b258f8e",
     "semantic_hash": ""
   },
   "app/menu-preload.js": {
@@ -540,9 +540,9 @@
     "semantic_hash": ""
   },
   "app/settings.js": {
-    "mtime": 1798612620.1011312,
-    "seen": 1798633340.293629,
-    "ast_hash": "e51ac800398426066c4f36e0f6e3f537",
+    "mtime": 1798712144.6501322,
+    "seen": 1798712161.723892,
+    "ast_hash": "61902940796c84fdd3cd384eaf4b2acb",
     "semantic_hash": ""
   },
   "app/setup-preload.js": {
@@ -4518,9 +4518,9 @@
     "semantic_hash": ""
   },
   "app/free-providers.js": {
-    "mtime": 1798622631.35937,
-    "seen": 1798633340.2936041,
-    "ast_hash": "20e2c42be61f6cb7dc08c213750549f9",
+    "mtime": 1798712144.6040225,
+    "seen": 1798712161.723868,
+    "ast_hash": "859d1fd98739b8a6c1c62149f5cd3d5a",
     "semantic_hash": ""
   },
   "scripts/check-free-providers.js": {

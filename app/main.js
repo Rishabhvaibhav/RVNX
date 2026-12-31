@@ -95,6 +95,7 @@ const {
   chutesModels,
   atlasCloudModels,
   huggingFaceModels,
+  googleModels,
   loadDotEnv,
   nextFallback,
   shouldFallback,
@@ -1441,6 +1442,10 @@ handle("models", async () => {
       huggingFaceModels(
         readKey("huggingface", config, safeStorage, providerEnv),
       ),
+    google: async () =>
+      googleModels(readKey("google", config, safeStorage, providerEnv)),
+    gemini: async () =>
+      googleModels(readKey("gemini", config, safeStorage, providerEnv)),
     openrouter: async () => (routerList = await catalog()),
     trustedrouter: trustedRouterModels,
     vercel: gatewayModels,

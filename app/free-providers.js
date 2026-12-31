@@ -183,6 +183,34 @@ const atlasCloudModels = (key, request) =>
 const huggingFaceModels = (key, request) =>
   fetchFreeModels("huggingface", key, request);
 
+async function googleModels(key, request = fetch) {
+  if (!key) throw Error("Enter your Google API key.");
+  const response = await request(
+    "https://generativelanguage.googleapis.com/v1beta/openai/models",
+    {
+      headers: { Authorization: "Bearer " + key },
+      signal: AbortSignal.timeout(10000),
+      redirect: "error",
+    },
+  );
+  if (!response.ok) throw Error("Google model list unavailable.");
+  const payload = await response.json();
+  const data = Array.isArray(payload?.data) ? payload.data : [];
+  const ids = [
+    ...new Set(
+      data
+        .map((m) => String(m?.id || "").replace(/^models\//, ""))
+        .filter(
+          (id) =>
+            /^gemini/i.test(id) &&
+            !/embed|tts|image|veo|imagen|aqa|audio/i.test(id),
+        ),
+    ),
+  ];
+  ids.sort((a, b) => a.localeCompare(b));
+  return ids.map((id) => ({ id }));
+}
+
 // Return all configured providers ordered free-first, then paid fallback.
 function configuredPriority(config = {}, env = process.env) {
   const envMap = {
@@ -237,6 +265,7 @@ module.exports = {
   chutesModels,
   atlasCloudModels,
   huggingFaceModels,
+  googleModels,
   fetchFreeModels,
   parseEnvValue,
   parseDotEnv,

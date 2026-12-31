@@ -156,8 +156,12 @@ function hearing() {
 // A ChatGPT model that can hear, preferably one from the short list.
 const hearer = () =>
   chatModels.find((m) => prefs.hearers.includes(m.id))?.id || prefs.hearers[0];
-const connect = async (connection, model) => {
-  const saved = await sky.invoke("connect", { connection, model });
+const connect = async (connection, model, key = "") => {
+  const saved = await sky.invoke("connect", {
+    connection,
+    model,
+    ...(key ? { key } : {}),
+  });
   if (saved) applyPrefs(saved);
   return saved;
 };
@@ -302,7 +306,12 @@ const pages = {
       (chat ||
         browsable.includes(prefs.provider) ||
         ["custom", "ollama"].includes(prefs.provider)) &&
-        section("models", tr("More models"), ""),
+        section("models", tr("More models"), tr("Top-scored (>7/10) listed first")),
+      section(
+        "apiKeys",
+        tr("API keys"),
+        tr("OpenRouter, Gemini, NVIDIA, Agnes, Chutes & more"),
+      ),
       chat &&
         row(
           tr("Speed"),
@@ -342,20 +351,21 @@ const pages = {
   models() {
     const list = h("div", null, tip(tr("Looking…")));
     const find = h("input.find", {
-      placeholder: tr("Search models"),
+      placeholder: tr("Search all models…"),
       "aria-label": tr("Search models"),
     });
     sky.invoke("models").then(
       (models) => {
+        const ranked = sortByBenchmark(models);
         find.oninput = () => {
           const query = find.value.trim().toLowerCase();
-          const shown = models
+          const shown = ranked
             .filter(
               (m) =>
                 m.id.toLowerCase().includes(query) ||
                 modelName(m.id).toLowerCase().includes(query),
             )
-            .slice(0, 60);
+            .slice(0, 500);
           list.replaceChildren(
             shown.length
               ? choices(
@@ -364,6 +374,7 @@ const pages = {
                     value: m.id,
                     title: modelName(m.id),
                     detail: modelName(m.id) === m.id ? "" : m.id,
+                    badge: benchmarkBadge(m.id),
                   })),
                   prefs.model,
                   attempt(async (id) => {
@@ -384,7 +395,91 @@ const pages = {
       },
       (error) => list.replaceChildren(tip(tr(reason(error)), "warn")),
     );
-    return [find, list];
+    return [
+      tip(tr("Top-scored models (>7/10 in testing) are pinned at the top.")),
+      find,
+      list,
+    ];
+  },
+  apiKeys() {
+    const entries = [
+      ["openrouter", "OpenRouter", "OPENROUTER_API_KEY", "deepseek/deepseek-v4.1-flash-1214"],
+      ["google", "Google Gemini", "GEMINI_API_KEY", "gemini-3.1-flash-lite-preview"],
+      ["agnes", "Agnes AI", "AGNES_API_KEY", "agnes-3.0-flash"],
+      ["nvidia", "NVIDIA NIM", "NVIDIA_NIM_API_KEY", "nvidia/nemotron-3.5-super-vl-120b-a12b"],
+      ["chutes", "Chutes AI", "CHUTES_API_KEY", "google/gemma-4-26B-A4B-it-TEE"],
+      ["atlascloud", "AtlasCloud", "ATLASCLOUD_API_KEY", "google/gemini-2.5-flash"],
+      ["huggingface", "HuggingFace", "HUGGINGFACE_API_KEY", "Qwen/Qwen3-VL-8B-Instruct"],
+      ["openai", "OpenAI", "OPENAI_API_KEY", "gpt-6.1-terra"],
+      ["deepseek", "DeepSeek", "DEEPSEEK_API_KEY", "deepseek-flash"],
+      ["vercel", "Vercel AI Gateway", "AI_GATEWAY_API_KEY", "openai/gpt-6.1-terra"],
+      ["trustedrouter", "TrustedRouter", "TRUSTEDROUTER_API_KEY", "anthropic/claude-haiku-5.5"],
+    ];
+    return [
+      tip(
+        tr("Save any API key here, then browse every model from that provider with top-scored (>7/10) models pinned first."),
+      ),
+      ...entries.map(([id, label, envVar, defaultModel]) => {
+        const cred = prefs.credentials?.[id] || {};
+        const status = cred.env
+          ? tr("From {v}", { v: cred.env })
+          : cred.saved
+            ? tr("Saved")
+            : envVar;
+        const field = h("input.find", {
+          type: "password",
+          placeholder: cred.saved
+            ? tr("Saved — paste new key to replace")
+            : tr("Paste {label} API key", { label }),
+          "aria-label": label + " API key",
+          autocomplete: "off",
+          spellcheck: "false",
+        });
+        const saveBtn = btn("pri sm", tr("Save & models"), async () => {
+          const key = field.value.trim();
+          const model = prefs.models?.[id] || defaultModel;
+          saveBtn.disabled = true;
+          try {
+            const ok = await connect(id, model, key);
+            if (ok) {
+              field.value = "";
+              go(browsable.includes(id) ? "models" : "ai");
+            }
+          } finally {
+            saveBtn.disabled = false;
+          }
+        });
+        const browseBtn =
+          (cred.saved || cred.env) &&
+          browsable.includes(id) &&
+          btn("sec sm", tr("Browse"), async () => {
+            browseBtn.disabled = true;
+            try {
+              const ok = await connect(id, prefs.models?.[id] || defaultModel);
+              if (ok) go("models");
+            } finally {
+              browseBtn.disabled = false;
+            }
+          });
+        return h(
+          ".card",
+          { style: "padding:12px;margin-bottom:10px;border:1px solid var(--color-line);border-radius:var(--radius-tile);background:var(--color-well)" },
+          h(
+            "div",
+            { style: "display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px" },
+            h("b", null, label),
+            h("small", { style: "color:var(--color-text-3)" }, status),
+          ),
+          field,
+          h(
+            "div",
+            { style: "display:flex;gap:8px;margin-top:8px;justify-content:flex-end" },
+            browseBtn,
+            saveBtn,
+          ),
+        );
+      }),
+    ];
   },
   switch() {
     const setup = (step) => () => sky.invoke("openSetup", step).catch(fail);
@@ -417,9 +512,9 @@ const pages = {
       ),
       router,
       opens(
-        tr("API key"),
-        tr("OpenAI, Google, OpenRouter, Vercel and more"),
-        setup("key"),
+        tr("API keys"),
+        tr("OpenRouter, Gemini, NVIDIA, Agnes, Chutes, AtlasCloud, HuggingFace & more"),
+        () => go("apiKeys"),
       ),
       opens(
         tr("Your own server"),
@@ -759,6 +854,7 @@ const pages = {
 };
 const titles = {
   ai: ["Your AI", "main"],
+  apiKeys: ["API keys", "ai"],
   models: ["More models", "ai"],
   switch: ["Switch AI", "ai"],
   voice: ["Voice", "main"],

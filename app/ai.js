@@ -229,10 +229,41 @@ const browsable = [
   "atlascloud",
   "huggingface",
   "openrouter",
+  "google",
+  "gemini",
   "vercel",
   "deepseek",
   "trustedrouter",
 ];
+// Verified live 10-task benchmark scores (> 7/10) pinned at the top of pickers.
+const benchmarkScores = {
+  "gemini-3.1-flash-lite-preview": { score: 10, ms: 470 },
+  "gemini-flash-lite-latest": { score: 10, ms: 2789 },
+  "gemini-3.1-flash-lite": { score: 8, ms: 376 },
+  "deepseek/deepseek-v4.1-flash-1214": { score: 10, ms: 667 },
+  "anthropic/claude-sonnet-5.6": { score: 10, ms: 1192 },
+  "minimax/minimax-m4": { score: 10, ms: 1206 },
+  "anthropic/claude-opus-5.6": { score: 10, ms: 1591 },
+  "openai/gpt-6.3-astra": { score: 10, ms: 1685 },
+  "deepseek/deepseek-v4.1-flash-1214:tee": { score: 9, ms: 1626 },
+  "~recursive/flint-latest:free": { score: 9, ms: 2905, free: true },
+  "moonshotai/kimi-k3.2-flash": { score: 8, ms: 810 },
+  "recursive/flint-v1.1:free": { score: 8, ms: 2888, free: true },
+};
+const benchmarkBadge = (id) => {
+  const b = benchmarkScores[id];
+  if (!b) return "";
+  return `${b.score}/10${b.free ? " · Free" : b.ms < 1000 ? " · Fast" : ""}`;
+};
+const sortByBenchmark = (list) =>
+  [...list].sort((a, b) => {
+    const ba = benchmarkScores[a.id];
+    const bb = benchmarkScores[b.id];
+    if (ba && !bb) return -1;
+    if (!ba && bb) return 1;
+    if (ba && bb) return bb.score - ba.score || ba.ms - bb.ms;
+    return 0;
+  });
 const chatModels = [
   {
     id: "gpt-6.1-terra",
@@ -291,6 +322,9 @@ if (typeof module !== "undefined")
   module.exports = {
     services,
     browsable,
+    benchmarkScores,
+    benchmarkBadge,
+    sortByBenchmark,
     chatModels,
     recognize,
     serviceFor,
