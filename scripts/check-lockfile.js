@@ -39,9 +39,14 @@ function checkLockfile(manifest, lock) {
         "Check the registry tarball and SHA-512 integrity for " + path,
       );
 
-    // Koffi declares a native build fallback. CI uses its prebuilt optional
-    // packages and skips all install scripts, including this one.
-    if (pkg.hasInstallScript && path !== "node_modules/koffi")
+    // Koffi declares a native build fallback, and electron-winstaller is a
+    // Windows build dependency. CI uses prebuilt binaries and skips all
+    // install scripts with --ignore-scripts.
+    if (
+      pkg.hasInstallScript &&
+      path !== "node_modules/koffi" &&
+      path !== "node_modules/electron-winstaller"
+    )
       throw Error("Review the new dependency install hook: " + path);
   }
 }
