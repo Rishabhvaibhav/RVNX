@@ -3,7 +3,7 @@
   "productName": "RVNX",
   "version": "0.9.23",
   "private": true,
-  "description": "RVNX lets you control your PC with free AI. Use natural-language commands to open apps, manage files, run system actions, and automate workflows — locally or with free AI models.",
+  "description": "RVNX lets you control your PC with free AI. Use natural-language commands to open apps, manage files, run system actions, and automate workflows - locally or with free AI models.",
   "author": "Rishabh Vaibhav and RVNX contributors",
   "main": "app/main.js",
   "scripts": {
@@ -190,7 +190,7 @@
     ],
     "compression": "normal",
     "toolsets": {
-      "nsis": "1.2.1"
+      "nsis": "0.0.0"
     },
     "nsis": {
       "oneClick": true,
